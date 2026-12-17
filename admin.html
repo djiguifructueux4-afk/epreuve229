@@ -6,24 +6,46 @@
 <title>Admin - Epreuve229</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.admin-box{max-width:500px;margin:30px auto;background:white;padding:20px;border-radius:12px}
+.admin-box{background:white;margin:15px;padding:15px;border-radius:12px}
 .admin-box input,.admin-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
-.admin-box button{width:100%;padding:12px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold}
+.btn-rouge{background:#e74c3c;color:white;border:none;padding:8px 12px;border-radius:6px}
 </style>
 </head>
 <body>
-<header><div class="logo">Admin <span>Epreuve229</span></div></header>
+<header>
+<div class="logo">📚 Epreuve<span>229</span> ADMIN</div>
+<button onclick="location.href='index.html'">Voir le site</button>
+</header>
+
+<div id="login-admin" class="admin-box">
+<h2>Connexion Admin</h2>
+<input type="text" id="admin-user" placeholder="Identifiant admin">
+<input type="password" id="admin-pass" placeholder="Mot de passe">
+<button class="btn-vert" onclick="loginAdmin()">Se connecter</button>
+<p id="msg-admin"></p>
+</div>
+
+<div id="panel-admin" style="display:none">
 <div class="admin-box">
-  <h2>Ajouter une épreuve</h2>
-  <input type="text" id="titre" placeholder="Titre ex: Maths BEPC 2025">
-  <select id="classe"><option>BEPC</option><option>BAC</option><option>CEPE</option><option>CAP</option></select>
-  <input type="text" id="matiere" placeholder="Matière">
-  <input type="text" id="annee" placeholder="Année ex: 2025">
-  <input type="number" id="prix" placeholder="Prix FCFA ex: 500">
-  <input type="text" id="lien" placeholder="Lien du PDF (Google Drive)">
-  <button onclick="ajouter()">Ajouter</button>
-  <p id="msg" style="text-align:center;margin-top:10px;color:green"></p>
-  <p style="text-align:center;margin-top:15px"><a href="index.html">← Retour au site</a></p>
+<h2>➕ Ajouter une épreuve (n'importe laquelle)</h2>
+<input type="text" id="titre" placeholder="Titre ex: Examen Topologie Session 1">
+<input type="text" id="classe" placeholder="Classe - Tu écris ce que tu veux ex: L1 MIA, Terminale C, 3ème, L2 SVT">
+<input type="text" id="matiere" placeholder="Matière - Tu écris ce que tu veux ex: Topologie, Logique, Maths, Physique">
+<input type="text" id="annee" placeholder="Année ex: 2024">
+<input type="text" id="fichier" placeholder="Nom du fichier PDF ex: topologie-2024.pdf">
+<button class="btn-vert" onclick="ajouterEpreuve()">+ Ajouter l'épreuve</button>
+<p id="msg-ajout"></p>
+</div>
+
+<div class="admin-box">
+<h2>📚 Liste (<span id="nb-epreuves">0</span>)</h2>
+<input type="text" id="recherche-admin" placeholder="🔍 Rechercher une épreuve..." oninput="afficherListeAdmin()">
+<div id="liste-admin"></div>
+</div>
+
+<div class="admin-box">
+<button class="btn-gris" onclick="logoutAdmin()">Se déconnecter</button>
+</div>
 </div>
 <script src="admin.js"></script>
 </body>
