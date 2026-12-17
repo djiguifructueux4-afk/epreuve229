@@ -1,45 +1,61 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin - Epreuve229</title>
-<style>body{font-family:Arial;background:#111;color:white;text-align:center;padding:20px}input{width:100%;max-width:400px;padding:13px;margin:10px 0;border-radius:10px;border:none}button{width:100%;max-width:400px;padding:13px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}.btn-yellow{background:#ffcc00}.btn-green{background:#0a7a42;color:white}.card{background:#222;padding:20px;border-radius:15px;max-width:450px;margin:auto}</style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Epreuve229</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;margin:0;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto;margin-bottom:15px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px 0}
+.btn-green{background:#0a7a42;color:white}.btn-grey{background:#eee}
+.demande{border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0}
+</style>
 </head>
 <body>
-<div class="card">
+<div class="card" id="login">
 <h2>🔐 ADMIN EPREUVE229</h2>
-<div id="login">
 <input id="mdp" type="password" placeholder="Mot de passe admin">
-<button class="btn-yellow" onclick="login()">ENTRER</button>
+<button class="btn-green" onclick="login()">ENTRER</button>
 <p id="err" style="color:red"></p>
 </div>
-<div id="panel" style="display:none">
-<h3>Générer un code</h3>
-<input id="nom-eleve" placeholder="Nom de l'élève">
-<input id="num-eleve" placeholder="Numéro qui a payé ex: 0152021443">
-<button class="btn-yellow" onclick="generer()">GÉNÉRER LE CODE</button>
-<h1 id="code" style="color:#ffcc00"></h1>
-<button class="btn-green" onclick="envoyer()">📲 ENVOYER LE CODE SUR WHATSAPP</button>
-</div>
+<div class="card" id="panel" style="display:none">
+<h2>Demandes d'abonnement</h2>
+<p>Quand tu valides, le code de l'élève devient actif. Son code = <b>EP229 + 4 derniers chiffres du numéro qui a payé</b></p>
+<div id="liste"></div>
+<button class="btn-grey" onclick="location.reload()">🔄 Actualiser</button>
+<a href="index.html" style="display:block;text-align:center;margin-top:10px">← Retour au site</a>
 </div>
 <script>
 function login(){
-if(document.getElementById('mdp').value==="DJIGUI229"){
+if(document.getElementById('mdp').value==='DJIGUI229'){
 document.getElementById('login').style.display='none';
 document.getElementById('panel').style.display='block';
-}else{document.getElementById('err').innerText="Mot de passe incorrect";}
+afficher();
+} else {document.getElementById('err').innerText='Mot de passe incorrect';}
 }
-function generer(){
-let num=document.getElementById('num-eleve').value.trim();
-if(num.length<4){alert('Mets un bon numéro');return;}
-let code="EP229"+num.slice(-4);
-document.getElementById('code').innerText=code;
+function afficher(){
+let html='';
+for(let i=0;i<localStorage.length;i++){
+let k=localStorage.key(i);
+if(k.startsWith('demande_')){
+let tel=k.replace('demande_','');
+let d=JSON.parse(localStorage.getItem(k));
+let code="EP229"+d.num.slice(-4);
+let deja=localStorage.getItem('valide_'+tel)==='oui';
+html+='<div class="demande"><b>'+d.nom+' '+d.prenom+'</b><br>Compte: '+tel+'<br>Numéro qui a payé: '+d.num+'<br>Réf: '+d.ref+'<br><b>Son code unique: '+code+'</b><br>'+(deja?'<p style="color:green">✅ DÉJÀ VALIDÉ</p>':'<button class="btn-green" onclick="valider(\''+tel+'\',\''+code+'\')">✅ VALIDER - Activer son code</button>')+'</div>';
 }
-function envoyer(){
-let nom=document.getElementById('nom-eleve').value;
-let num=document.getElementById('num-eleve').value.trim();
-let code=document.getElementById('code').innerText;
-if(!code){alert('Génère d’abord le code');return;}
-let msg="Bonjour "+nom+", ton paiement 1000F est confirmé ✅.%0A Ton code de déblocage Epreuve229 est : "+code+"%0A Entre-le dans l'application pour débloquer tes épreuves. Merci !";
-window.open("https://wa.me/229"+num+"?text="+msg,"_blank");
+}
+document.getElementById('liste').innerHTML=html||'<p>Aucune demande pour le moment.</p>';
+}
+function valider(tel,code){
+localStorage.setItem('valide_'+tel,'oui');
+let d=JSON.parse(localStorage.getItem('demande_'+tel));
+let msg="Salut "+d.prenom+", ton paiement Epreuve229 est validé ✅\nTon code personnel est : "+code+"\nEntre-le sur le site pour débloquer tes épreuves.";
+window.open("https://wa.me/229"+d.num+"?text="+encodeURIComponent(msg),"_blank");
+afficher();
+alert("Validé ! Code de cet élève : "+code+" - WhatsApp ouvert pour lui envoyer.");
 }
 </script>
 </body>
