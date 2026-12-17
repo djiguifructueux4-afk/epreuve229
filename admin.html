@@ -31,6 +31,10 @@ a.link{word-break:break-all;font-size:12px;color:#007bff}
 <select id="type" onchange="majClasseAdmin()"><option value="Eleve">Élève</option><option value="Etudiant">Étudiant</option></select>
 <label>Classe / Niveau :</label>
 <select id="classe"></select>
+<div id="bloc-filiere-admin" style="display:none">
+<label>Filière (pour Étudiant) :</label>
+<select id="filiere"></select>
+</div>
 <input id="matiere" placeholder="Matière ex: Maths">
 <input id="annee" placeholder="Année ex: 2024">
 <input id="univ" placeholder="Université (si Étudiant)">
@@ -50,65 +54,4 @@ a.link{word-break:break-all;font-size:12px;color:#007bff}
 <button class="btn-grey" onclick="chargerTout()">🔄 Actualiser</button>
 <a href="index.html" style="display:block;text-align:center;margin-top:10px">← Retour au site</a>
 </div>
-  </div><script>
-const SUPA_URL="https://ezdfhzfnousciiuzkaoe.supabase.co";
-const SUPA_KEY="sb_publishable_daq25nFGUrld9QZXT3oPEw__zPl5VSE";
-const supa=supabase.createClient(SUPA_URL,SUPA_KEY);
-let classesEleve=["6ème","5ème","4ème","3ème","2nde A","2nde C","2nde D","1ère A1","1ère A2","1ère B","1ère C","1ère D","Tle A1","Tle A2","Tle B","Tle C","Tle D","Tle E","Tle F1","Tle F2","Tle F3","Tle F4","Tle G1","Tle G2","Tle G3"];
-let classesEtudiant=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"];
-function majClasseAdmin(){let t=document.getElementById('type').value;let liste=t==="Eleve"?classesEleve:classesEtudiant;document.getElementById('classe').innerHTML=liste.map(c=>'<option>'+c+'</option>').join('');}
-async function login(){if(document.getElementById('mdp').value==='DJIGUI229'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';majClasseAdmin();chargerTout();}else{document.getElementById('err').innerText='Mot de passe incorrect';}}
-async function chargerTout(){chargerEp();chargerDemandes();}
-function convertirLienDrive(lien){
-lien=lien.trim();
-if(!lien) return "";
-let m=lien.match(/\/file\/d\/([^\/\?]+)/);
-if(m) return "https://drive.google.com/uc?export=download&id="+m[1];
-let m2=lien.match(/[?&]id=([^&]+)/);
-if(m2) return "https://drive.google.com/uc?export=download&id="+m2[1];
-if(lien.includes("uc?export=download")) return lien;
-return lien;
-}
-async function chargerEp(){
-let {data,error}=await supa.from('epreuves').select('*').order('id',{ascending:false});
-if(error){document.getElementById('listeEp').innerHTML='Erreur: '+error.message;return;}
-document.getElementById('listeEp').innerHTML=(data||[]).map(e=>{
-let lienBtn = e.lien ? '<br><a class="link" href="'+e.lien+'" target="_blank">📄 Tester le téléchargement</a> <span style="color:green;font-size:12px">✅ Lien OK</span>' : '<br><span style="color:red;font-size:12px">⚠️ PAS DE LIEN</span>';
-return '<div class="ep"><b>'+e.titre+'</b><br><small>'+e.type+' • '+e.classe+' • '+(e.matiere||'')+' • '+(e.annee||'')+' • '+(e.univ||'')+'</small>'+lienBtn+'<br><button class="btn-red" onclick="supprimerEp('+e.id+')">🗑️ SUPPRIMER</button></div>';
-}).join('')||'<p>Aucune épreuve.</p>';
-}
-async function ajouter(){
-let titre=document.getElementById('titre').value.trim();
-let lienBrut=document.getElementById('lien').value.trim();
-if(!titre){alert('Mets le titre');return;}
-if(!lienBrut){if(!confirm('Tu n’as pas mis de lien ! Continuer ?')) return;}
-let lien=convertirLienDrive(lienBrut);
-let {error}=await supa.from('epreuves').insert([{titre:titre,type:document.getElementById('type').value,classe:document.getElementById('classe').value,matiere:document.getElementById('matiere').value.trim(),annee:document.getElementById('annee').value.trim(),univ:document.getElementById('univ').value.trim(),lien:lien}]);
-if(error){alert('Erreur: '+error.message);return;}
-document.getElementById('msg-add').innerText='✅ Épreuve ajoutée : '+titre;
-document.getElementById('titre').value='';document.getElementById('matiere').value='';document.getElementById('annee').value='';document.getElementById('univ').value='';document.getElementById('lien').value='';
-chargerEp();
-}
-async function supprimerEp(id){if(!confirm('Supprimer cette épreuve ?'))return;await supa.from('epreuves').delete().eq('id',id);chargerEp();}
-async function chargerDemandes(){
-let {data}=await supa.from('demandes').select('*').order('created_at',{ascending:false});
-let {data:vals}=await supa.from('validations').select('*');
-let valMap={};(vals||[]).forEach(v=>valMap[v.tel]=v.valide);
-let html='';
-(data||[]).forEach(d=>{
-let code="EP229"+d.num.slice(-4);
-let deja=valMap[d.tel];
-html+='<div class="demande"><b>'+d.nom+' '+d.prenom+'</b><br>Compte: '+d.tel+'<br>Numéro qui a payé: '+d.num+'<br>Réf: '+d.ref+'<br><b>Son code: '+code+'</b><br>'+(deja?'<p style="color:green">✅ DÉJÀ VALIDÉ</p>':'<button class="btn-green" onclick="valider(\''+d.tel+'\',\''+code+'\',\''+d.prenom+'\',\''+d.num+'\')">✅ VALIDER</button>')+'</div>';
-});
-document.getElementById('liste').innerHTML=html||'<p>Aucune demande.</p>';
-}
-async function valider(tel,code,prenom,num){
-await supa.from('validations').upsert({tel:tel,valide:true});
-let msg="Salut "+prenom+", ton paiement Epreuve229 est validé ✅\nTon code personnel est : "+code+"\nEntre-le sur le site pour débloquer tes épreuves.";
-window.open("https://wa.me/229"+num+"?text="+encodeURIComponent(msg),"_blank");
-chargerDemandes();
-alert("Validé ! Code : "+code);
-}
-</script>
-</body>
-</html>
+</div>
