@@ -15,10 +15,11 @@ input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-r
 button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
 .btn-green{background:#0a7a42;color:white}.btn-yellow{background:#ffcc00;color:black}.btn-grey{background:#eee}.hidden{display:none}
 .tabs{display:flex;gap:10px}.tabs button{flex:1}
-.epreuve{background:#f4f6f8;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.epreuve{background:#f4f6f8;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
 label{font-size:13px;font-weight:bold}
 .back{position:absolute;left:10px;top:10px;width:auto;padding:8px 12px;background:white;color:#0a7a42;border-radius:10px;font-size:13px}
 .err{color:red;font-size:13px}
+.btn-dl{background:#0a7a42;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -152,7 +153,9 @@ let err=document.getElementById('err-con');
 if(!isValidTel(tel)){err.innerText='Numéro invalide : doit commencer par 01 et faire 10 chiffres.';return;}
 if(!isValidPass(pass)){err.innerText='Mot de passe : exactement 4 chiffres.';return;}
 let u=JSON.parse(localStorage.getItem('user_'+tel)||'null');
-if(!u||u.pass!==pass){err.innerText='Numéro ou mot de passe incorrect';return;}
+// ✅ SÉCURITÉ : Si le compte n'existe pas, on refuse
+if(!u){err.innerText='❌ Ce compte n’existe pas. Tu dois d’abord t’inscrire.';return;}
+if(u.pass!==pass){err.innerText='Numéro ou mot de passe incorrect';return;}
 err.innerText='';
 localStorage.setItem('current_user',tel);
 let {data}=await supa.from('validations').select('*').eq('tel',tel).single();
@@ -184,7 +187,16 @@ if(!v || !v.valide){msgEl.innerText='⏳ Ton code est bon mais l’admin n’a p
 let u=JSON.parse(localStorage.getItem('user_'+tel));
 afficherEpreuves(u);
 }
-function afficherEpreuves(u){document.getElementById('salut').innerText='Salut '+u.nom+' • ⭐ Abonné 1000F / 1 AN';show('ecran-epreuves');document.getElementById('liste2').innerHTML=epreuves.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><b>📥 Télécharger</b></div>').join('');}
+// ✅ CORRIGÉ : Téléchargement avec le vrai lien
+function afficherEpreuves(u){
+document.getElementById('salut').innerText='Salut '+u.nom+' • ⭐ Abonné 1000F / 1 AN';
+show('ecran-epreuves');
+if(!epreuves.length){document.getElementById('liste2').innerHTML='<p>Aucune épreuve pour le moment.</p>';return;}
+document.getElementById('liste2').innerHTML=epreuves.map(e=>{
+let btn = e.lien ? '<a class="btn-dl" href="'+e.lien+'" target="_blank" rel="noopener">📥 Télécharger</a>' : '<span style="color:red;font-size:12px">⚠️ Pas de fichier - contacte l’admin</span>';
+return '<div class="epreuve"><span>'+e.titre+'<br><small style="color:#666">'+(e.classe||'')+' • '+(e.matiere||'')+' • '+(e.annee||'')+'</small></span>'+btn+'</div>';
+}).join('');
+}
 function filtrer(){let q=(document.getElementById('recherche').value||'').toLowerCase();let typ=document.getElementById('f-type').value;let cla=document.getElementById('f-classe').value;let univ=document.getElementById('f-univ').value;let mat=document.getElementById('f-matiere').value;let ann=document.getElementById('f-annee').value;let res=epreuves.filter(e=>{if(q && !e.titre.toLowerCase().includes(q)) return false;if(typ && e.type!==typ) return false;if(cla && e.classe!==cla) return false;if(univ && e.univ!==univ) return false;if(mat && e.matiere!==mat) return false;if(ann && e.annee!==ann) return false;return true;});document.getElementById('liste').innerHTML=res.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><button style="width:auto;padding:8px 12px" class="btn-yellow" onclick="allerInscription()">🔒 Voir</button></div>').join('')||'<p>Aucune épreuve trouvée.</p>';}
 majInsClasse();
 chargerEpreuves();
