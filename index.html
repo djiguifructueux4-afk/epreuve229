@@ -5,33 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Epreuve229 - Épreuves & Corrigés Bénin</title>
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<header>
-  <div class="logo">📚 Epreuve<span>229</span></div>
-  <p>Épreuves, Corrigés et Sujets d'examens - Bénin</p>
-  <input type="search" id="search" placeholder="🔍 Rechercher une épreuve... (ex: Maths, BEPC, BAC)">
-</header>
-
-<div class="filters">
-  <button class="filter-btn active" data-filter="all">Tout</button>
-  <button class="filter-btn" data-filter="BEPC">BEPC</button>
-  <button class="filter-btn" data-filter="BAC">BAC</button>
-  <button class="filter-btn" data-filter="CEPE">CEPE</button>
-  <button class="filter-btn" data-filter="CAP">CAP</button>
-</div>
-
-<main id="epreuves-list">
-  <!-- Les épreuves vont s'afficher ici automatiquement -->
-  <p style="text-align:center; padding:20px;">Chargement des épreuves...</p>
-</main>
-
-<footer>
-  <p>© 2026 Epreuve229 - Cotonou, Bénin</p>
-  <a href="admin.html">Espace Admin</a>
-</footer>
-
-<script src="script.js"></script>
-</body>
-  </html>
+<style>
+.top-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.top-btns button{padding:10px 16px;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn-white{background:white;color:#0a7a42}
+.btn-yellow{background:#ffcc00;color:black}
+.btn-black{background:black;color:white}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:99;justify-content:center;align-items:center;padding:15px}
+.modal.open{display:flex}
+.modal-box{background:white;width:100%;max-width:400px;padding:22px;border-radius:15px;position:relative}
+.modal-box input,.modal-box select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px}
+.modal-box button{width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold;margin-top:8px}
+.close{position:absolute;top:10px;right:15px;font-size:22px;cursor:pointer}
+.user-bar{background:#ffcc00;color:black;text-align:center;padding:10px;font-weight
