@@ -13,7 +13,7 @@ header h1{margin:0;font-size:26px} header p{margin:5px 0 0}
 .card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
 input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
 button{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px 0}
-.btn-green{background:#0a7a42;color:white}.btn-orange{background:#ff9800;color:white}.btn-dark{background:#333;color:white}.btn-red{background:#e74c3c;color:white}.btn-grey{background:#eee}
+.btn-green{background:#0a7a42;color:white}.btn-orange{background:#ff9800;color:white}.btn-dark{background:#333;color:white}.btn-red{background:#e74c3c;color:white}.btn-grey{background:#eee}.btn-blue{background:#007bff;color:white}
 .ep,.demande{border:1px solid #eee;padding:12px;border-radius:10px;margin:10px 0}
 small{color:#666}
 .badge{display:inline-block;background:#e8f5e9;color:#0a7a42;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
@@ -24,8 +24,24 @@ a.link{word-break:break-all;font-size:12px;color:#007bff}
 <body>
 <header><h1>📚 EPREUVE229</h1><p>Toutes les épreuves du Bénin - Élèves & Étudiants</p></header>
 <div class="wrap">
+<div class="card" id="card-compte">
+<h2>👤 Mon Compte</h2>
+<div id="zone-non-connecte">
+<input id="c-nom" placeholder="Ton nom complet">
+<input id="c-tel" placeholder="Ton numéro de téléphone ex: 0152021443">
+<input id="c-mdp" type="password" placeholder="Crée un mot de passe">
+<button class="btn-blue" onclick="creerCompte()">✅ CRÉER MON COMPTE</button>
+<button class="btn-green" onclick="seConnecter()">🔓 SE CONNECTER</button>
+<p id="msg-compte"></p>
+</div>
+<div id="zone-connecte" style="display:none">
+<p>Bonjour <b id="nom-connecte"></b> 👋<br><small id="tel-connecte"></small></p>
+<button class="btn-red" onclick="seDeconnecter()">🚪 SORTIR / DÉCONNEXION</button>
+</div>
+</div>
 <div class="card">
 <h2>🔓 Débloquer mes épreuves</h2>
+<p style="font-size:13px">Entre ton code reçu sur WhatsApp après paiement. Ex: EP2291234</p>
 <input id="code" placeholder="Ton code ex: EP2291234">
 <button class="btn-green" onclick="verifier()">DÉBLOQUER</button>
 <p id="msg-code"></p>
@@ -53,7 +69,7 @@ a.link{word-break:break-all;font-size:12px;color:#007bff}
 <h2>💰 Je veux m'abonner - 1000F</h2>
 <input id="nom" placeholder="Nom">
 <input id="prenom" placeholder="Prénom">
-<input id="tel" placeholder="Ton numéro WhatsApp">
+<input id="tel" placeholder="Ton numéro de téléphone">
 <input id="num" placeholder="Numéro qui a payé">
 <input id="ref" placeholder="Référence du paiement">
 <button class="btn-orange" onclick="demander()">📩 ENVOYER MA DEMANDE</button>
@@ -84,7 +100,7 @@ a.link{word-break:break-all;font-size:12px;color:#007bff}
 <div class="card"><h2>📚 Toutes les épreuves</h2><div id="listeEp"></div></div>
 <div class="card"><h2>💰 Demandes d'abonnement</h2><div id="listeDem"></div><button class="btn-grey" onclick="chargerToutAdmin()">🔄 Actualiser</button></div>
 </div>
-  </div><script>
+                                                                             </div><script>
 const SUPA_URL="https://ezdfhzfnousciiuzkaoe.supabase.co";
 const SUPA_KEY="sb_publishable_daq25nFGUrld9QZXT3oPEw__zPl5VSE";
 const supa=supabase.createClient(SUPA_URL,SUPA_KEY);
@@ -107,6 +123,37 @@ if(t==="Etudiant"){document.getElementById('bloc-filiere-admin').style.display='
 else{document.getElementById('bloc-filiere-admin').style.display='none';}
 }
 majClasse();
+function afficherCompte(){
+let c=JSON.parse(localStorage.getItem('ep229_compte')||'null');
+if(c){document.getElementById('zone-non-connecte').style.display='none';document.getElementById('zone-connecte').style.display='block';document.getElementById('nom-connecte').innerText=c.nom;document.getElementById('tel-connecte').innerText=c.tel;}
+else{document.getElementById('zone-non-connecte').style.display='block';document.getElementById('zone-connecte').style.display='none';}
+}
+afficherCompte();
+async function creerCompte(){
+let nom=document.getElementById('c-nom').value.trim();
+let tel=document.getElementById('c-tel').value.trim();
+let mdp=document.getElementById('c-mdp').value.trim();
+if(!nom||!tel||!mdp){alert('Remplis Nom + Numéro de téléphone + Mot de passe');return;}
+let {data:ex}=await supa.from('comptes').select('*').eq('tel',tel);
+if(ex&&ex.length>0){document.getElementById('msg-compte').innerHTML='<span style="color:red">Ce numéro a déjà un compte. Clique sur SE CONNECTER.</span>';return;}
+let {error}=await supa.from('comptes').insert([{nom:nom,tel:tel,mdp:mdp}]);
+if(error){document.getElementById('msg-compte').innerHTML='<span style="color:red">Erreur: '+error.message+' - Fais le SQL comptes d’abord.</span>';return;}
+localStorage.setItem('ep229_compte',JSON.stringify({nom:nom,tel:tel}));
+afficherCompte();document.getElementById('msg-compte').innerHTML='<span style="color:green">✅ Compte créé ! Bienvenue '+nom+'</span>';
+}
+async function seConnecter(){
+let tel=document.getElementById('c-tel').value.trim();
+let mdp=document.getElementById('c-mdp').value.trim();
+if(!tel||!mdp){alert('Mets ton numéro de téléphone + mot de passe');return;}
+let {data,error}=await supa.from('comptes').select('*').eq('tel',tel).eq('mdp',mdp);
+if(error||!data||data.length===0){document.getElementById('msg-compte').innerHTML='<span style="color:red">❌ Numéro ou mot de passe incorrect.</span>';return;}
+localStorage.setItem('ep229_compte',JSON.stringify({nom:data[0].nom,tel:data[0].tel}));
+afficherCompte();
+}
+function seDeconnecter(){
+localStorage.removeItem('ep229_compte');
+afficherCompte();document.getElementById('msg-compte').innerHTML='Tu es déconnecté. À bientôt 👋';
+}
 async function verifier(){
 let code=document.getElementById('code').value.trim().toUpperCase();
 if(!code){alert('Mets ton code');return;}
