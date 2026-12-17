@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin - Epreuve229</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body{font-family:Arial;background:#f4f6f8;margin:0;padding:15px}
 .card{background:white;padding:20px;border-radius:15px;max-width:520px;margin:auto;margin-bottom:15px}
 input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
 button{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px 0}
-.btn-green{background:#0a7a42;color:white}.btn-red{background:#e74c3c;color:white}.btn-grey{background:#eee}.btn-yellow{background:#ffcc00}
+.btn-green{background:#0a7a42;color:white}.btn-red{background:#e74c3c;color:white}.btn-grey{background:#eee}
 .demande,.ep{border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0}
 </style>
 </head>
@@ -25,82 +26,71 @@ button{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;c
 <h2>➕ Ajouter une épreuve</h2>
 <input id="titre" placeholder="Titre ex: BAC 2024 - Maths Tle D">
 <label>Tu es :</label>
-<select id="type" onchange="majClasseAdmin()">
-<option value="Eleve">Élève</option>
-<option value="Etudiant">Étudiant</option>
-</select>
+<select id="type" onchange="majClasseAdmin()"><option value="Eleve">Élève</option><option value="Etudiant">Étudiant</option></select>
 <label>Classe / Niveau :</label>
 <select id="classe"></select>
 <input id="matiere" placeholder="Matière ex: Maths">
 <input id="annee" placeholder="Année ex: 2024">
-<input id="univ" placeholder="Université (si Étudiant, sinon laisse vide)">
+<input id="univ" placeholder="Université (si Étudiant)">
 <input id="lien" placeholder="Lien PDF / Google Drive (optionnel)">
 <button class="btn-green" onclick="ajouter()">➕ AJOUTER L'ÉPREUVE</button>
 <p id="msg-add" style="color:green"></p>
 </div>
 <div class="card">
-<h2>📚 Toutes les épreuves (clique pour supprimer)</h2>
-<div id="listeEp"></div>
+<h2>📚 Toutes les épreuves</h2>
+<div id="listeEp"><p>Chargement...</p></div>
 </div>
 <div class="card">
 <h2>💰 Demandes d'abonnement</h2>
 <p>Code de l'élève = <b>EP229 + 4 derniers chiffres du numéro qui a payé</b></p>
 <div id="liste"></div>
-<button class="btn-grey" onclick="location.reload()">🔄 Actualiser</button>
+<button class="btn-grey" onclick="chargerTout()">🔄 Actualiser</button>
 <a href="index.html" style="display:block;text-align:center;margin-top:10px">← Retour au site</a>
 </div>
 </div>
 <script>
+const SUPA_URL="https://ezdfhzfnousciiuzkaoe.supabase.co";
+const SUPA_KEY="sb_publishable_daq25nFGUrld9QZXT3oPEw__zPl5VSE";
+const supa=supabase.createClient(SUPA_URL,SUPA_KEY);
 let classesEleve=["6ème","5ème","4ème","3ème","2nde A","2nde C","2nde D","1ère A1","1ère A2","1ère B","1ère C","1ère D","Tle A1","Tle A2","Tle B","Tle C","Tle D","Tle E","Tle F1","Tle F2","Tle F3","Tle F4","Tle G1","Tle G2","Tle G3"];
 let classesEtudiant=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"];
-let defaut=[
-{titre:"BEPC 2024 - Maths",type:"Eleve",classe:"3ème",matiere:"Maths",annee:"2024"},
-{titre:"BEPC 2024 - PCT",type:"Eleve",classe:"3ème",matiere:"PCT",annee:"2024"},
-{titre:"BAC 2024 - Maths Tle D",type:"Eleve",classe:"Tle D",matiere:"Maths",annee:"2024"},
-{titre:"BAC 2024 - SVT Tle D",type:"Eleve",classe:"Tle D",matiere:"SVT",annee:"2024"},
-{titre:"BAC 2024 - Anglais Tle A2",type:"Eleve",classe:"Tle A2",matiere:"Anglais",annee:"2024"},
-{titre:"BAC 2024 - Comptabilité Tle G2",type:"Eleve",classe:"Tle G2",matiere:"Comptabilité",annee:"2024"},
-{titre:"BAC 2024 - Construction Tle F4",type:"Eleve",classe:"Tle F4",matiere:"Construction",annee:"2024"},
-{titre:"Licence 1 - Maths - UAC",type:"Etudiant",classe:"Licence 1",univ:"UAC - Abomey-Calavi",matiere:"Maths",annee:"2024"},
-{titre:"Licence 1 - Droit - UPM",type:"Etudiant",classe:"Licence 1",univ:"UPM - Porto-Novo",matiere:"Droit",annee:"2024"}
-];
-function getEpreuves(){let c=localStorage.getItem('epreuves_admin');if(!c){localStorage.setItem('epreuves_admin',JSON.stringify(defaut));return defaut;}return JSON.parse(c);}
-function saveEpreuves(l){localStorage.setItem('epreuves_admin',JSON.stringify(l));}
 function majClasseAdmin(){let t=document.getElementById('type').value;let liste=t==="Eleve"?classesEleve:classesEtudiant;document.getElementById('classe').innerHTML=liste.map(c=>'<option>'+c+'</option>').join('');}
-function login(){if(document.getElementById('mdp').value==='DJIGUI229'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';majClasseAdmin();afficher();afficherEp();}else{document.getElementById('err').innerText='Mot de passe incorrect';}}
-function ajouter(){
+async function login(){if(document.getElementById('mdp').value==='DJIGUI229'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';majClasseAdmin();chargerTout();}else{document.getElementById('err').innerText='Mot de passe incorrect';}}
+async function chargerTout(){chargerEp();chargerDemandes();}
+async function chargerEp(){
+let {data,error}=await supa.from('epreuves').select('*').order('id',{ascending:false});
+if(error){document.getElementById('listeEp').innerHTML='Erreur: '+error.message;return;}
+window._eps=data||[];
+document.getElementById('listeEp').innerHTML=(data||[]).map(e=>'<div class="ep"><b>'+e.titre+'</b><br>'+e.type+' • '+e.classe+' • '+(e.matiere||'')+' • '+(e.annee||'')+'<br><button class="btn-red" onclick="supprimerEp('+e.id+')">🗑️ SUPPRIMER</button></div>').join('')||'<p>Aucune épreuve.</p>';
+}
+async function ajouter(){
 let titre=document.getElementById('titre').value.trim();
-if(!titre){alert('Mets le titre de l’épreuve');return;}
-let l=getEpreuves();
-l.push({titre:titre,type:document.getElementById('type').value,classe:document.getElementById('classe').value,matiere:document.getElementById('matiere').value.trim(),annee:document.getElementById('annee').value.trim(),univ:document.getElementById('univ').value.trim(),lien:document.getElementById('lien').value.trim()});
-saveEpreuves(l);
+if(!titre){alert('Mets le titre');return;}
+let {error}=await supa.from('epreuves').insert([{titre:titre,type:document.getElementById('type').value,classe:document.getElementById('classe').value,matiere:document.getElementById('matiere').value.trim(),annee:document.getElementById('annee').value.trim(),univ:document.getElementById('univ').value.trim(),lien:document.getElementById('lien').value.trim()}]);
+if(error){alert('Erreur: '+error.message);return;}
 document.getElementById('msg-add').innerText='✅ Épreuve ajoutée : '+titre;
 document.getElementById('titre').value='';document.getElementById('matiere').value='';document.getElementById('annee').value='';document.getElementById('univ').value='';document.getElementById('lien').value='';
-afficherEp();
+chargerEp();
 }
-function supprimerEp(i){if(!confirm('Supprimer cette épreuve ?'))return;let l=getEpreuves();l.splice(i,1);saveEpreuves(l);afficherEp();}
-function afficherEp(){let l=getEpreuves();document.getElementById('listeEp').innerHTML=l.map((e,i)=>'<div class="ep"><b>'+e.titre+'</b><br>'+e.type+' • '+e.classe+' • '+(e.matiere||'')+' • '+(e.annee||'')+'<br><button class="btn-red" onclick="supprimerEp('+i+')">🗑️ SUPPRIMER</button></div>').join('')||'<p>Aucune épreuve.</p>';}
-function afficher(){
+async function supprimerEp(id){if(!confirm('Supprimer cette épreuve ? Elle disparaîtra chez TOUS les élèves.'))return;await supa.from('epreuves').delete().eq('id',id);chargerEp();}
+async function chargerDemandes(){
+let {data}=await supa.from('demandes').select('*').order('created_at',{ascending:false});
+let {data:vals}=await supa.from('validations').select('*');
+let valMap={};(vals||[]).forEach(v=>valMap[v.tel]=v.valide);
 let html='';
-for(let i=0;i<localStorage.length;i++){
-let k=localStorage.key(i);
-if(k.startsWith('demande_')){
-let tel=k.replace('demande_','');
-let d=JSON.parse(localStorage.getItem(k));
+(data||[]).forEach(d=>{
 let code="EP229"+d.num.slice(-4);
-let deja=localStorage.getItem('valide_'+tel)==='oui';
-html+='<div class="demande"><b>'+d.nom+' '+d.prenom+'</b><br>Compte: '+tel+'<br>Numéro qui a payé: '+d.num+'<br>Réf: '+d.ref+'<br><b>Son code unique: '+code+'</b><br>'+(deja?'<p style="color:green">✅ DÉJÀ VALIDÉ</p>':'<button class="btn-green" onclick="valider(\''+tel+'\',\''+code+'\')">✅ VALIDER - Activer son code</button>')+'</div>';
+let deja=valMap[d.tel];
+html+='<div class="demande"><b>'+d.nom+' '+d.prenom+'</b><br>Compte: '+d.tel+'<br>Numéro qui a payé: '+d.num+'<br>Réf: '+d.ref+'<br><b>Son code: '+code+'</b><br>'+(deja?'<p style="color:green">✅ DÉJÀ VALIDÉ</p>':'<button class="btn-green" onclick="valider(\''+d.tel+'\',\''+code+'\',\''+d.prenom+'\',\''+d.num+'\')">✅ VALIDER</button>')+'</div>';
+});
+document.getElementById('liste').innerHTML=html||'<p>Aucune demande.</p>';
 }
-}
-document.getElementById('liste').innerHTML=html||'<p>Aucune demande pour le moment.</p>';
-}
-function valider(tel,code){
-localStorage.setItem('valide_'+tel,'oui');
-let d=JSON.parse(localStorage.getItem('demande_'+tel));
-let msg="Salut "+d.prenom+", ton paiement Epreuve229 est validé ✅\nTon code personnel est : "+code+"\nEntre-le sur le site pour débloquer tes épreuves.";
-window.open("https://wa.me/229"+d.num+"?text="+encodeURIComponent(msg),"_blank");
-afficher();
-alert("Validé ! Code de cet élève : "+code);
+async function valider(tel,code,prenom,num){
+await supa.from('validations').upsert({tel:tel,valide:true});
+let msg="Salut "+prenom+", ton paiement Epreuve229 est validé ✅\nTon code personnel est : "+code+"\nEntre-le sur le site pour débloquer tes épreuves.";
+window.open("https://wa.me/229"+num+"?text="+encodeURIComponent(msg),"_blank");
+chargerDemandes();
+alert("Validé ! Code : "+code);
 }
 </script>
 </body>
