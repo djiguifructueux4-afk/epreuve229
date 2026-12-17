@@ -1,52 +1,15 @@
-// Liste des épreuves - Tu peux modifier ici
-const epreuves = [
-  { titre: "Maths BEPC 2024", classe: "BEPC", matiere: "Maths", annee: "2024", prix: 500, fichier: "#" },
-  { titre: "Français BAC A2 2024", classe: "BAC", matiere: "Français", annee: "2024", prix: 500, fichier: "#" },
-  { titre: "Physique BAC D 2023", classe: "BAC", matiere: "Physique", annee: "2023", prix: 500, fichier: "#" },
-  { titre: "Anglais BEPC 2023", classe: "BEPC", matiere: "Anglais", annee: "2023", prix: 500, fichier: "#" },
-  { titre: "Histoire-Géo CEPE 2024", classe: "CEPE", matiere: "Histoire-Géo", annee: "2024", prix: 300, fichier: "#" },
-  { titre: "SVT BAC D 2024", classe: "BAC", matiere: "SVT", annee: "2024", prix: 500, fichier: "#" },
-];
-
-const list = document.getElementById('epreuves-list');
-const searchInput = document.getElementById('search');
-let currentFilter = 'all';
-
-function afficher(filter = 'all', search = '') {
-  list.innerHTML = '';
-  const filtered = epreuves.filter(e => {
-    const matchFilter = filter === 'all' || e.classe === filter;
-    const matchSearch = (e.titre + e.matiere + e.classe).toLowerCase().includes(search.toLowerCase());
-    return matchFilter && matchSearch;
-  });
-  if (filtered.length === 0) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;">Aucune épreuve trouvée.</p>';
-    return;
-  }
-  filtered.forEach(e => {
-    const div = document.createElement('div');
-    div.className = 'card';
-    div.innerHTML = `
-      <div>
-        <h3>${e.titre}</h3>
-        <p>${e.matiere} • ${e.classe} • ${e.annee} • ${e.prix} FCFA</p>
-      </div>
-      <a class="btn" href="paiement.html?titre=${encodeURIComponent(e.titre)}&prix=${e.prix}">Télécharger</a>
-    `;
-    list.appendChild(div);
-  });
-}
-
-if (searchInput) {
-  searchInput.addEventListener('input', (e) => afficher(currentFilter, e.target.value));
-}
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentFilter = btn.dataset.filter;
-    afficher(currentFilter, searchInput ? searchInput.value : '');
-  });
-});
-
-afficher();
+function get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function inscrire(){var nom=document.getElementById('iNom').value;var prenom=document.getElementById('iPrenom').value;var tel=document.getElementById('iTel').value;var code=document.getElementById('iCode').value;var type=document.getElementById('typeIns').value;if(!nom||!prenom||!tel||code.length!==4){alert('Remplis tout + code 4 chiffres');return;}var users=get('users');users.push({nom:nom,prenom:prenom,tel:tel,code:code,type:type});save('users',users);document.getElementById('msgIns').innerHTML='<div class="success">Compte cree pour '+prenom+' !</div>';document.getElementById('aNom').value=prenom+' '+nom;document.getElementById('aTel').value=tel;}
+function login(){var tel=document.getElementById('lTel').value;var code=document.getElementById('lCode').value;var u=get('users').find(function(x){return x.tel==tel&&x.code==code});if(!u){alert('Numero ou code faux');return;}alert('Bienvenue '+u.prenom);}
+function forgot(){var tel=document.getElementById('fTel').value;var nw=document.getElementById('fNew').value;var users=get('users');var u=null;for(var i=0;i<users.length;i++){if(users[i].tel==tel){u=users[i];}}if(!u||nw.length!==4){alert('Numero introuvable');return;}u.code=nw;save('users',users);alert('Code change !');}
+function demanderAbo(){var nom=document.getElementById('aNom').value;var tel=document.getElementById('aTel').value;var plan=document.getElementById('plan').value;var trans=document.getElementById('aTrans').value;if(!nom||!tel||!trans){alert('Mets nom, numero et ID transaction');return;}var abos=get('abos');abos.push({nom:nom,tel:tel,plan:plan,trans:trans,statut:'En attente'});save('abos',abos);document.getElementById('msgAbo').innerHTML='<div class="warn">Demande envoyee ! Clique maintenant sur le bouton vert WhatsApp.</div>';}
+function envoyerWhatsApp(){var nom=document.getElementById('aNom').value;var tel=document.getElementById('aTel').value;var plan=document.getElementById('plan').value;var trans=document.getElementById('aTrans').value;if(!nom||!tel||!trans){alert('Remplis d abord ton nom, numero et ID transaction');return;}var msg="Bonjour Epreuve229, je viens de payer pour mon abonnement.%0A%0ANom : "+nom+"%0AMon numero : "+tel+"%0APlan : "+plan+"%0AID MoMo : "+trans+"%0A%0AMerci de valider mon abonnement.";window.open("https://wa.me/2290152021443?text="+msg,"_blank");}
+function loginAdmin(){if(document.getElementById('adminPass').value==='1234'){document.getElementById('adminPanel').style.display='block';renderAdmin();}else{alert('Mauvais mot de passe');}}
+function publier(){var t=document.getElementById('eTitre').value;if(!t){alert('Mets le titre');return;}var eps=get('epreuves');eps.unshift({titre:t,classe:document.getElementById('eClasse').value,matiere:document.getElementById('eMatiere').value,prix:document.getElementById('ePrix').value||'Gratuit'});save('epreuves',eps);alert('Epreuve publiee !');render();renderAdmin();}
+function supprimerEpreuve(i){var eps=get('epreuves');eps.splice(i,1);save('epreuves',eps);render();renderAdmin();}
+function validerAbo(i){var abos=get('abos');abos[i].statut='Actif';save('abos',abos);renderAdmin();alert('Abonnement valide !');}
+function refuserAbo(i){var abos=get('abos');abos.splice(i,1);save('abos',abos);renderAdmin();}
+function render(){var eps=get('epreuves');if(eps.length==0){eps=[{titre:'Maths - BAC Blanc 2025',classe:'Terminale',matiere:'Maths',prix:'Gratuit'},{titre:'Francais - BEPC 2024',classe:'3eme',matiere:'Francais',prix:'500 FCFA'}];save('epreuves',eps);}var html='';for(var i=0;i<eps.length;i++){html+='<div class="epreuve"><b>'+eps[i].titre+'</b><br><small>'+eps[i].classe+' - '+eps[i].matiere+'</small><br><span class="badge">'+eps[i].prix+'</span></div>';}document.getElementById('listeEpreuves').innerHTML=html;}
+function renderAdmin(){var eps=get('epreuves');var users=get('users');var abos=get('abos');var h1='';for(var i=0;i<eps.length;i++){h1+='<div class="epreuve"><b>'+eps[i].titre+'</b> <button onclick="supprimerEpreuve('+i+')">Supprimer</button></div>';}document.getElementById('adminEpreuves').innerHTML=h1||'Aucune';var h2='';for(var j=0;j<users.length;j++){h2+='<div class="epreuve"><b>'+users[j].prenom+' '+users[j].nom+'</b> ('+users[j].type+')<br>'+users[j].tel+'</div>';}document.getElementById('adminUsers').innerHTML=h2||'Aucun';var h3='';for(var k=0;k<abos.length;k++){h3+='<div class="epreuve"><b>'+abos[k].nom+'</b> - '+abos[k].tel+'<br>'+abos[k].plan+'<br>ID: '+abos[k].trans+'<br>Statut: '+abos[k].statut+'<br>';if(abos[k].statut=='En attente'){h3+='<button onclick="validerAbo('+k+')">Valider</button> <button onclick="refuserAbo('+k+')">Refuser</button>';}h3+='</div>';}document.getElementById('adminAbos').innerHTML=h3||'Aucune demande';}
+render();
