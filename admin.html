@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Epreuve229</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.admin-box{max-width:500px;margin:30px auto;background:white;padding:20px;border-radius:12px}
+.admin-box input,.admin-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+.admin-box button{width:100%;padding:12px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold}
+</style>
+</head>
+<body>
+<header><div class="logo">Admin <span>Epreuve229</span></div></header>
+<div class="admin-box">
+  <h2>Ajouter une épreuve</h2>
+  <input type="text" id="titre" placeholder="Titre ex: Maths BEPC 2025">
+  <select id="classe"><option>BEPC</option><option>BAC</option><option>CEPE</option><option>CAP</option></select>
+  <input type="text" id="matiere" placeholder="Matière">
+  <input type="text" id="annee" placeholder="Année ex: 2025">
+  <input type="number" id="prix" placeholder="Prix FCFA ex: 500">
+  <input type="text" id="lien" placeholder="Lien du PDF (Google Drive)">
+  <button onclick="ajouter()">Ajouter</button>
+  <p id="msg" style="text-align:center;margin-top:10px;color:green"></p>
+  <p style="text-align:center;margin-top:15px"><a href="index.html">← Retour au site</a></p>
+</div>
+<script src="admin.js"></script>
+</body>
+  </html>
