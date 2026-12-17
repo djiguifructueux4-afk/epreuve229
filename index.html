@@ -13,153 +13,63 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;ma
 .btn{background:#ffcc00;border:none;padding:12px;border-radius:20px;font-weight:bold;cursor:pointer;width:100%;margin-top:12px}
 .btn2{background:#111;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
 .btnSmall{padding:8px 12px;border-radius:20px;border:1px solid #111;background:#fff;cursor:pointer;font-weight:bold}
-.active{background:#111;color:#fff}
-.hidden{display:none}.success{background:#d4edda;padding:12px;border-radius:10px;margin-top:10px;font-size:14px}
+.active{background:#111;color:#fff}.hidden{display:none}.success{background:#d4edda;padding:12px;border-radius:10px;margin-top:10px;font-size:14px}
+.warn{background:#fff3cd;padding:12px;border-radius:10px;margin-top:10px;font-size:14px}
 .epreuve{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}
 .badge{background:#ffcc00;padding:3px 8px;border-radius:10px;font-size:12px;font-weight:bold}
 .tabs{display:flex;gap:8px;margin-top:10px}
+.momo{background:#ffcc00;border:2px dashed #111;padding:14px;border-radius:12px;text-align:center;margin-top:12px}
+.momo b{font-size:20px;letter-spacing:1px}
 </style>
 </head>
 <body>
 <header><b>EPREUVE229</b><div><a href="#" onclick="go('home')">Accueil</a><a href="#" onclick="go('inscription')">S'inscrire</a><a href="#" onclick="go('login')">Connexion</a><a href="#" onclick="go('admin')">Admin</a></div></header>
 <div class="container">
-
-<!-- ACCUEIL -->
 <div id="home">
-  <div class="card"><h2>📚 Épreuves disponibles</h2><p id="welcome">Bienvenue ! Crée ton compte pour débloquer.</p><br><button class="btn" onclick="go('inscription')">📝 S'inscrire</button><button class="btn2" onclick="go('abo')">⭐ S'abonner - 1000 F / mois</button></div>
-  <div class="card"><h3>🔍 Toutes les épreuves (Démo)</h3><div id="listeEpreuves"></div></div>
+  <div class="card"><h2>📚 Épreuves disponibles</h2><p id="welcome">Bienvenue !</p><br><button class="btn" onclick="go('inscription')">📝 S'inscrire</button><button class="btn2" onclick="go('abo')">⭐ S'abonner - 1000 F / mois</button></div>
+  <div class="card"><h3>🔍 Toutes les épreuves</h3><div id="listeEpreuves"></div></div>
 </div>
-
-<!-- INSCRIPTION -->
 <div id="inscription" class="card hidden">
   <h2>📝 Inscription</h2>
   <div class="tabs"><button id="tabEleve" class="btnSmall active" onclick="setType('eleve')">Élève</button><button id="tabEtud" class="btnSmall" onclick="setType('etudiant')">Étudiant</button></div>
-  <input id="iNom" placeholder="Nom"><input id="iPrenom" placeholder="Prénom"><input id="iTel" placeholder="Numéro WhatsApp / Téléphone" type="tel">
-  <input id="iCode" placeholder="Crée ton code à 4 chiffres (ex: 1234)" maxlength="4" inputmode="numeric">
-  <p id="codeHelp" style="font-size:13px;color:#555;margin-top:6px">Élève : choisis un code à 4 chiffres que tu retiens.</p>
-  <button class="btn" onclick="inscrire()">Créer mon compte</button>
-  <div id="msgIns"></div>
+  <input id="iNom" placeholder="Nom"><input id="iPrenom" placeholder="Prénom"><input id="iTel" placeholder="Numéro WhatsApp" type="tel">
+  <input id="iCode" placeholder="Code à 4 chiffres" maxlength="4" inputmode="numeric">
+  <button class="btn" onclick="inscrire()">Créer mon compte</button><div id="msgIns"></div>
   <p style="text-align:center;margin-top:10px;font-size:14px">Déjà un compte ? <a href="#" onclick="go('login')">Se connecter</a></p>
 </div>
-
-<!-- LOGIN -->
 <div id="login" class="card hidden">
-  <h2>🔑 Se connecter</h2>
-  <input id="lTel" placeholder="Ton numéro" type="tel">
-  <input id="lCode" placeholder="Ton code 4 chiffres / 4 derniers chiffres NPI" maxlength="4" inputmode="numeric">
+  <h2>🔑 Se connecter</h2><input id="lTel" placeholder="Ton numéro" type="tel"><input id="lCode" placeholder="Ton code 4 chiffres" maxlength="4" inputmode="numeric">
   <button class="btn" onclick="login()">Se connecter</button><div id="msgLogin"></div>
   <p style="text-align:center;margin-top:10px;font-size:14px"><a href="#" onclick="go('forgot')">Mot de passe oublié ?</a></p>
 </div>
-
-<!-- MOT DE PASSE OUBLIE -->
 <div id="forgot" class="card hidden">
-  <h2>🔄 Mot de passe oublié</h2>
-  <input id="fTel" placeholder="Ton numéro" type="tel">
-  <input id="fNew" placeholder="Nouveau code 4 chiffres" maxlength="4" inputmode="numeric">
+  <h2>🔄 Mot de passe oublié</h2><input id="fTel" placeholder="Ton numéro" type="tel"><input id="fNew" placeholder="Nouveau code 4 chiffres" maxlength="4" inputmode="numeric">
   <button class="btn" onclick="forgot()">Changer mon code</button><div id="msgForgot"></div>
 </div>
-
-<!-- ABONNEMENT -->
 <div id="abo" class="card hidden">
-  <h2>⭐ Abonnement en ligne</h2>
-  <p>Paye en ligne et débloque tout de suite (Mode Démo pour l'instant).</p>
+  <h2>⭐ S'abonner - Paiement MoMo</h2>
   <select id="plan"><option value="1 mois - 1000 FCFA">1 mois - 1000 FCFA</option><option value="3 mois - 2500 FCFA">3 mois - 2500 FCFA</option><option value="1 an - 8000 FCFA">1 an - 8000 FCFA</option></select>
-  <input id="aNom" placeholder="Nom pour l'abonnement"><input id="aTel" placeholder="Numéro MoMo" type="tel">
-  <button class="btn" onclick="payer()">💳 Payer en ligne (Démo)</button>
-  <p style="font-size:12px;color:#777;margin-top:8px">Démo : aucun argent n'est débité. Après, on relie ton compte MoMo à Fedapay et le vrai paiement s'activera ici.</p>
-  <div id="msgAbo"></div>
-</div>
-
-<!-- ADMIN -->
-<div id="admin" class="card hidden">
-  <h2>🔐 Admin - Toi seul</h2>
-  <div id="adminLogin"><p>Mot de passe admin :</p><input id="adminPass" type="password" placeholder="Mot de passe"><button class="btn2" onclick="loginAdmin()">Entrer</button></div>
-  <div id="adminPanel" class="hidden">
-    <h3 style="margin-top:10px">➕ Publier une épreuve</h3>
-    <input id="eTitre" placeholder="Titre : Ex: Maths BAC 2024"><input id="eClasse" placeholder="Classe : Ex: Terminale / 3ème"><input id="eMatiere" placeholder="Matière : Ex: Maths"><input id="ePrix" placeholder="Prix : Ex: Gratuit ou 500 FCFA">
-    <button class="btn" onclick="publier()">Publier l'épreuve</button>
-    <h3 style="margin-top:18px">📚 Épreuves publiées</h3><div id="adminEpreuves"></div>
-    <h3 style="margin-top:15px">👥 Utilisateurs</h3><div id="adminUsers"></div>
-    <h3 style="margin-top:15px">⭐ Abonnés</h3><div id="adminAbos"></div>
-    <button class="btn2" style="background:#dc3545" onclick="localStorage.clear();location.reload()">Tout effacer (Reset)</button>
-  </div>
-</div>
-
-</div>
-<script>
-let typeIns='eleve';
-function get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function go(id){['home','inscription','login','forgot','abo','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});render();}
-function setType(t){typeIns=t;document.getElementById('tabEleve').classList.toggle('active',t=='eleve');document.getElementById('tabEtud').classList.toggle('active',t=='etudiant');document.getElementById('iCode').placeholder=t=='eleve'?'Crée ton code à 4 chiffres':'4 derniers chiffres de ton NPI';document.getElementById('codeHelp').innerText=t=='eleve'?'Élève : choisis un code à 4 chiffres que tu retiens.':'Étudiant : mets les 4 derniers chiffres de ton NPI. Ce sera ton code de connexion.';}
-
-function inscrire(){
- let nom=document.getElementById('iNom').value.trim(), prenom=document.getElementById('iPrenom').value.trim(), tel=document.getElementById('iTel').value.trim(), code=document.getElementById('iCode').value.trim();
- if(!nom||!prenom||!tel||code.length!==4||isNaN(code)){alert('Remplis tout : nom, prénom, numéro et code à 4 chiffres');return;}
- let users=get('users'); if(users.find(u=>u.tel==tel)){alert('Ce numéro a déjà un compte. Connecte-toi.');go('login');return;}
- users.push({nom,prenom,tel,code,type:typeIns,date:new Date().toLocaleDateString()});save('users',users);
- localStorage.setItem('current',JSON.stringify({nom,prenom,tel,type:typeIns}));
- document.getElementById('msgIns').innerHTML='<div class="success">✅ Compte créé '+prenom+' ! Tu peux t\'abonner maintenant.</div>';
- document.getElementById('aNom').value=prenom+' '+nom;document.getElementById('aTel').value=tel;setTimeout(()=>go('abo'),800);
-}
-function login(){
- let tel=document.getElementById('lTel').value.trim(), code=document.getElementById('lCode').value.trim();
- let u=get('users').find(x=>x.tel==tel&&x.code==code);
- if(!u){document.getElementById('msgLogin').innerHTML='<div class="success" style="background:#f8d7da">❌ Numéro ou code faux. Vérifie ou fais Mot de passe oublié.</div>';return;}
- localStorage.setItem('current',JSON.stringify(u));document.getElementById('msgLogin').innerHTML='<div class="success">✅ Bienvenue '+u.prenom+' !</div>';setTimeout(()=>go('home'),700);
-}
-function forgot(){
- let tel=document.getElementById('fTel').value.trim(), nw=document.getElementById('fNew').value.trim();
- let users=get('users'), u=users.find(x=>x.tel==tel);
- if(!u||nw.length!==4){alert('Numéro introuvable ou nouveau code pas à 4 chiffres');return;}
- u.code=nw;save('users',users);document.getElementById('msgForgot').innerHTML='<div class="success">✅ Code changé ! Connecte-toi avec '+nw+'</div>';
-}
-function payer(){
- let nom=document.getElementById('aNom').value.trim(), tel=document.getElementById('aTel').value.trim(), plan=document.getElementById('plan').value;
- if(!nom||!tel){alert('Mets ton nom et ton numéro MoMo');return;}
- let abos=get('abos');abos.push({nom,tel,plan,date:new Date().toLocaleDateString(),statut:'Payé (Démo)'});save('abos',abos);
- document.getElementById('msgAbo').innerHTML='<div class="success">✅ Paiement démo réussi ! Abonnement <b>'+plan+'</b> activé pour '+nom+'.<br><br>En vrai avec Fedapay, ce sera MoMo qui débitera ici.</div>';
-}
-function loginAdmin(){
- if(document.getElementById('adminPass').value==='1234'){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdmin();}
- else alert('Mauvais mot de passe admin');
-}
-function publier(){
- let t=document.getElementById('eTitre').value.trim(), c=document.getElementById('eClasse').value.trim(), m=document.getElementById('eMatiere').value.trim(), p=document.getElementById('ePrix').value.trim()||'Gratuit';
- if(!t){alert('Mets au moins le titre');return;}
- let eps=get('epreuves');eps.unshift({titre:t,classe:c,matiere:m,prix:p});save('epreuves',eps);
- document.getElementById('eTitre').value='';alert('✅ Épreuve publiée !');render();renderAdmin();
-}
-function supprimerEpreuve(i){let eps=get('epreuves');eps.splice(i,1);save('epreuves',eps);render();renderAdmin();}
-function render(){
- let eps=get('epreuves');
- if(eps.length==0){eps=[{titre:'Maths - BAC Blanc 2025',classe:'Terminale',matiere:'Maths',prix:'Gratuit (Démo)'},{titre:'Français - BEPC 2024',classe:'3ème',matiere:'Français',prix:'500 FCFA (Démo)'},{titre:'Physique - BAC 2024',classe:'Terminale',matiere:'Physique',prix:'Gratuit (Démo)'}];save('epreuves',eps);}
- document.getElementById('listeEpreuves').innerHTML=eps.map(e=>'<div class="epreuve"><b>'+e.titre+'</b><br><small>'+e.classe+' • '+e.matiere+'</small><br><span class="badge">'+e.prix+'</span> <button class="btnSmall" style="float:right" onclick="go(\'abo\')">Voir</button></div>').join('');
- let cur=JSON.parse(localStorage.getItem('current')||'null'); if(cur) document.getElementById('welcome').innerHTML='✅ Connecté : <b>'+cur.prenom+' '+cur.nom+'</b> ('+cur.type+')';
-}
-function renderAdmin(){
- let eps=get('epreuves'), users=get('users'), abos=get('abos');
- document.getElementById('adminEpreuves').innerHTML=eps.map((e,i)=>'<div class="epreuve"><b>'+e.titre+'</b> - '+e.classe+' <button class="btnSmall" onclick="supprimerEpreuve('+i+')">Supprimer</button></div>').join('')||'Aucune';
- document.getElementById('adminUsers').innerHTML=users.map(u=>'<div class="epreuve"><b>'+u.prenom+' '+u.nom+'</b> ('+u.type+')<br>'+u.tel+' - Code: '+u.code+'</div>').join('')||'Aucun';
- document.getElementById('adminAbos').innerHTML=abos.map(a=>'<div class="epreuve"><b>'+a.nom+'</b> - '+a.tel+'<br><span class="badge">'+a.plan+'</span> '+a.statut+'</div>').join('')||'Aucun';
-}
-render();
-</script>
-</body>
-  </html><script>
+  <input id="aNom" placeholder="Ton nom"><input id="aTel" placeholder="Ton numéro" type="tel">
+  <div class="momo">📱 Envoie le montant sur l'un des 2 numéros :<br><br><b>0152021443</b><br><small>MTN MoMo - Fructueux Kayodé</small><br><br><b>0158365345</b><br><small>MoMo - Fructueux Kayodé</small></div>
+  <input id="aTrans" placeholder="ID de transaction MoMo après paiement">
+  <button class="btn" onclick="demanderAbo()">✅ J'ai payé, valider ma demande</button><script>
 let typeIns='eleve';
 function get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function go(id){['home','inscription','login','forgot','abo','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});render();}
 function setType(t){typeIns=t;document.getElementById('tabEleve').classList.toggle('active',t=='eleve');document.getElementById('tabEtud').classList.toggle('active',t=='etudiant');}
-function inscrire(){let nom=document.getElementById('iNom').value.trim(),prenom=document.getElementById('iPrenom').value.trim(),tel=document.getElementById('iTel').value.trim(),code=document.getElementById('iCode').value.trim();if(!nom||!prenom||!tel||code.length!==4){alert('Remplis tout + code 4 chiffres');return;}let users=get('users');users.push({nom,prenom,tel,code,type:typeIns});save('users',users);document.getElementById('msgIns').innerHTML='<div class="success">✅ Compte créé '+prenom+' !</div>';setTimeout(()=>go('abo'),800);}
+function inscrire(){let nom=document.getElementById('iNom').value.trim(),prenom=document.getElementById('iPrenom').value.trim(),tel=document.getElementById('iTel').value.trim(),code=document.getElementById('iCode').value.trim();if(!nom||!prenom||!tel||code.length!==4){alert('Remplis tout + code 4 chiffres');return;}let users=get('users');users.push({nom,prenom,tel,code,type:typeIns});save('users',users);document.getElementById('msgIns').innerHTML='<div class="success">✅ Compte créé '+prenom+' !</div>';document.getElementById('aNom').value=prenom+' '+nom;document.getElementById('aTel').value=tel;setTimeout(()=>go('abo'),800);}
 function login(){let tel=document.getElementById('lTel').value.trim(),code=document.getElementById('lCode').value.trim();let u=get('users').find(x=>x.tel==tel&&x.code==code);if(!u){alert('Numéro ou code faux');return;}localStorage.setItem('current',JSON.stringify(u));alert('Bienvenue '+u.prenom);go('home');}
 function forgot(){let tel=document.getElementById('fTel').value.trim(),nw=document.getElementById('fNew').value.trim();let users=get('users'),u=users.find(x=>x.tel==tel);if(!u||nw.length!==4){alert('Numéro introuvable');return;}u.code=nw;save('users',users);alert('Code changé !');go('login');}
-function payer(){let nom=document.getElementById('aNom').value.trim(),tel=document.getElementById('aTel').value.trim(),plan=document.getElementById('plan').value;if(!nom||!tel){alert('Mets nom + numéro MoMo');return;}let abos=get('abos');abos.push({nom,tel,plan,date:new Date().toLocaleDateString(),statut:'Payé (Démo)'});save('abos',abos);document.getElementById('msgAbo').innerHTML='<div class="success">✅ Paiement démo réussi ! '+plan+'</div>';}
+function demanderAbo(){let nom=document.getElementById('aNom').value.trim(),tel=document.getElementById('aTel').value.trim(),plan=document.getElementById('plan').value,trans=document.getElementById('aTrans').value.trim();if(!nom||!tel||!trans){alert('Mets ton nom, ton numéro et ton ID de transaction MoMo');return;}let abos=get('abos');abos.push({nom,tel,plan,trans,date:new Date().toLocaleDateString(),statut:'En attente'});save('abos',abos);document.getElementById('msgAbo').innerHTML='<div class="warn">⏳ Demande envoyée ! Plan : '+plan+'<br>ID : '+trans+'<br>L\'admin va vérifier ton paiement MoMo et activer.</div>';}
+function validerAbo(i){let abos=get('abos');abos[i].statut='Actif ✅';save('abos',abos);renderAdmin();alert('Abonnement validé !');}
+function refuserAbo(i){let abos=get('abos');abos.splice(i,1);save('abos',abos);renderAdmin();}
 function loginAdmin(){if(document.getElementById('adminPass').value==='1234'){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdmin();}else alert('Mauvais mot de passe');}
 function publier(){let t=document.getElementById('eTitre').value.trim(),c=document.getElementById('eClasse').value.trim(),m=document.getElementById('eMatiere').value.trim(),p=document.getElementById('ePrix').value.trim()||'Gratuit';if(!t){alert('Mets le titre');return;}let eps=get('epreuves');eps.unshift({titre:t,classe:c,matiere:m,prix:p});save('epreuves',eps);alert('✅ Épreuve publiée !');render();renderAdmin();}
 function supprimerEpreuve(i){let eps=get('epreuves');eps.splice(i,1);save('epreuves',eps);render();renderAdmin();}
-function render(){let eps=get('epreuves');if(eps.length==0){eps=[{titre:'Maths - BAC Blanc 2025',classe:'Terminale',matiere:'Maths',prix:'Gratuit (Démo)'},{titre:'Français - BEPC 2024',classe:'3ème',matiere:'Français',prix:'500 FCFA (Démo)'}];save('epreuves',eps);}document.getElementById('listeEpreuves').innerHTML=eps.map(e=>'<div class="epreuve"><b>'+e.titre+'</b><br><small>'+e.classe+' • '+e.matiere+'</small><br><span class="badge">'+e.prix+'</span> <button class="btnSmall" style="float:right" onclick="go(\'abo\')">Voir</button></div>').join('');}
-function renderAdmin(){let eps=get('epreuves'),users=get('users'),abos=get('abos');document.getElementById('adminEpreuves').innerHTML=eps.map((e,i)=>'<div class="epreuve"><b>'+e.titre+'</b> <button class="btnSmall" onclick="supprimerEpreuve('+i+')">Supprimer</button></div>').join('')||'Aucune';document.getElementById('adminUsers').innerHTML=users.map(u=>'<div class="epreuve"><b>'+u.prenom+' '+u.nom+'</b> ('+u.type+')<br>'+u.tel+'</div>').join('')||'Aucun';document.getElementById('adminAbos').innerHTML=abos.map(a=>'<div class="epreuve"><b>'+a.nom+'</b> - '+a.plan+'</div>').join('')||'Aucun';}
+function render(){let eps=get('epreuves');if(eps.length==0){eps=[{titre:'Maths - BAC Blanc 2025',classe:'Terminale',matiere:'Maths',prix:'Gratuit'},{titre:'Français - BEPC 2024',classe:'3ème',matiere:'Français',prix:'500 FCFA'}];save('epreuves',eps);}document.getElementById('listeEpreuves').innerHTML=eps.map(e=>'<div class="epreuve"><b>'+e.titre+'</b><br><small>'+e.classe+' • '+e.matiere+'</small><br><span class="badge">'+e.prix+'</span> <button class="btnSmall" style="float:right" onclick="go(\'abo\')">Voir</button></div>').join('');}
+function renderAdmin(){let eps=get('epreuves'),users=get('users'),abos=get('abos');document.getElementById('adminEpreuves').innerHTML=eps.map((e,i)=>'<div class="epreuve"><b>'+e.titre+'</b> <button class="btnSmall" onclick="supprimerEpreuve('+i+')">Supprimer</button></div>').join('')||'Aucune';document.getElementById('adminUsers').innerHTML=users.map(u=>'<div class="epreuve"><b>'+u.prenom+' '+u.nom+'</b> ('+u.type+')<br>'+u.tel+'</div>').join('')||'Aucun';document.getElementById('adminAbos').innerHTML=abos.map((a,i)=>'<div class="epreuve"><b>'+a.nom+'</b> - '+a.tel+'<br><span class="badge">'+a.plan+'</span><br>ID MoMo : <b>'+a.trans+'</b><br>Statut : <b>'+a.statut+'</b><br>'+(a.statut=='En attente'?'<button class="btnSmall" style="background:#28a745;color:#fff;border:none;margin-top:6px" onclick="validerAbo('+i+')">✅ Valider</button> <button class="btnSmall" style="background:#dc3545;color:#fff;border:none;margin-top:6px" onclick="refuserAbo('+i+')">❌ Refuser</button>':'')+'</div>').join('')||'Aucune demande';}
 render();
-  </script>
+</script>
+</body>
+  </html>
