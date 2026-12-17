@@ -3,21 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Epreuve229 - Profil</title>
+<title>Epreuve229</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
   body{background:#f2f2f2;color:#111}
-  header{background:#111;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-  header b{font-size:20px}
-  header a{color:#fff;text-decoration:none;margin-left:12px;font-size:14px}
-  .btn{background:#ffcc00;color:#000;padding:10px 16px;border-radius:20px;border:none;font-weight:bold;cursor:pointer}
+  header{background:#111;color:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+  header b{font-size:18px}
+  header a{color:#fff;text-decoration:none;margin-left:10px;font-size:13px}
+  .btn{background:#ffcc00;color:#000;padding:11px 16px;border-radius:20px;border:none;font-weight:bold;cursor:pointer}
+  .btn2{background:#111;color:#fff;padding:11px 16px;border-radius:20px;border:none;font-weight:bold;cursor:pointer}
   .container{max-width:480px;margin:20px auto;padding:0 15px}
   .card{background:#fff;border-radius:15px;padding:20px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-  .card h2{margin-bottom:8px}
-  .card p{color:#555;font-size:14px;line-height:1.5}
-  input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:10px}
+  input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:10px}
   .hidden{display:none}
   .success{background:#d4edda;color:#155724;padding:12px;border-radius:10px;margin-top:10px;font-size:14px}
+  .item{border-bottom:1px solid #eee;padding:10px 0;font-size:14px}
+  .item b{color:#111}
+  .badge{background:#ffcc00;padding:3px 8px;border-radius:10px;font-size:12px}
 </style>
 </head>
 <body>
@@ -26,7 +28,8 @@
   <b>EPREUVE229</b>
   <div>
     <a href="#profil">Profil</a>
-    <a href="#inscription" onclick="showForm()">S'inscrire</a>
+    <a href="#inscription" onclick="show('inscription')">S'inscrire</a>
+    <a href="#admin" onclick="showAdmin()">Admin</a>
   </div>
 </header>
 
@@ -35,15 +38,14 @@
   <div class="card" id="profil">
     <h2>👤 Mon Profil</h2>
     <p>Bienvenue sur Epreuve229.</p>
-    <p>Crée ton compte, abonne-toi et accède à tout le contenu.</p>
+    <p id="profilInfo">Pas encore connecté.</p>
     <br>
-    <button class="btn" onclick="showForm()">Créer un compte</button>
-    <button class="btn" style="background:#111;color:#fff;margin-left:8px" onclick="showAbo()">S'abonner</button>
+    <button class="btn" onclick="show('inscription')">Créer un compte</button>
+    <button class="btn2" style="margin-left:6px" onclick="show('abo')">S'abonner</button>
   </div>
 
   <div class="card hidden" id="inscription">
     <h2>📝 S'inscrire</h2>
-    <p>Crée ton compte en 10 secondes :</p>
     <input type="text" id="nom" placeholder="Ton nom">
     <input type="tel" id="tel" placeholder="Ton numéro WhatsApp">
     <input type="password" id="pass" placeholder="Mot de passe">
@@ -52,35 +54,82 @@
   </div>
 
   <div class="card hidden" id="abo">
-    <h2>⭐ Abonnement</h2>
-    <p><b>1 mois :</b> 1000 FCFA</p>
-    <p><b>3 mois :</b> 2500 FCFA</p>
-    <p><b>1 an :</b> 8000 FCFA</p>
-    <br>
-    <button class="btn" style="width:100%" onclick="alert('Merci ! Contacte-nous sur WhatsApp pour valider ton abonnement.')">Je m'abonne</button>
+    <h2>⭐ S'abonner</h2>
+    <p>Choisis ton abonnement :</p>
+    <select id="plan">
+      <option value="1 mois - 1000 FCFA">1 mois - 1000 FCFA</option>
+      <option value="3 mois - 2500 FCFA">3 mois - 2500 FCFA</option>
+      <option value="1 an - 8000 FCFA">1 an - 8000 FCFA</option>
+    </select>
+    <input type="text" id="aboNom" placeholder="Ton nom pour l'abonnement">
+    <input type="tel" id="aboTel" placeholder="Ton numéro WhatsApp">
+    <button class="btn" style="width:100%;margin-top:12px" onclick="abonner()">Valider mon abonnement</button>
+    <div id="msg2"></div>
+  </div>
+
+  <div class="card hidden" id="admin">
+    <h2>🔐 Admin</h2>
+    <div id="adminLogin">
+      <p>Mot de passe admin : <b>1234</b></p>
+      <input type="password" id="adminPass" placeholder="Mot de passe admin">
+      <button class="btn2" style="width:100%;margin-top:12px" onclick="loginAdmin()">Entrer</button>
+    </div>
+    <div id="adminPanel" class="hidden">
+      <h3 style="margin-top:10px">👥 Inscrits :</h3>
+      <div id="listeInscrits"></div>
+      <h3 style="margin-top:15px">⭐ Abonnés :</h3>
+      <div id="listeAbos"></div>
+      <button class="btn2" style="width:100%;margin-top:15px;background:#dc3545" onclick="vider()">Tout effacer</button>
+    </div>
   </div>
 
   <div class="card">
     <h2>📚 Contenu</h2>
-    <p>Ton contenu, tes épreuves, tes cours vont apparaître ici.</p>
+    <p>Tes épreuves et cours vont apparaître ici.</p>
   </div>
 
 </div>
 
 <script>
-function showForm(){
-  document.getElementById('inscription').classList.remove('hidden');
-  document.getElementById('inscription').scrollIntoView({behavior:'smooth'});
+function show(id){
+  document.getElementById(id).classList.remove('hidden');
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
-function showAbo(){
-  document.getElementById('abo').classList.remove('hidden');
-  document.getElementById('abo').scrollIntoView({behavior:'smooth'});
-}
+function getData(k){ try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]} }
+function saveData(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+
 function inscrire(){
-  var nom = document.getElementById('nom').value;
-  if(!nom){ alert('Mets ton nom d\'abord'); return; }
-  document.getElementById('msg1').innerHTML = '<div class="success">✅ Bienvenue '+nom+' ! Ton compte est créé.</div>';
+  var nom=document.getElementById('nom').value.trim();
+  var tel=document.getElementById('tel').value.trim();
+  if(!nom||!tel){ alert('Mets ton nom et ton numéro'); return; }
+  var users=getData('users'); users.push({nom:nom,tel:tel,date:new Date().toLocaleDateString()}); saveData('users',users);
+  document.getElementById('profilInfo').innerHTML='✅ Connecté : <b>'+nom+'</b> - '+tel;
+  document.getElementById('msg1').innerHTML='<div class="success">✅ Bienvenue '+nom+' ! Compte créé.</div>';
+  document.getElementById('aboNom').value=nom; document.getElementById('aboTel').value=tel;
+  show('abo');
 }
+
+function abonner(){
+  var nom=document.getElementById('aboNom').value.trim();
+  var tel=document.getElementById('aboTel').value.trim();
+  var plan=document.getElementById('plan').value;
+  if(!nom||!tel){ alert('Mets ton nom et ton numéro pour t\'abonner'); return; }
+  var abos=getData('abos'); abos.push({nom:nom,tel:tel,plan:plan,date:new Date().toLocaleDateString()}); saveData('abos',abos);
+  document.getElementById('msg2').innerHTML='<div class="success">✅ Merci '+nom+' ! Abonnement <b>'+plan+'</b> enregistré. Envoie le paiement sur WhatsApp pour activer.</div>';
+}
+
+function showAdmin(){ show('admin'); }
+
+function loginAdmin(){
+  if(document.getElementById('adminPass').value==='1234'){
+    document.getElementById('adminLogin').classList.add('hidden');
+    document.getElementById('adminPanel').classList.remove('hidden');
+    var users=getData('users'), abos=getData('abos');
+    document.getElementById('listeInscrits').innerHTML = users.length ? users.map(u=>'<div class="item"><b>'+u.nom+'</b> - '+u.tel+' <br><small>'+u.date+'</small></div>').join('') : '<p>Aucun inscrit pour l\'instant</p>';
+    document.getElementById('listeAbos').innerHTML = abos.length ? abos.map(a=>'<div class="item"><b>'+a.nom+'</b> - '+a.tel+'<br><span class="badge">'+a.plan+'</span> <small>'+a.date+'</small></div>').join('') : '<p>Aucun abonné pour l\'instant</p>';
+  } else { alert('Mauvais mot de passe. C\'est 1234'); }
+}
+function vider(){ if(confirm('Effacer tout ?')){ localStorage.removeItem('users'); localStorage.removeItem('abos'); location.reload(); } }
 </script>
 </body>
-</html>
+ </html>
