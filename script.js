@@ -1,15 +1,138 @@
-function get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function inscrire(){var nom=document.getElementById('iNom').value;var prenom=document.getElementById('iPrenom').value;var tel=document.getElementById('iTel').value;var code=document.getElementById('iCode').value;var type=document.getElementById('typeIns').value;if(!nom||!prenom||!tel||code.length!==4){alert('Remplis tout + code 4 chiffres');return;}var users=get('users');users.push({nom:nom,prenom:prenom,tel:tel,code:code,type:type});save('users',users);document.getElementById('msgIns').innerHTML='<div class="success">Compte cree pour '+prenom+' !</div>';document.getElementById('aNom').value=prenom+' '+nom;document.getElementById('aTel').value=tel;}
-function login(){var tel=document.getElementById('lTel').value;var code=document.getElementById('lCode').value;var u=get('users').find(function(x){return x.tel==tel&&x.code==code});if(!u){alert('Numero ou code faux');return;}alert('Bienvenue '+u.prenom);}
-function forgot(){var tel=document.getElementById('fTel').value;var nw=document.getElementById('fNew').value;var users=get('users');var u=null;for(var i=0;i<users.length;i++){if(users[i].tel==tel){u=users[i];}}if(!u||nw.length!==4){alert('Numero introuvable');return;}u.code=nw;save('users',users);alert('Code change !');}
-function demanderAbo(){var nom=document.getElementById('aNom').value;var tel=document.getElementById('aTel').value;var plan=document.getElementById('plan').value;var trans=document.getElementById('aTrans').value;if(!nom||!tel||!trans){alert('Mets nom, numero et ID transaction');return;}var abos=get('abos');abos.push({nom:nom,tel:tel,plan:plan,trans:trans,statut:'En attente'});save('abos',abos);document.getElementById('msgAbo').innerHTML='<div class="warn">Demande envoyee ! Clique maintenant sur le bouton vert WhatsApp.</div>';}
-function envoyerWhatsApp(){var nom=document.getElementById('aNom').value;var tel=document.getElementById('aTel').value;var plan=document.getElementById('plan').value;var trans=document.getElementById('aTrans').value;if(!nom||!tel||!trans){alert('Remplis d abord ton nom, numero et ID transaction');return;}var msg="Bonjour Epreuve229, je viens de payer pour mon abonnement.%0A%0ANom : "+nom+"%0AMon numero : "+tel+"%0APlan : "+plan+"%0AID MoMo : "+trans+"%0A%0AMerci de valider mon abonnement.";window.open("https://wa.me/2290152021443?text="+msg,"_blank");}
-function loginAdmin(){if(document.getElementById('adminPass').value==='7788'){document.getElementById('adminPanel').style.display='block';renderAdmin();}else{alert('Mauvais mot de passe');}}
-function publier(){var t=document.getElementById('eTitre').value;if(!t){alert('Mets le titre');return;}var eps=get('epreuves');eps.unshift({titre:t,classe:document.getElementById('eClasse').value,matiere:document.getElementById('eMatiere').value,prix:document.getElementById('ePrix').value||'Gratuit'});save('epreuves',eps);alert('Epreuve publiee !');render();renderAdmin();}
-function supprimerEpreuve(i){var eps=get('epreuves');eps.splice(i,1);save('epreuves',eps);render();renderAdmin();}
-function validerAbo(i){var abos=get('abos');abos[i].statut='Actif';save('abos',abos);renderAdmin();alert('Abonnement valide !');}
-function refuserAbo(i){var abos=get('abos');abos.splice(i,1);save('abos',abos);renderAdmin();}
-function render(){var eps=get('epreuves');var html='';if(eps.length==0){html='<p>Aucune epreuve pour le moment.</p>';}for(var i=0;i<eps.length;i++){html+='<div class="epreuve"><b>'+eps[i].titre+'</b><br><small>'+eps[i].classe+' - '+eps[i].matiere+'</small><br><span class="badge">'+eps[i].prix+'</span></div>';}document.getElementById('listeEpreuves').innerHTML=html;}
-function renderAdmin(){var eps=get('epreuves');var users=get('users');var abos=get('abos');var h1='';for(var i=0;i<eps.length;i++){h1+='<div class="epreuve"><b>'+eps[i].titre+'</b> <button onclick="supprimerEpreuve('+i+')">Supprimer</button></div>';}document.getElementById('adminEpreuves').innerHTML=h1||'Aucune';var h2='';for(var j=0;j<users.length;j++){h2+='<div class="epreuve"><b>'+users[j].prenom+' '+users[j].nom+'</b> ('+users[j].type+')<br>'+users[j].tel+'</div>';}document.getElementById('adminUsers').innerHTML=h2||'Aucun';var h3='';for(var k=0;k<abos.length;k++){h3+='<div class="epreuve"><b>'+abos[k].nom+'</b> - '+abos[k].tel+'<br>'+abos[k].plan+'<br>ID: '+abos[k].trans+'<br>Statut: '+abos[k].statut+'<br>';if(abos[k].statut=='En attente'){h3+='<button onclick="validerAbo('+k+')">Valider</button> <button onclick="refuserAbo('+k+')">Refuser</button>';}h3+='</div>';}document.getElementById('adminAbos').innerHTML=h3||'Aucune demande';}
-render();
+// script.js - VERSION EN LIGNE SANS DEMO
+// let epreuvesDemo = [];
+
+function getEpreuvesSite() {
+  let ajoutees = JSON.parse(localStorage.getItem("epreuves229") || "[]");
+  return [...ajoutees, ...epreuvesDemo];
+}
+
+function estAbonne() {
+  let user = JSON.parse(localStorage.getItem("user229") || "null");
+  if (!user || !user.abonne) return false;
+  return new Date() < new Date(user.finAbo);
+}
+
+function remplirFiltres() {
+  let liste = getEpreuvesSite();
+  let classes = [...new Set(liste.map(e => e.classe))];
+  let matieres = [...new Set(liste.map(e => e.matiere))];
+  let selC = document.getElementById("filtre-classe");
+  let selM = document.getElementById("filtre-matiere");
+  if (!selC) return;
+  let valC = selC.value, valM = selM.value;
+  selC.innerHTML = '<option value="tout">Toutes les classes</option>' + classes.map(c => `<option value="${c}">${c}</option>`).join("");
+  selM.innerHTML = '<option value="tout">Toutes les matières</option>' + matieres.map(m => `<option value="${m}">${m}</option>`).join("");
+  selC.value = valC; selM.value = valM;
+}
+
+function afficherEpreuves() {
+  let liste = getEpreuvesSite();
+  let recherche = (document.getElementById("recherche")?.value || "").toLowerCase();
+  let fClasse = document.getElementById("filtre-classe")?.value || "tout";
+  let fMatiere = document.getElementById("filtre-matiere")?.value || "tout";
+  let zone = document.getElementById("liste-epreuves");
+  if (!zone) return;
+  let abo = estAbonne();
+  remplirFiltres();
+  let filtre = liste.filter(e => {
+    if (fClasse !== "tout" && e.classe !== fClasse) return false;
+    if (fMatiere !== "tout" && e.matiere !== fMatiere) return false;
+    if (recherche && !(e.titre + e.classe + e.matiere).toLowerCase().includes(recherche)) return false;
+    return true;
+  });
+  if (filtre.length === 0) {
+    zone.innerHTML = "<div style='text-align:center;padding:30px;background:white;border-radius:12px;margin:15px'><h3>🚀 Les épreuves arrivent très bientôt !</h3><p>Topologie, Logique, Electromagnétisme, OMP, TEEO...<br>Inscris-toi déjà pour être le premier informé.</p><button class='btn-vert' onclick=\"allerCompte()\">Créer mon compte gratuit</button></div>";
+    return;
+  }
+  zone.innerHTML = "";
+  filtre.forEach(e => {
+    let bouton = abo
+      ? `<a href="${e.fichier}" download><button class="btn-vert">⬇ Télécharger PDF</button></a>`
+      : `<button class="btn-vert" onclick="voirAbonnement()">🔒 S'abonner 1000F pour télécharger</button>`;
+    zone.innerHTML += `<div class="carte"><b>${e.titre}</b><br>📚 ${e.classe} - ${e.matiere} - ${e.annee}<br>${bouton}</div>`;
+  });
+}
+
+function choisirType(t) {
+  document.getElementById("btn-eleve").classList.toggle("active", t === "eleve");
+  document.getElementById("btn-etudiant").classList.toggle("active", t === "etudiant");
+  document.getElementById("form-eleve").style.display = t === "eleve" ? "block" : "none";
+  document.getElementById("form-etudiant").style.display = t === "etudiant" ? "block" : "none";
+}
+function inscrireEleve() {
+  let tel = document.getElementById("tel-eleve").value;
+  let pass = document.getElementById("pass-eleve").value;
+  if (tel.length < 8 || pass.length !== 4) { document.getElementById("msg-compte").innerText = "Numéro invalide ou mot de passe 4 chiffres"; return; }
+  localStorage.setItem("user229", JSON.stringify({ type: "eleve", identifiant: tel, pass, abonne: false, finAbo: null }));
+  document.getElementById("msg-compte").innerText = "Compte créé !";
+  setTimeout(() => { fermerCompte(); voirAbonnement(); }, 800);
+}
+function inscrireEtudiant() {
+  let email = document.getElementById("email-etudiant").value;
+  let pass = document.getElementById("pass-etudiant").value;
+  if (!email.includes("@") || pass.length !== 4) { document.getElementById("msg-compte").innerText = "Email ou NPI invalide"; return; }
+  localStorage.setItem("user229", JSON.stringify({ type: "etudiant", identifiant: email, pass, abonne: false, finAbo: null }));
+  document.getElementById("msg-compte").innerText = "Compte créé !";
+  setTimeout(() => { fermerCompte(); voirAbonnement(); }, 800);
+}
+function seConnecterEleve() {
+  let tel = document.getElementById("tel-eleve").value;
+  let pass = document.getElementById("pass-eleve").value;
+  let user = JSON.parse(localStorage.getItem("user229") || "null");
+  if (user && user.identifiant === tel && user.pass === pass) { fermerCompte(); afficherEpreuves(); }
+  else document.getElementById("msg-compte").innerText = "Identifiant incorrect";
+}
+function seConnecterEtudiant() {
+  let email = document.getElementById("email-etudiant").value;
+  let pass = document.getElementById("pass-etudiant").value;
+  let user = JSON.parse(localStorage.getItem("user229") || "null");
+  if (user && user.identifiant === email && user.pass === pass) { fermerCompte(); afficherEpreuves(); }
+  else document.getElementById("msg-compte").innerText = "Identifiant incorrect";
+}
+function allerCompte() {
+  let user = JSON.parse(localStorage.getItem("user229") || "null");
+  if (user) { alert("Connecté : " + user.identifiant + "\nAbonné : " + (estAbonne() ? "OUI" : "NON")); if (!estAbonne()) voirAbonnement(); }
+  else document.getElementById("modal-compte").style.display = "flex";
+}
+function fermerCompte() { document.getElementById("modal-compte").style.display = "none"; }
+function voirAbonnement() {
+  let user = JSON.parse(localStorage.getItem("user229") || "null");
+  if (!user) { document.getElementById("modal-compte").style.display = "flex"; return; }
+  document.getElementById("modal-abo").style.display = "flex";
+}
+function fermerAbonnement() { document.getElementById("modal-abo").style.display = "none"; }
+function demanderAbonnement() {
+  let nom = document.getElementById("nom-paiement").value;
+  if (!nom) { document.getElementById("msg-abo").innerText = "Mets ton nom"; return; }
+  let user = JSON.parse(localStorage.getItem("user229"));
+  let fin = new Date(); fin.setMonth(fin.getMonth() + 3);
+  user.abonne = true; user.finAbo = fin.toISOString(); user.nomPaiement = nom;
+  localStorage.setItem("user229", JSON.stringify(user));
+  document.getElementById("msg-abo").innerText = "Abonnement activé !";
+  setTimeout(() => { fermerAbonnement(); afficherEpreuves(); }, 1000);
+}
+function seDeconnecter() { localStorage.removeItem("user229"); location.reload(); }
+function ouvrirOublie() { fermerCompte(); document.getElementById("modal-oublie").style.display = "flex"; }
+function fermerOublie() { document.getElementById("modal-oublie").style.display = "none"; }
+function envoyerCodeReset() {
+  let id = document.getElementById("oublie-identifiant").value;
+  let user = JSON.parse(localStorage.getItem("user229") || "null");
+  if (!user || user.identifiant !== id) { document.getElementById("msg-oublie").innerText = "Aucun compte trouvé"; return; }
+  let code = Math.floor(1000 + Math.random() * 9000).toString();
+  localStorage.setItem("codeReset229", code);
+  document.getElementById("msg-oublie").innerText = "Code démo : " + code;
+  document.getElementById("oublie-code").style.display = "block";
+  document.getElementById("oublie-nouveau").style.display = "block";
+  document.getElementById("btn-reset").style.display = "block";
+}
+function validerReset() {
+  let codeSaisi = document.getElementById("oublie-code").value;
+  let nouveau = document.getElementById("oublie-nouveau").value;
+  if (codeSaisi !== localStorage.getItem("codeReset229")) { document.getElementById("msg-oublie").innerText = "Code incorrect"; return; }
+  if (nouveau.length !== 4) { document.getElementById("msg-oublie").innerText = "4 chiffres"; return; }
+  let user = JSON.parse(localStorage.getItem("user229"));
+  user.pass = nouveau; localStorage.setItem("user229", JSON.stringify(user));
+  document.getElementById("msg-oublie").innerText = "Mot de passe changé !";
+  setTimeout(() => { fermerOublie(); }, 1000);
+}
+afficherEpreuves();
