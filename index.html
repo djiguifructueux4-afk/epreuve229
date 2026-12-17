@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="t98sTmbh0Mi9XWvohF2WIuOOB-TgDnfpUi1g0JBMgFM" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Epreuve229 - Bienvenue</title>
 <style>
@@ -37,11 +38,9 @@ button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;c
 <button id="tab-ins" class="btn-green" onclick="mode('ins')">Inscription</button>
 <button id="tab-con" class="btn-grey" onclick="mode('con')">Se connecter</button>
 </div>
-
 <p><b>Je suis :</b></p>
 <label><input type="radio" name="type" value="Élève" checked> Élève (6ème à Tle)</label><br>
 <label><input type="radio" name="type" value="Étudiant"> Étudiant (Université)</label>
-
 <div id="form-ins">
 <input id="nom" placeholder="Ton nom complet">
 <input id="tel" placeholder="Ton numéro WhatsApp ex: 0196000000">
@@ -49,7 +48,6 @@ button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;c
 <input id="pass" type="password" placeholder="Crée un mot de passe">
 <button class="btn-green" onclick="inscrire()">S'INSCRIRE →</button>
 </div>
-
 <div id="form-con" class="hidden">
 <input id="tel2" placeholder="Ton numéro">
 <input id="pass2" type="password" placeholder="Mot de passe">
@@ -63,29 +61,27 @@ button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;c
 <div class="top"><h2>⭐ Abonnement</h2><p>Il ne manque qu'une étape !</p></div>
 <div class="card" style="text-align:center">
 <h1>1000F / 1 AN</h1><p>Toutes les épreuves illimitées pendant 1 an</p>
-<p style="background:#fff8d6;padding:12px;border-radius:10px">1. Envoie <b>1000F</b> sur MTN MoMo :<br><b>MTN MoMo : 0152021443</b><br>
-<b>Moov Money : 0158365345</b><br>
-Nom : DJIGUI KAYODÉ FRUCTUEUX<br>2. Mets comme motif : <b>EPREUVE229</b></p>
-< bouton  class = "btn-green"  onclick = " payeur ( ) " > J'AI PAYÉ, CONTINUER → </ bouton >
-</ div >
-</ div >
+<p style="background:#fff8d6;padding:12px;border-radius:10px">1. Envoie <b>1000F</b> sur MTN MoMo ou Moov Money :<br><b>MTN MoMo : 0152021443</b><br><b>Moov Money : 0158365345</b><br>Nom : DJIGUI KAYODÉ FRUCTUEUX<br>2. Mets comme motif : <b>EPREUVE229</b></p>
+<button class="btn-green" onclick="payer()">J'AI PAYÉ, CONTINUER →</button>
+</div>
+</div>
 
-<!-- 4. ÉPREUVES -->
-< div  id = "ecran-epreuves"  class = "caché" >
-< div  class = "top" > < h2 > 📚 Épreuves </ h2 > < p  id = "salut" > </ p > </ div >
-< div  class = "card" >
-< input  id = "recherche"  placeholder = "🔍 Rechercher : Maths Tle, BEPC 2024..."  onkeyup = " filtre ( ) " >
-< div  id = "liste" > </ div >
-</ div >
-</ div >
+<!-- 4. EPREUVES -->
+<div id="ecran-epreuves" class="hidden">
+<div class="top"><h2>📚 Épreuves</h2><p id="salut"></p></div>
+<div class="card">
+<input id="recherche" placeholder="🔍 Rechercher : Maths Tle, BEPC 2024..." onkeyup="filtrer()">
+<div id="liste"></div>
+</div>
+</div>
 
-< script >
-soit  epreuves = [
-"BEPC 2024 - Maths" , "BEPC 2024 - PCT" , "BEPC 2023 - Français" ,
-"BAC 2024 - Maths Tle D" , "BAC 2024 - SVT Tle D" , "BAC 2024 - Anglais Tle" ,
-"3ème - Maths Devoir" , "Tle - Philo Examen Blanc" , "Licence 1 - Maths Générales"
-] ;
-function  show ( id ) { [ 'ecran-bienvenue' , ' ecran-inscription' , ' ecran-abo' , ' ecran - epreuves ' ] . forEach ( e => document.getElementById ( e ) .classList.add ( ' hidden ' ) ) ; document.getElementById ( id ) .classList.remove ( ' hidden ' ) ; }
+<script>
+let epreuves=[
+"BEPC 2024 - Maths","BEPC 2024 - PCT","BEPC 2023 - Français",
+"BAC 2024 - Maths Tle D","BAC 2024 - SVT Tle D","BAC 2024 - Anglais Tle",
+"3ème - Maths Devoir","Tle - Philo Examen Blanc","Licence 1 - Maths Générales"
+];
+function show(id){['ecran-bienvenue','ecran-inscription','ecran-abo','ecran-epreuves'].forEach(e=>document.getElementById(e).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
 function allerInscription(con){show('ecran-inscription'); if(con) mode('con');}
 function mode(m){
 document.getElementById('form-ins').classList.toggle('hidden',m!=='ins');
