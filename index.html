@@ -43,7 +43,8 @@ small{color:#666}
 <label>Tu es :</label>
 <select id="type" onchange="majClasse()"><option value="Eleve">Élève</option><option value="Etudiant">Étudiant</option></select>
 <label>Classe / Niveau :</label>
-<select id="classe"></select><div id="bloc-filiere" style="display:none">
+<select id="classe"></select>
+<div id="bloc-filiere" style="display:none">
 <label>Filière :</label>
 <select id="filiere"></select>
 </div>
@@ -61,36 +62,52 @@ small{color:#666}
 <input id="ref" placeholder="Référence du paiement (dans le SMS)">
 <button class="btn-orange" onclick="demander()">📩 ENVOYER MA DEMANDE</button>
 <p id="msg-dem"></p>
-</div><script>
+</div>
+  </div><script>
 const SUPA_URL="https://ezdfhzfnousciiuzkaoe.supabase.co";
 const SUPA_KEY="sb_publishable_daq25nFGUrld9QZXT3oPEw__zPl5VSE";
 const supa=supabase.createClient(SUPA_URL,SUPA_KEY);
 let classesEleve=["6ème","5ème","4ème","3ème","2nde A","2nde C","2nde D","1ère A1","1ère A2","1ère B","1ère C","1ère D","Tle A1","Tle A2","Tle B","Tle C","Tle D","Tle E","Tle F1","Tle F2","Tle F3","Tle F4","Tle G1","Tle G2","Tle G3"];
 let classesEtudiant=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"];
+const FILIERES=["Toutes Filières","Droit Privé","Droit Public","Sciences Politiques","Sciences Economiques","Gestion des Entreprises","Comptabilité Finance","Banque Finance Assurance","Marketing Communication","Gestion des Ressources Humaines","Gestion de Projets","Logistique Transport","Lettres Modernes","Linguistique","Anglais","Allemand","Espagnol","Histoire","Géographie","Sociologie","Psychologie","Philosophie","Sciences de l'Education","Mathématiques","Physique Chimie","Sciences de la Vie","Biochimie","Informatique","Statistiques","Médecine Générale","Pharmacie","Sciences Infirmières","Sage-Femme","Santé Publique","Nutrition","Analyse Biomédicale","Agronomie","Production Végétale","Production Animale","Aquaculture","Agrobusiness","Génie Rural","Environnement","Génie Civil","Génie Electrique","Génie Mécanique","Génie Informatique","Télécommunications","Architecture","Energie Renouvelable","Journalisme","Communication","Arts Plastiques","Tourisme Hôtellerie","Administration Générale","Administration des Finances","Education Physique et Sportive","Commerce International","Entrepreneuriat","Autres"];
 let debloque=false;
-function majClasse(){let t=document.getElementById('type').value;let liste=t==="Eleve"?classesEleve:classesEtudiant;document.getElementById('classe').innerHTML=liste.map(c=>'<option>'+c+'</option>').join('');}
+function majClasse(){
+let t=document.getElementById('type').value;
+let liste=t==="Eleve"?classesEleve:classesEtudiant;
+document.getElementById('classe').innerHTML=liste.map(c=>'<option>'+c+'</option>').join('');
+if(t==="Etudiant"){document.getElementById('bloc-filiere').style.display='block';document.getElementById('filiere').innerHTML=FILIERES.map(f=>'<option>'+f+'</option>').join('');}
+else{document.getElementById('bloc-filiere').style.display='none';}
+}
 majClasse();
 async function verifier(){
 let code=document.getElementById('code').value.trim().toUpperCase();
 if(!code){alert('Mets ton code');return;}
-if(code.length<7){document.getElementById('msg-code').innerHTML='<span style="color:red">Code trop court</span>';return;}
 let telPart=code.replace('EP229','');
 let {data}=await supa.from('validations').select('*').eq('valide',true);
 let ok=(data||[]).some(v=>v.tel.slice(-4)===telPart);
 if(ok){debloque=true;document.getElementById('msg-code').innerHTML='<span style="color:green">✅ Code validé ! Tu peux télécharger maintenant.</span>';charger();}
-else{document.getElementById('msg-code').innerHTML='<span style="color:red">❌ Code invalide ou pas encore validé. As-tu payé ? Clique sur COMMENT PAYER.</span>';}
+else{document.getElementById('msg-code').innerHTML='<span style="color:red">❌ Code invalide ou pas encore validé.</span>';}
 }
 async function charger(){
 let type=document.getElementById('type').value;
 let classe=document.getElementById('classe').value;
+let filiere=document.getElementById('filiere')?document.getElementById('filiere').value:"Toutes Filières";
 let rech=document.getElementById('recherche').value.trim().toLowerCase();
-let {data,error}=await supa.from('epreuves').select('*').eq('type',type).eq('classe',classe).order('id',{ascending:false});
+let q=supa.from('epreuves').select('*').eq('type',type).eq('classe',classe);
+let {data,error}=await q.order('id',{ascending:false});
 if(error){document.getElementById('liste').innerHTML='Erreur: '+error.message;return;}
-let fil=(data||[]).filter(e=>!rech || (e.titre||'').toLowerCase().includes(rech) || (e.matiere||'').toLowerCase().includes(rech));
-if(fil.length===0){document.getElementById('liste').innerHTML='<p>Aucune épreuve pour '+classe+' pour le moment. Reviens bientôt.</p>';return;}
+let fil=(data||[]).filter(e=>{
+if(rech && !((e.titre||'').toLowerCase().includes(rech) || (e.matiere||'').toLowerCase().includes(rech))) return false;
+if(type==="Etudiant" && filiere && filiere!=="Toutes Filières"){
+let f=(e.filiere||'').toLowerCase();
+if(f && f!==filiere.toLowerCase()) return false;
+}
+return true;
+});
+if(fil.length===0){document.getElementById('liste').innerHTML='<p>Aucune épreuve pour '+classe+' '+(type==="Etudiant"?filiere:'')+' pour le moment.</p>';return;}
 document.getElementById('liste').innerHTML=fil.map(e=>{
 let btn=debloque ? '<a href="'+(e.lien||'#')+'" target="_blank" style="display:block;text-align:center;background:#0a7a42;color:white;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px">⬇️ TÉLÉCHARGER PDF</a>' : '<button class="btn-orange" onclick="alert(\'Paie 1000F d’abord, puis entre ton code en haut pour débloquer.\')">🔒 TÉLÉCHARGER - ABONNEMENT 1000F</button>';
-return '<div class="ep"><span class="badge">'+e.classe+'</span> <b>'+e.titre+'</b><br><small>'+(e.matiere||'')+' • '+(e.annee||'')+' • '+(e.univ||'')+'</small>'+btn+'</div>';
+return '<div class="ep"><span class="badge">'+e.classe+'</span> '+(e.filiere?'<span class="badge" style="background:#fff3cd;color:#333">'+e.filiere+'</span>':'')+' <b>'+e.titre+'</b><br><small>'+(e.matiere||'')+' • '+(e.annee||'')+' • '+(e.univ||'')+'</small>'+btn+'</div>';
 }).join('');
 }
 async function demander(){
@@ -102,10 +119,9 @@ let ref=document.getElementById('ref').value.trim();
 if(!nom||!prenom||!tel||!num||!ref){alert('Remplis tous les champs');return;}
 let {error}=await supa.from('demandes').insert([{nom:nom,prenom:prenom,tel:tel,num:num,ref:ref}]);
 if(error){document.getElementById('msg-dem').innerHTML='<span style="color:red">Erreur: '+error.message+'</span>';return;}
-document.getElementById('msg-dem').innerHTML='<span style="color:green">✅ Demande envoyée ! Ton code arrive sur WhatsApp après vérification. Ton futur code sera EP229'+num.slice(-4)+'</span>';
+document.getElementById('msg-dem').innerHTML='<span style="color:green">✅ Demande envoyée ! Ton code arrive sur WhatsApp. Ton futur code sera EP229'+num.slice(-4)+'</span>';
 document.getElementById('nom').value='';document.getElementById('prenom').value='';document.getElementById('tel').value='';document.getElementById('num').value='';document.getElementById('ref').value='';
 }
 </script>
 </body>
-  </html>
-                                                                                                                         </div>
+</html>
