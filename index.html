@@ -29,25 +29,51 @@ label{font-size:13px;font-weight:bold}
 <div class="card">
 <h3 style="text-align:center">🔍 Cherche ton épreuve ici</h3>
 <input id="recherche" placeholder="Rechercher : Maths Tle, BEPC 2024..." onkeyup="filtrer()">
-<label>Niveau</label>
-<select id="f-niveau" onchange="filtrer()"><option value="">Tous niveaux</option><option>Collège</option><option>Lycée</option><option>Université</option></select>
-<label>Classe / Série</label>
+<label>1. Tu es :</label>
+<select id="f-type" onchange="majFiltreClasse()">
+<option value="">Élève ou Étudiant ?</option>
+<option value="Eleve">Élève (Collège / Lycée)</option>
+<option value="Etudiant">Étudiant (Université)</option>
+</select>
+<label>2. Ta classe / ton niveau :</label>
 <select id="f-classe" onchange="filtrer()">
-<option value="">Toutes classes</option>
-<option>6ème</option><option>5ème</option><option>4ème</option><option><div id="ecran-inscription" class="hidden">
+<option value="">Choisis d'abord Élève ou Étudiant 👆</option>
+</select>
+<label>Université (si Étudiant)</label>
+<select id="f-univ" onchange="filtrer()">
+<option value="">Toutes universités</option>
+<option>UAC - Abomey-Calavi</option><option>UPM - Porto-Novo</option><option>UNSTIM - Abomey</option><option>UNA - Kétou</option><option>UNB - Parakou</option><option>USTB - Cotonou</option><option>UATM - Gasa Formation</option><option>ESM - Bénin</option><option>HECM - Cotonou</option><option>ISM - Adonko</option><option>Autre Université Privée</option>
+</select>
+<label>Filière / Matière</label>
+<select id="f-matiere" onchange="filtrer()">
+<option value="">Toutes matières</option>
+<option>Maths</option><option>Français</option><option>Anglais</option><option>SVT</option><option>PCT</option><option>Philo</option><option>Histoire-Géo</option><option>Économie</option><option>Comptabilité</option><option>Droit</option><option>Médecine</option><option>Informatique</option><option>Électronique</option><option>Mécanique</option><option>Construction</option>
+</select>
+<label>Année</label>
+<select id="f-annee" onchange="filtrer()"><option value="">Toutes années</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select>
+<div id="liste" style="margin-top:10px"></div>
+<p style="text-align:center;font-size:13px">Pour télécharger, il faut t'abonner à 1000F / 1 AN 🔒</p>
+</div>
+<div style="text-align:center;padding:10px">
+<a href="admin.html" style="display:inline-block;padding:10px 20px;background:#111;color:white;border-radius:10px;text-decoration:none;font-weight:bold">🔐 ADMIN</a>
+</div>
+         </div><div id="ecran-inscription" class="hidden">
 <div class="top"><h2>EPREUVE229</h2><p>Crée ton compte</p></div>
 <div class="card">
 <div class="tabs">
 <button id="tab-ins" class="btn-green" onclick="mode('ins')">Inscription</button>
 <button id="tab-con" class="btn-grey" onclick="mode('con')">Se connecter</button>
 </div>
-<p><b>Je suis :</b></p>
-<label><input type="radio" name="type" value="Élève" checked> Élève (6ème à Tle)</label><br>
-<label><input type="radio" name="type" value="Étudiant"> Étudiant (Université)</label>
+<label>1. Je suis :</label>
+<select id="type-select" onchange="majInsClasse()">
+<option value="Eleve">Élève (6ème à Tle)</option>
+<option value="Etudiant">Étudiant (Université)</option>
+</select>
 <div id="form-ins">
 <input id="nom" placeholder="Ton nom complet">
 <input id="tel" placeholder="Ton numéro WhatsApp ex: 0152021443">
-<select id="classe"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde C</option><option>2nde D</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master</option></select>
+<label>2. Ta classe / ton niveau :</label>
+<select id="classe"></select>
 <input id="pass" type="password" placeholder="Crée un mot de passe">
 <button class="btn-green" onclick="inscrire()">S'INSCRIRE →</button>
 </div>
@@ -84,30 +110,49 @@ label{font-size:13px;font-weight:bold}
 </div>
 </div>
 <script>
+let classesEleve=["6ème","5ème","4ème","3ème","2nde A","2nde C","2nde D","1ère A1","1ère A2","1ère B","1ère C","1ère D","Tle A1","Tle A2","Tle B","Tle C","Tle D","Tle E","Tle F1","Tle F2","Tle F3","Tle F4","Tle G1","Tle G2","Tle G3"];
+let classesEtudiant=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"];
+function remplirSelect(id,liste,placeholder){
+let s=document.getElementById(id);
+s.innerHTML='<option value="">'+placeholder+'</option>'+liste.map(c=>'<option>'+c+'</option>').join('');
+}
+function majFiltreClasse(){
+let t=document.getElementById('f-type').value;
+if(t==="Eleve") remplirSelect('f-classe',classesEleve,'Toutes classes Élève');
+else if(t==="Etudiant") remplirSelect('f-classe',classesEtudiant,'Tous niveaux Université');
+else document.getElementById('f-classe').innerHTML='<option value="">Choisis d’abord Élève ou Étudiant 👆</option>';
+filtrer();
+}
+function majInsClasse(){
+let t=document.getElementById('type-select').value;
+if(t==="Eleve") remplirSelect('classe',classesEleve,'Ta classe');
+else remplirSelect('classe',classesEtudiant,'Ton niveau');
+}
 let epreuves=[
-{titre:"BEPC 2024 - Maths",niveau:"Collège",classe:"3ème",matiere:"Maths",annee:"2024"},
-{titre:"BEPC 2024 - PCT",niveau:"Collège",classe:"3ème",matiere:"PCT",annee:"2024"},
-{titre:"BEPC 2023 - Français",niveau:"Collège",classe:"3ème",matiere:"Français",annee:"2023"},
-{titre:"BAC 2024 - Maths Tle D",niveau:"Lycée",classe:"Tle D",matiere:"Maths",annee:"2024"},
-{titre:"BAC 2024 - SVT Tle D",niveau:"Lycée",classe:"Tle D",matiere:"SVT",annee:"2024"},
-{titre:"BAC 2024 - Anglais Tle A2",niveau:"Lycée",classe:"Tle A2",matiere:"Anglais",annee:"2024"},
-{titre:"BAC 2024 - Comptabilité Tle G2",niveau:"Lycée",classe:"Tle G2",matiere:"Comptabilité",annee:"2024"},
-{titre:"BAC 2024 - Construction Tle F4",niveau:"Lycée",classe:"Tle F4",matiere:"Construction",annee:"2024"},
-{titre:"BAC 2024 - Philo Tle A1",niveau:"Lycée",classe:"Tle A1",matiere:"Philo",annee:"2024"},
-{titre:"Licence 1 - Maths - UAC",niveau:"Université",classe:"Licence 1",univ:"UAC - Abomey-Calavi",matiere:"Maths",annee:"2024"},
-{titre:"Licence 1 - Droit - UPM",niveau:"Université",classe:"Licence 1",univ:"UPM - Porto-Novo",matiere:"Droit",annee:"2024"},
-{titre:"Licence 1 - Informatique - USTB",niveau:"Université",classe:"Licence 1",univ:"USTB - Cotonou",matiere:"Informatique",annee:"2024"}
+{titre:"BEPC 2024 - Maths",type:"Eleve",classe:"3ème",matiere:"Maths",annee:"2024"},
+{titre:"BEPC 2024 - PCT",type:"Eleve",classe:"3ème",matiere:"PCT",annee:"2024"},
+{titre:"BEPC 2023 - Français",type:"Eleve",classe:"3ème",matiere:"Français",annee:"2023"},
+{titre:"BAC 2024 - Maths Tle D",type:"Eleve",classe:"Tle D",matiere:"Maths",annee:"2024"},
+{titre:"BAC 2024 - SVT Tle D",type:"Eleve",classe:"Tle D",matiere:"SVT",annee:"2024"},
+{titre:"BAC 2024 - Anglais Tle A2",type:"Eleve",classe:"Tle A2",matiere:"Anglais",annee:"2024"},
+{titre:"BAC 2024 - Comptabilité Tle G2",type:"Eleve",classe:"Tle G2",matiere:"Comptabilité",annee:"2024"},
+{titre:"BAC 2024 - Construction Tle F4",type:"Eleve",classe:"Tle F4",matiere:"Construction",annee:"2024"},
+{titre:"BAC 2024 - Philo Tle A1",type:"Eleve",classe:"Tle A1",matiere:"Philo",annee:"2024"},
+{titre:"Licence 1 - Maths - UAC",type:"Etudiant",classe:"Licence 1",univ:"UAC - Abomey-Calavi",matiere:"Maths",annee:"2024"},
+{titre:"Licence 1 - Droit - UPM",type:"Etudiant",classe:"Licence 1",univ:"UPM - Porto-Novo",matiere:"Droit",annee:"2024"},
+{titre:"Licence 1 - Informatique - USTB",type:"Etudiant",classe:"Licence 1",univ:"USTB - Cotonou",matiere:"Informatique",annee:"2024"}
 ];
 function show(id){['ecran-bienvenue','ecran-inscription','ecran-abo','ecran-epreuves'].forEach(e=>document.getElementById(e).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
 function allerInscription(con){show('ecran-inscription'); if(con) mode('con');}
 function mode(m){document.getElementById('form-ins').classList.toggle('hidden',m!=='ins');document.getElementById('form-con').classList.toggle('hidden',m!=='con');document.getElementById('tab-ins').className=m==='ins'?'btn-green':'btn-grey';document.getElementById('tab-con').className=m==='con'?'btn-green':'btn-grey';}
-function inscrire(){let nom=document.getElementById('nom').value, tel=document.getElementById('tel').value, pass=document.getElementById('pass').value;if(!nom||!tel||!pass){alert('Remplis tout stp');return;}let type=document.querySelector('input[name="type"]:checked').value;localStorage.setItem('user_'+tel, JSON.stringify({nom,tel,pass,type,classe:document.getElementById('classe').value}));localStorage.setItem('current_user',tel);show('ecran-abo');}
+function inscrire(){let nom=document.getElementById('nom').value, tel=document.getElementById('tel').value, pass=document.getElementById('pass').value;if(!nom||!tel||!pass){alert('Remplis tout stp');return;}let type=document.getElementById('type-select').value;localStorage.setItem('user_'+tel, JSON.stringify({nom,tel,pass,type,classe:document.getElementById('classe').value}));localStorage.setItem('current_user',tel);show('ecran-abo');}
 function connecter(){let tel=document.getElementById('tel2').value, pass=document.getElementById('pass2').value;let u=JSON.parse(localStorage.getItem('user_'+tel)||'null');if(!u||u.pass!==pass){alert('Numéro ou mot de passe incorrect');return;}localStorage.setItem('current_user',tel);if(localStorage.getItem('abo_'+tel)==='oui'){afficherEpreuves(u);} else {show('ecran-abo');}}
 function demanderAbo(){let nom=document.getElementById('abo-nom').value.trim();let prenom=document.getElementById('abo-prenom').value.trim();let num=document.getElementById('abo-num').value.trim();let ref=document.getElementById('abo-ref').value.trim();if(!nom||!prenom||!num||!ref){alert('Remplis nom, prénom, numéro ET référence stp');return;}let tel=localStorage.getItem('current_user');localStorage.setItem('demande_'+tel, JSON.stringify({nom,prenom,num,ref}));let msg="Bonjour Epreuve229, je viens de payer 1000F.\nNom: "+nom+"\nPrenom: "+prenom+"\nNumero qui a paye: "+num+"\nReference transfert: "+ref+"\nMon compte: "+tel;window.open("https://wa.me/2290158365345?text="+encodeURIComponent(msg), "_blank");alert("Demande envoyée ! Attends ton code sur WhatsApp.");}
 function verifierCode(){let code=document.getElementById('code-debloc').value.trim().toUpperCase();let tel=localStorage.getItem('current_user');let d=JSON.parse(localStorage.getItem('demande_'+tel)||'{}');let numPayeur=d.num || tel;let bonCode="EP229"+numPayeur.slice(-4);if(code===bonCode){localStorage.setItem('abo_'+tel,'oui');let u=JSON.parse(localStorage.getItem('user_'+tel));afficherEpreuves(u);} else {document.getElementById('msg-code').innerText="Code incorrect. C'est EP229 + les 4 derniers chiffres du numéro qui a payé.";}}
-function afficherEpreuves(u){document.getElementById('salut').innerText='Salut '+u.nom+' • '+u.type+' • ⭐ Abonné 1000F / 1 AN';show('ecran-epreuves');document.getElementById('liste2').innerHTML=epreuves.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><b>📥 Télécharger</b></div>').join('');}
-function filtrer(){let q=(document.getElementById('recherche').value||'').toLowerCase();let niv=document.getElementById('f-niveau').value;let cla=document.getElementById('f-classe').value;let univ=document.getElementById('f-univ').value;let mat=document.getElementById('f-matiere').value;let ann=document.getElementById('f-annee').value;let res=epreuves.filter(e=>{if(q && !e.titre.toLowerCase().includes(q)) return false;if(niv && e.niveau!==niv) return false;if(cla && e.classe!==cla) return false;if(univ && e.univ!==univ) return false;if(mat && e.matiere!==mat) return false;if(ann && e.annee!==ann) return false;return true;});document.getElementById('liste').innerHTML=res.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><button style="width:auto;padding:8px 12px" class="btn-yellow" onclick="allerInscription()">🔒 Voir</button></div>').join('')||'<p>Aucune épreuve trouvée.</p>';}
+function afficherEpreuves(u){document.getElementById('salut').innerText='Salut '+u.nom+' • ⭐ Abonné 1000F / 1 AN';show('ecran-epreuves');document.getElementById('liste2').innerHTML=epreuves.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><b>📥 Télécharger</b></div>').join('');}
+function filtrer(){let q=(document.getElementById('recherche').value||'').toLowerCase();let typ=document.getElementById('f-type').value;let cla=document.getElementById('f-classe').value;let univ=document.getElementById('f-univ').value;let mat=document.getElementById('f-matiere').value;let ann=document.getElementById('f-annee').value;let res=epreuves.filter(e=>{if(q && !e.titre.toLowerCase().includes(q)) return false;if(typ && e.type!==typ) return false;if(cla && e.classe!==cla) return false;if(univ && e.univ!==univ) return false;if(mat && e.matiere!==mat) return false;if(ann && e.annee!==ann) return false;return true;});document.getElementById('liste').innerHTML=res.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><button style="width:auto;padding:8px 12px" class="btn-yellow" onclick="allerInscription()">🔒 Voir</button></div>').join('')||'<p>Aucune épreuve trouvée.</p>';}
+majInsClasse();
 filtrer();
 </script>
 </body>
-         </html>
+                                           </html>
