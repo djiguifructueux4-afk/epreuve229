@@ -43,7 +43,10 @@ small{color:#666}
 <label>Tu es :</label>
 <select id="type" onchange="majClasse()"><option value="Eleve">Élève</option><option value="Etudiant">Étudiant</option></select>
 <label>Classe / Niveau :</label>
-<select id="classe"></select>
+<select id="classe"></select><div id="bloc-filiere" style="display:none">
+<label>Filière :</label>
+<select id="filiere"></select>
+</div>
 <input id="recherche" placeholder="Rechercher : Maths, BAC 2024...">
 <button class="btn-green" onclick="charger()">🔍 RECHERCHER</button>
 </div>
