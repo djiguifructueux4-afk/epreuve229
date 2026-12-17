@@ -2,204 +2,107 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="t98sTmbh0Mi9XWvohF2WIuOOB-TgDnfpUi1g0JBMgFM" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Epreuve229 - Bienvenue</title>
+<title>Epreuve229 - Épreuves du Bénin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;margin:0;background:#f4f6f8}
-.top{background:#0a7a42;color:white;text-align:center;padding:30px 15px;position:relative}
-.top h1{font-size:32px;margin:5px}
-.card{background:white;margin:15px;padding:20px;border-radius:15px;max-width:480px;margin-left:auto;margin-right:auto}
+body{font-family:Arial;background:#f4f6f8;margin:0;padding:0}
+header{background:#0a7a42;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:26px} header p{margin:5px 0 0}
+.wrap{max-width:520px;margin:auto;padding:15px}
+.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
 input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
-.btn-green{background:#0a7a42;color:white}.btn-yellow{background:#ffcc00;color:black}.btn-grey{background:#eee}.hidden{display:none}
-.tabs{display:flex;gap:10px}.tabs button{flex:1}
-.epreuve{background:#f4f6f8;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-label{font-size:13px;font-weight:bold}
-.back{position:absolute;left:10px;top:10px;width:auto;padding:8px 12px;background:white;color:#0a7a42;border-radius:10px;font-size:13px}
-.err{color:red;font-size:13px}
-.btn-dl{background:#0a7a42;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px;white-space:nowrap}
+button{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px 0}
+.btn-green{background:#0a7a42;color:white}.btn-orange{background:#ff9800;color:white}.btn-dark{background:#333;color:white}
+.ep{border:1px solid #eee;padding:12px;border-radius:10px;margin:10px 0}
+small{color:#666}
+.badge{display:inline-block;background:#e8f5e9;color:#0a7a42;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+.paybox{display:none;background:#fff3cd;padding:15px;border-radius:12px;border:1px solid #ff9800;margin:10px 0}
 </style>
 </head>
 <body>
-<div id="ecran-bienvenue">
-<div class="top"><div>EXAMEN</div><h1>EPREUVE <span style="color:#ffcc00">229</span></h1><p>Bienvenue dans le monde des épreuves</p><p>Toutes les épreuves du Bénin, BEPC - BAC - Université</p></div>
-<div class="card" style="text-align:center">
-<h3>Commence maintenant 👇</h3>
-<button class="btn-green" onclick="allerInscription()">S'INSCRIRE - 1000F / 1 AN</button>
-<p style="font-size:13px">Déjà inscrit ? <a href="#" onclick="allerInscription(true)">Se connecter</a></p>
+<header><h1>📚 EPREUVE229</h1><p>Toutes les épreuves du Bénin - Élèves & Étudiants</p></header>
+<div class="wrap">
+<div class="card">
+<h2>🔓 Débloquer mes épreuves</h2>
+<p style="font-size:13px">Entre ton code reçu sur WhatsApp après paiement.<br>Ex: EP2291234</p>
+<input id="code" placeholder="Ton code ex: EP2291234">
+<button class="btn-green" onclick="verifier()">DÉBLOQUER</button>
+<p id="msg-code"></p>
+<button class="btn-orange" onclick="document.getElementById('pay').style.display='block'">❓ COMMENT PAYER ? CLIQUE ICI</button>
+<div id="pay" class="paybox">
+<h3>📱 COMMENT PAYER 1000F ?</h3>
+<p><b>1. Si tu as MTN :</b><br>Tape <b>*880#</b> → 1- Transfert → Numéro <b>0152021443</b> → 1000 → Valide<br>Nom : <b>KAYODÉ FRUCTUEUX DJIGUI</b></p>
+<p><b>2. Si tu as MOOV :</b><br>Tape <b>*855#</b> → Transfert → Numéro <b>0158365345</b> → 1000 → Valide<br>Nom : <b>Séraphine Acakpo</b></p>
+<p><b>3. Après paiement :</b> Garde le SMS avec la RÉFÉRENCE, remplis le formulaire en bas, tu reçois ton code sur WhatsApp.</p>
+<button class="btn-dark" onclick="document.getElementById('pay').style.display='none'">Fermer</button>
+</div>
 </div>
 <div class="card">
-<h3 style="text-align:center">🔍 Cherche ton épreuve ici</h3>
-<input id="recherche" placeholder="Rechercher : Maths Tle, BEPC 2024..." onkeyup="filtrer()">
-<label>1. Tu es :</label>
-<select id="f-type" onchange="majFiltreClasse()">
-<option value="">Élève ou Étudiant ?</option>
-<option value="Eleve">Élève (Collège / Lycée)</option>
-<option value="Etudiant">Étudiant (Université)</option>
-</select>
-<label>2. Ta classe / ton niveau :</label>
-<select id="f-classe" onchange="filtrer()"><option value="">Choisis d'abord Élève ou Étudiant 👆</option></select>
-<label>Université (si Étudiant)</label>
-<select id="f-univ" onchange="filtrer()">
-<option value="">Toutes universités</option>
-<option>UAC - Abomey-Calavi</option><option>UPM - Porto-Novo</option><option>UNSTIM - Abomey</option><option>UNA - Kétou</option><option>UNB - Parakou</option><option>USTB - Cotonou</option><option>UATM - Gasa Formation</option><option>ESM - Bénin</option><option>HECM - Cotonou</option><option>ISM - Adonko</option><option>Autre Université Privée</option>
-</select>
-<label>Filière / Matière</label>
-<select id="f-matiere" onchange="filtrer()">
-<option value="">Toutes matières</option>
-<option>Maths</option><option>Français</option><option>Anglais</option><option>SVT</option><option>PCT</option><option>Philo</option><option>Histoire-Géo</option><option>Économie</option><option>Comptabilité</option><option>Droit</option><option>Médecine</option><option>Informatique</option><option>Électronique</option><option>Mécanique</option><option>Construction</option>
-</select>
-<label>Année</label>
-<select id="f-annee" onchange="filtrer()"><option value="">Toutes années</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select>
-<div id="liste" style="margin-top:10px"><p>Chargement des épreuves...</p></div>
-<p style="text-align:center;font-size:13px">Pour télécharger, il faut t'abonner à 1000F / 1 AN 🔒</p>
-</div>
-<div style="text-align:center;padding:10px">
-<a href="admin.html" style="display:inline-block;padding:10px 20px;background:#111;color:white;border-radius:10px;text-decoration:none;font-weight:bold">🔐 ADMIN</a>
-</div>
-  </div><div id="ecran-inscription" class="hidden">
-<div class="top"><button class="back" onclick="show('ecran-bienvenue')">← Accueil</button><h2>EPREUVE229</h2><p>Crée ton compte</p></div>
-<div class="card">
-<div class="tabs">
-<button id="tab-ins" class="btn-green" onclick="mode('ins')">Inscription</button>
-<button id="tab-con" class="btn-grey" onclick="mode('con')">Se connecter</button>
-</div>
-<label>1. Je suis :</label>
-<select id="type-select" onchange="majInsClasse()"><option value="Eleve">Élève (6ème à Tle)</option><option value="Etudiant">Étudiant (Université)</option></select>
-<div id="form-ins">
-<input id="nom" placeholder="Ton nom complet">
-<input id="tel" placeholder="Ton numéro WhatsApp ex: 0152021443" inputmode="numeric">
-<p class="err" id="err-ins"></p>
-<label>2. Ta classe / ton niveau :</label>
+<h2>🔍 Rechercher une épreuve</h2>
+<label>Tu es :</label>
+<select id="type" onchange="majClasse()"><option value="Eleve">Élève</option><option value="Etudiant">Étudiant</option></select>
+<label>Classe / Niveau :</label>
 <select id="classe"></select>
-<input id="pass" type="password" placeholder="Mot de passe = 4 chiffres ex: 1234" inputmode="numeric" maxlength="4">
-<button class="btn-green" onclick="inscrire()">S'INSCRIRE →</button>
+<input id="recherche" placeholder="Rechercher : Maths, BAC 2024...">
+<button class="btn-green" onclick="charger()">🔍 RECHERCHER</button>
 </div>
-<div id="form-con" class="hidden">
-<input id="tel2" placeholder="Ton numéro ex: 0152021443" inputmode="numeric">
-<input id="pass2" type="password" placeholder="Mot de passe 4 chiffres" inputmode="numeric" maxlength="4">
-<p class="err" id="err-con"></p>
-<button class="btn-yellow" onclick="connecter()">SE CONNECTER →</button>
-</div>
-<button class="btn-grey" onclick="show('ecran-bienvenue')" style="margin-top:10px">← Retour à l'accueil</button>
-</div>
-</div>
-<div id="ecran-abo" class="hidden">
-<div class="top"><button class="back" onclick="show('ecran-bienvenue')">← Accueil</button><h2>⭐ Abonnement</h2><p>Il ne manque qu'une étape !</p></div>
-<div class="card" style="text-align:center">
-<h1>1000F / 1 AN</h1><p>Toutes les épreuves illimitées pendant 1 an</p>
-<p style="background:#fff8d6;padding:12px;border-radius:10px">1. Envoie <b>1000F</b> sur :<br><b>MTN MoMo : 0152021443</b><br><b>Moov Money : 0158365345</b><br>Nom : DJIGUI KAYODÉ FRUCTUEUX<br>Motif : <b>EPREUVE229</b></p>
-<input id="abo-nom" placeholder="Ton nom">
-<input id="abo-prenom" placeholder="Ton prénom">
-<input id="abo-num" placeholder="Numéro qui a payé ex: 0152021443" inputmode="numeric">
-<input id="abo-ref" placeholder="Référence du transfert">
-<p class="err" id="err-abo"></p>
-<button class="btn-yellow" onclick="demanderAbo()">📲 ENVOYER LA DEMANDE SUR WHATSAPP</button>
-<p style="font-size:13px">Tu as reçu ton code de l'admin ? Entre-le ici :</p>
-<input id="code-debloc" placeholder="Ton code personnel ex: EP2291443">
-<button class="btn-green" onclick="verifierCode()">DÉBLOQUER MES ÉPREUVES 🔓</button>
-<p id="msg-code" style="color:red;font-size:13px"></p>
-<button class="btn-grey" onclick="show('ecran-bienvenue')" style="margin-top:10px">← Retour à l'accueil</button>
-</div>
-</div>
-<div id="ecran-epreuves" class="hidden">
-<div class="top"><button class="back" onclick="show('ecran-bienvenue')">← Accueil</button><h2>📚 Mes Épreuves Débloquées</h2><p id="salut"></p></div>
+<div class="card"><h2>📚 Résultats</h2><div id="liste"><p>Choisis ta classe et clique RECHERCHER.</p></div></div>
 <div class="card">
-<p style="text-align:center;color:green"><b>✅ Abonnement actif - Tu peux télécharger</b></p>
-<div id="liste2"></div>
-<button class="btn-green" onclick="show('ecran-bienvenue')" style="margin-top:10px">🏠 ALLER À L'ACCUEIL - VOIR TOUTES LES ÉPREUVES</button>
-</div>
-</div>
-<script>
+<h2>💰 Je veux m'abonner - 1000F</h2>
+<p style="font-size:13px">1. Paie d'abord avec le bouton COMMENT PAYER en haut.<br>2. Remplis ce formulaire avec la référence du SMS.</p>
+<input id="nom" placeholder="Nom">
+<input id="prenom" placeholder="Prénom">
+<input id="tel" placeholder="Ton numéro WhatsApp ex: 0152021443">
+<input id="num" placeholder="Numéro qui a payé ex: 0152021443">
+<input id="ref" placeholder="Référence du paiement (dans le SMS)">
+<button class="btn-orange" onclick="demander()">📩 ENVOYER MA DEMANDE</button>
+<p id="msg-dem"></p>
+</div><script>
 const SUPA_URL="https://ezdfhzfnousciiuzkaoe.supabase.co";
 const SUPA_KEY="sb_publishable_daq25nFGUrld9QZXT3oPEw__zPl5VSE";
 const supa=supabase.createClient(SUPA_URL,SUPA_KEY);
 let classesEleve=["6ème","5ème","4ème","3ème","2nde A","2nde C","2nde D","1ère A1","1ère A2","1ère B","1ère C","1ère D","Tle A1","Tle A2","Tle B","Tle C","Tle D","Tle E","Tle F1","Tle F2","Tle F3","Tle F4","Tle G1","Tle G2","Tle G3"];
 let classesEtudiant=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"];
-let epreuves=[];
-function remplirSelect(id,liste,placeholder){let s=document.getElementById(id);s.innerHTML='<option value="">'+placeholder+'</option>'+liste.map(c=>'<option>'+c+'</option>').join('');}
-function majFiltreClasse(){let t=document.getElementById('f-type').value;if(t==="Eleve") remplirSelect('f-classe',classesEleve,'Toutes classes Élève');else if(t==="Etudiant") remplirSelect('f-classe',classesEtudiant,'Tous niveaux Université');else document.getElementById('f-classe').innerHTML='<option value="">Choisis d’abord Élève ou Étudiant 👆</option>';filtrer();}
-function majInsClasse(){let t=document.getElementById('type-select').value;if(t==="Eleve") remplirSelect('classe',classesEleve,'Ta classe');else remplirSelect('classe',classesEtudiant,'Ton niveau');}
-function cleanTel(t){return (t||'').replace(/[^0-9]/g,'');}
-function isValidTel(t){t=cleanTel(t);return t.length===10 && t.startsWith('01');}
-function isValidPass(p){return /^[0-9]{4}$/.test(p||'');}
-async function chargerEpreuves(){
-let {data,error}=await supa.from('epreuves').select('*').order('id',{ascending:false});
-if(error){document.getElementById('liste').innerHTML='Erreur chargement: '+error.message;return;}
-epreuves=data||[];
-filtrer();
-if(document.getElementById('ecran-epreuves') && !document.getElementById('ecran-epreuves').classList.contains('hidden')){let tel=localStorage.getItem('current_user');let u=JSON.parse(localStorage.getItem('user_'+tel)||'{}');if(u.nom) afficherEpreuves(u);}
+let debloque=false;
+function majClasse(){let t=document.getElementById('type').value;let liste=t==="Eleve"?classesEleve:classesEtudiant;document.getElementById('classe').innerHTML=liste.map(c=>'<option>'+c+'</option>').join('');}
+majClasse();
+async function verifier(){
+let code=document.getElementById('code').value.trim().toUpperCase();
+if(!code){alert('Mets ton code');return;}
+if(code.length<7){document.getElementById('msg-code').innerHTML='<span style="color:red">Code trop court</span>';return;}
+let telPart=code.replace('EP229','');
+let {data}=await supa.from('validations').select('*').eq('valide',true);
+let ok=(data||[]).some(v=>v.tel.slice(-4)===telPart);
+if(ok){debloque=true;document.getElementById('msg-code').innerHTML='<span style="color:green">✅ Code validé ! Tu peux télécharger maintenant.</span>';charger();}
+else{document.getElementById('msg-code').innerHTML='<span style="color:red">❌ Code invalide ou pas encore validé. As-tu payé ? Clique sur COMMENT PAYER.</span>';}
 }
-function show(id){['ecran-bienvenue','ecran-inscription','ecran-abo','ecran-epreuves'].forEach(e=>document.getElementById(e).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
-function allerInscription(con){show('ecran-inscription'); if(con) mode('con');}
-function mode(m){document.getElementById('form-ins').classList.toggle('hidden',m!=='ins');document.getElementById('form-con').classList.toggle('hidden',m!=='con');document.getElementById('tab-ins').className=m==='ins'?'btn-green':'btn-grey';document.getElementById('tab-con').className=m==='con'?'btn-green':'btn-grey';}
-function inscrire(){
-let nom=document.getElementById('nom').value.trim(), tel=cleanTel(document.getElementById('tel').value), pass=document.getElementById('pass').value.trim();
-let err=document.getElementById('err-ins');
-if(!nom){err.innerText='Mets ton nom stp';return;}
-if(!isValidTel(tel)){err.innerText='Numéro invalide : doit commencer par 01 et faire 10 chiffres. Ex: 0152021443';return;}
-if(!isValidPass(pass)){err.innerText='Mot de passe invalide : exactement 4 chiffres. Ex: 1234';return;}
-err.innerText='';
-let type=document.getElementById('type-select').value;
-localStorage.setItem('user_'+tel, JSON.stringify({nom,tel,pass,type,classe:document.getElementById('classe').value}));
-localStorage.setItem('current_user',tel);
-show('ecran-abo');
-}
-async function connecter(){
-let tel=cleanTel(document.getElementById('tel2').value), pass=document.getElementById('pass2').value.trim();
-let err=document.getElementById('err-con');
-if(!isValidTel(tel)){err.innerText='Numéro invalide : doit commencer par 01 et faire 10 chiffres.';return;}
-if(!isValidPass(pass)){err.innerText='Mot de passe : exactement 4 chiffres.';return;}
-let u=JSON.parse(localStorage.getItem('user_'+tel)||'null');
-// ✅ SÉCURITÉ : Si le compte n'existe pas, on refuse
-if(!u){err.innerText='❌ Ce compte n’existe pas. Tu dois d’abord t’inscrire.';return;}
-if(u.pass!==pass){err.innerText='Numéro ou mot de passe incorrect';return;}
-err.innerText='';
-localStorage.setItem('current_user',tel);
-let {data}=await supa.from('validations').select('*').eq('tel',tel).single();
-if(data && data.valide){afficherEpreuves(u);} else {show('ecran-abo');}
-}
-async function demanderAbo(){
-let nom=document.getElementById('abo-nom').value.trim(), prenom=document.getElementById('abo-prenom').value.trim(), num=cleanTel(document.getElementById('abo-num').value), ref=document.getElementById('abo-ref').value.trim();
-let err=document.getElementById('err-abo');
-if(!nom||!prenom||!ref){err.innerText='Remplis nom, prénom ET référence stp';return;}
-if(!isValidTel(num)){err.innerText='Numéro qui a payé invalide : doit commencer par 01 et faire 10 chiffres.';return;}
-err.innerText='';
-let tel=localStorage.getItem('current_user');
-await supa.from('demandes').upsert({tel:tel,nom:nom,prenom:prenom,num:num,ref:ref});
-let msg="Bonjour Epreuve229, je viens de payer 1000F.\nNom: "+nom+"\nPrenom: "+prenom+"\nNumero qui a paye: "+num+"\nReference transfert: "+ref+"\nMon compte: "+tel;
-window.open("https://wa.me/2290158365345?text="+encodeURIComponent(msg), "_blank");
-alert("Demande envoyée ! Attends que l'admin valide et t'envoie ton code personnel sur WhatsApp.");
-}
-async function verifierCode(){
-let code=document.getElementById('code-debloc').value.trim().toUpperCase();
-let tel=localStorage.getItem('current_user');
-let msgEl=document.getElementById('msg-code');
-if(!code){msgEl.innerText='Entre ton code stp.';return;}
-let {data:d}=await supa.from('demandes').select('*').eq('tel',tel).single();
-let numPayeur=(d&&d.num) || tel;
-let bonCode="EP229"+numPayeur.slice(-4);
-if(code!==bonCode){msgEl.innerText='❌ Code incorrect. Ton code personnel c’est EP229 + les 4 derniers chiffres du numéro qui a payé.';return;}
-let {data:v}=await supa.from('validations').select('*').eq('tel',tel).single();
-if(!v || !v.valide){msgEl.innerText='⏳ Ton code est bon mais l’admin n’a pas encore validé ton paiement. Attends.';return;}
-let u=JSON.parse(localStorage.getItem('user_'+tel));
-afficherEpreuves(u);
-}
-// ✅ CORRIGÉ : Téléchargement avec le vrai lien
-function afficherEpreuves(u){
-document.getElementById('salut').innerText='Salut '+u.nom+' • ⭐ Abonné 1000F / 1 AN';
-show('ecran-epreuves');
-if(!epreuves.length){document.getElementById('liste2').innerHTML='<p>Aucune épreuve pour le moment.</p>';return;}
-document.getElementById('liste2').innerHTML=epreuves.map(e=>{
-let btn = e.lien ? '<a class="btn-dl" href="'+e.lien+'" target="_blank" rel="noopener">📥 Télécharger</a>' : '<span style="color:red;font-size:12px">⚠️ Pas de fichier - contacte l’admin</span>';
-return '<div class="epreuve"><span>'+e.titre+'<br><small style="color:#666">'+(e.classe||'')+' • '+(e.matiere||'')+' • '+(e.annee||'')+'</small></span>'+btn+'</div>';
+async function charger(){
+let type=document.getElementById('type').value;
+let classe=document.getElementById('classe').value;
+let rech=document.getElementById('recherche').value.trim().toLowerCase();
+let {data,error}=await supa.from('epreuves').select('*').eq('type',type).eq('classe',classe).order('id',{ascending:false});
+if(error){document.getElementById('liste').innerHTML='Erreur: '+error.message;return;}
+let fil=(data||[]).filter(e=>!rech || (e.titre||'').toLowerCase().includes(rech) || (e.matiere||'').toLowerCase().includes(rech));
+if(fil.length===0){document.getElementById('liste').innerHTML='<p>Aucune épreuve pour '+classe+' pour le moment. Reviens bientôt.</p>';return;}
+document.getElementById('liste').innerHTML=fil.map(e=>{
+let btn=debloque ? '<a href="'+(e.lien||'#')+'" target="_blank" style="display:block;text-align:center;background:#0a7a42;color:white;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px">⬇️ TÉLÉCHARGER PDF</a>' : '<button class="btn-orange" onclick="alert(\'Paie 1000F d’abord, puis entre ton code en haut pour débloquer.\')">🔒 TÉLÉCHARGER - ABONNEMENT 1000F</button>';
+return '<div class="ep"><span class="badge">'+e.classe+'</span> <b>'+e.titre+'</b><br><small>'+(e.matiere||'')+' • '+(e.annee||'')+' • '+(e.univ||'')+'</small>'+btn+'</div>';
 }).join('');
 }
-function filtrer(){let q=(document.getElementById('recherche').value||'').toLowerCase();let typ=document.getElementById('f-type').value;let cla=document.getElementById('f-classe').value;let univ=document.getElementById('f-univ').value;let mat=document.getElementById('f-matiere').value;let ann=document.getElementById('f-annee').value;let res=epreuves.filter(e=>{if(q && !e.titre.toLowerCase().includes(q)) return false;if(typ && e.type!==typ) return false;if(cla && e.classe!==cla) return false;if(univ && e.univ!==univ) return false;if(mat && e.matiere!==mat) return false;if(ann && e.annee!==ann) return false;return true;});document.getElementById('liste').innerHTML=res.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><button style="width:auto;padding:8px 12px" class="btn-yellow" onclick="allerInscription()">🔒 Voir</button></div>').join('')||'<p>Aucune épreuve trouvée.</p>';}
-majInsClasse();
-chargerEpreuves();
+async function demander(){
+let nom=document.getElementById('nom').value.trim();
+let prenom=document.getElementById('prenom').value.trim();
+let tel=document.getElementById('tel').value.trim();
+let num=document.getElementById('num').value.trim();
+let ref=document.getElementById('ref').value.trim();
+if(!nom||!prenom||!tel||!num||!ref){alert('Remplis tous les champs');return;}
+let {error}=await supa.from('demandes').insert([{nom:nom,prenom:prenom,tel:tel,num:num,ref:ref}]);
+if(error){document.getElementById('msg-dem').innerHTML='<span style="color:red">Erreur: '+error.message+'</span>';return;}
+document.getElementById('msg-dem').innerHTML='<span style="color:green">✅ Demande envoyée ! Ton code arrive sur WhatsApp après vérification. Ton futur code sera EP229'+num.slice(-4)+'</span>';
+document.getElementById('nom').value='';document.getElementById('prenom').value='';document.getElementById('tel').value='';document.getElementById('num').value='';document.getElementById('ref').value='';
+}
 </script>
 </body>
   </html>
+                                                                                                                         </div>
