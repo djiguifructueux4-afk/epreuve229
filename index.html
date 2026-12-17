@@ -1,147 +1,125 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="google-site-verification" content="t98sTmbh0Mi9XWvohF2WIuOOB-TgDnfpUi1g0JBMgFM" />
-<meta charset="UTF-8">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Epreuve229</title>
-<link rel="stylesheet" href="style.css">
+<title>Epreuve229 - Bienvenue</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f8}
+.top{background:#0a7a42;color:white;text-align:center;padding:30px 15px}
+.top h1{font-size:32px;margin:5px}.top p{opacity:.9}
+.card{background:white;margin:15px;padding:20px;border-radius:15px;max-width:450px;margin-left:auto;margin-right:auto}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn-green{background:#0a7a42;color:white}.btn-yellow{background:#ffcc00;color:black}
+.btn-grey{background:#eee}.hidden{display:none}
+.tabs{display:flex;gap:10px}.tabs button{flex:1}
+.epreuve{background:#f4f6f8;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between}
+</style>
 </head>
 <body>
-<header><h1>📚 Epreuve229</h1><p>Épreuves Collège, Lycée & Université - Bénin</p></header>
-<div class="container">
-<h2>📝 Inscription</h2>
-<div class="card">
-<input id="iNom" placeholder="Nom">
-<input id="iPrenom" placeholder="Prénom">
-<input id="iTel" placeholder="Numéro WhatsApp">
-<input id="iCode" placeholder="Code 4 chiffres" maxlength="4">
-<select id="typeIns"><option value="Eleve">Élève Collège/Lycée</option><option value="Etudiant">Étudiant Université</option></select>
-<button class="btn" onclick="inscrire()">S'inscrire</button>
-<div id="msgIns"></div></div>
 
-<h2>🔐 Connexion</h2>
-<div class="card">
-<input id="lTel" placeholder="Ton numéro">
-<input id="lCode" placeholder="Ton code 4 chiffres" maxlength="4">
-<button class="btn" onclick="login()">Se connecter</button></div>
-
-<h2>🔑 Code oublié ?</h2>
-<div class="card">
-<input id="fTel" placeholder="Ton numéro">
-<input id="fNew" placeholder="Nouveau code 4 chiffres" maxlength="4">
-<button class="btn" onclick="forgot()">Changer mon code</button></div>
-
-<h2 id="abo">💳 Abonnement - 500F / Mois</h2>
-<div class="card">
-<p><b>Paye par MoMo :</b><br>📱 0152021443<br>📱 0158365345<br>Montant : <b>500F</b><br>Copie l'ID après paiement.</p>
-<input id="aNom" placeholder="Ton nom complet">
-<input id="aTel" placeholder="Ton numéro MoMo">
-<select id="plan"><option>500F / 1 Mois</option><option>1000F / 2 Mois</option><option>2500F / 6 Mois</option></select>
-<input id="aTrans" placeholder="ID Transaction MoMo">
-<button class="btn" onclick="demanderAbo()">1. J'ai payé, Envoyer ma demande</button>
-<button class="btn whatsapp" onclick="envoyerWhatsApp()">2. Envoyer sur WhatsApp (0158365345)</button>
-<div id="msgAbo"></div></div>
-
-<h2>🔓 Déblocage</h2>
-<div class="card">
-<input id="deblocTel" placeholder="Ton numéro">
-<input id="codeDebloc" placeholder="Ton code Ex: EP2291234">
-<button class="btn" onclick="debloquer()">Débloquer toutes les épreuves</button>
-<div id="msgDebloc"></div></div>
-
-<h2>📚 Épreuves disponibles</h2>
-<div class="card">
-<input type="text" id="recherche" placeholder="🔍 Rechercher... Ex: Maths, Droit..." oninput="filtrer()"><select id="filtreClasse" onchange="filtrer()">
-<option value="Toutes">📚 Toutes - Collège, Lycée et Université</option>
-<optgroup label="--- COLLEGE ---">
-<option value="6ème">6ème</option>
-<option value="5ème">5ème</option>
-<option value="4ème">4ème</option>
-<option value="3ème">3ème</option>
-</optgroup>
-<optgroup label="--- LYCEE ---">
-<option value="Seconde">Seconde</option>
-<option value="Première A">Première A</option>
-<option value="Première B">Première B</option>
-<option value="Première C">Première C</option>
-<option value="Première D">Première D</option>
-<option value="Terminale A">Terminale A</option>
-<option value="Terminale B">Terminale B</option>
-<option value="Terminale C">Terminale C</option>
-<option value="Terminale D">Terminale D</option>
-<option value="Terminale G">Terminale G</option>
-</optgroup>
-<optgroup label="--- UNIVERSITE UAC ---">
-<option value="FSS - Médecine / Pharmacie">FSS - Médecine / Pharmacie</option>
-<option value="FAST - Maths / Physique / SVT">FAST - Maths / Physique / SVT</option>
-<option value="FASEG - Éco / Gestion">FASEG - Éco / Gestion</option>
-<option value="FADESP - Droit / Sciences Po">FADESP - Droit / Sciences Po</option>
-<option value="FLASH - Lettres / Anglais / Com">FLASH - Lettres / Anglais / Com</option>
-<option value="FASHS - Géo / Socio / Psycho">FASHS - Géo / Socio / Psycho</option>
-<option value="FSA - Agronomie">FSA - Agronomie</option>
-<option value="EPAC - Génie Civil / Élec / Info">EPAC - Génie Civil / Élec / Info</option>
-<option value="IFRI - Informatique">IFRI - Informatique</option>
-<option value="ENEAM - Gestion / Compta">ENEAM - Gestion / Compta</option>
-</optgroup>
-<optgroup label="--- AUTRES UNIVERSITES ---">
-<option value="UP Parakou - Droit / FASEG / Médecine">UP Parakou - Droit / FASEG / Médecine</option>
-<option value="UNSTIM Abomey - ENSET / ENSTP">UNSTIM Abomey - ENSET / ENSTP</option>
-<option value="UNA Porto-Novo - Agriculture">UNA Porto-Novo - Agriculture</option>
-<option value="ENS - Formation Enseignants">ENS - Formation Enseignants</option>
-<option value="INJEPS - Sport">INJEPS - Sport</option>
-</optgroup>
-</select>
-<div id="listeEpreuves"></div>
+<!-- 1. BIENVENUE -->
+<div id="ecran-bienvenue">
+<div class="top"><div>EXAMEN</div><h1>EPREUVE <span style="color:#ffcc00">229</span></h1><p>Bienvenue dans le monde des épreuves</p><p>Toutes les épreuves du Bénin, BEPC - BAC - Université</p></div>
+<div class="card" style="text-align:center">
+<h3>Commence maintenant 👇</h3>
+<button class="btn-green" onclick="allerInscription()">S'INSCRIRE</button>
+<p style="font-size:13px;color:#666">Déjà inscrit ? <a href="#" onclick="allerInscription(true)">Se connecter</a></p>
+</div>
 </div>
 
-<h2>⚙️ Admin</h2>
+<!-- 2. INSCRIPTION / CONNEXION -->
+<div id="ecran-inscription" class="hidden">
+<div class="top"><h2>EPREUVE229</h2><p>Crée ton compte</p></div>
 <div class="card">
-<input id="adminPass" type="password" placeholder="Mot de passe Admin">
-<button class="btn" onclick="loginAdmin()">Entrer Admin</button>
-<div id="adminPanel" style="display:none">
-<h3>Publier une épreuve</h3>
-<input id="eTitre" placeholder="Titre Ex: Maths BAC 2024">
-<select id="eClasse">
-<option value="6ème">6ème</option>
-<option value="5ème">5ème</option>
-<option value="4ème">4ème</option>
-<option value="3ème">3ème</option>
-<option value="Seconde">Seconde</option>
-<option value="Première A">Première A</option>
-<option value="Première B">Première B</option>
-<option value="Première C">Première C</option>
-<option value="Première D">Première D</option>
-<option value="Terminale A">Terminale A</option>
-<option value="Terminale B">Terminale B</option>
-<option value="Terminale C">Terminale C</option>
-<option value="Terminale D">Terminale D</option>
-<option value="Terminale G">Terminale G</option>
-<option value="FSS - Médecine / Pharmacie">FSS - Médecine / Pharmacie</option>
-<option value="FAST - Maths / Physique / SVT">FAST - Maths / Physique / SVT</option>
-<option value="FASEG - Éco / Gestion">FASEG - Éco / Gestion</option>
-<option value="FADESP - Droit / Sciences Po">FADESP - Droit / Sciences Po</option>
-<option value="FLASH - Lettres / Anglais / Com">FLASH - Lettres / Anglais / Com</option>
-<option value="FASHS - Géo / Socio / Psycho">FASHS - Géo / Socio / Psycho</option>
-<option value="FSA - Agronomie">FSA - Agronomie</option>
-<option value="EPAC - Génie Civil / Élec / Info">EPAC - Génie Civil / Élec / Info</option>
-<option value="IFRI - Informatique">IFRI - Informatique</option>
-<option value="ENEAM - Gestion / Compta">ENEAM - Gestion / Compta</option>
-<option value="UP Parakou - Droit / FASEG / Médecine">UP Parakou - Droit / FASEG / Médecine</option>
-<option value="UNSTIM Abomey - ENSET / ENSTP">UNSTIM Abomey - ENSET / ENSTP</option>
-<option value="UNA Porto-Novo - Agriculture">UNA Porto-Novo - Agriculture</option>
-<option value="ENS - Formation Enseignants">ENS - Formation Enseignants</option>
-<option value="INJEPS - Sport">INJEPS - Sport</option>
-</select>
-<input id="eMatiere" placeholder="Matière Ex: Maths, Droit">
-<input id="eLien" placeholder="Lien Google Drive du PDF">
-<button class="btn" onclick="publier()">Publier</button>
-<h3>Épreuves publiées</h3><div id="adminEpreuves"></div>
-<h3>Utilisateurs inscrits</h3><div id="adminUsers"></div>
-<h3>Demandes d'abonnement</h3><div id="adminAbos"></div>
-</div></div>
+<div class="tabs">
+<button id="tab-ins" class="btn-green" onclick="mode('ins')">Inscription</button>
+<button id="tab-con" class="btn-grey" onclick="mode('con')">Se connecter</button>
 </div>
-<script src="script.js"></script>
+
+<p><b>Je suis :</b></p>
+<label><input type="radio" name="type" value="Élève" checked> Élève (6ème à Tle)</label><br>
+<label><input type="radio" name="type" value="Étudiant"> Étudiant (Université)</label>
+
+<div id="form-ins">
+<input id="nom" placeholder="Ton nom complet">
+<input id="tel" placeholder="Ton numéro WhatsApp ex: 0196000000">
+<select id="classe"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde</option><option>1ère</option><option>Tle</option><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option></select>
+<input id="pass" type="password" placeholder="Crée un mot de passe">
+<button class="btn-green" onclick="inscrire()">S'INSCRIRE →</button>
+</div>
+
+<div id="form-con" class="hidden">
+<input id="tel2" placeholder="Ton numéro">
+<input id="pass2" type="password" placeholder="Mot de passe">
+<button class="btn-yellow" onclick="connecter()">SE CONNECTER →</button>
+</div>
+</div>
+</div>
+
+<!-- 3. ABONNEMENT -->
+<div id="ecran-abo" class="hidden">
+<div class="top"><h2>⭐ Abonnement</h2><p>Il ne manque qu'une étape !</p></div>
+<div class="card" style="text-align:center">
+<h1>1000F / 1 AN</h1><p>Toutes les épreuves illimitées pendant 1 an</p>
+<p style="background:#fff8d6;padding:12px;border-radius:10px">1. Envoie <b>1000F</b> sur MTN MoMo :<br><b>TON NUMERO ICI</b><br>2. Mets comme motif : <b>EPREUVE229</b></p>
+<button class="btn-green" onclick="payer()">J'AI PAYÉ, CONTINUER →</button>
+</div>
+</div>
+
+<!-- 4. EPREUVES -->
+<div id="ecran-epreuves" class="hidden">
+<div class="top"><h2>📚 Épreuves</h2><p id="salut"></p></div>
+<div class="card">
+<input id="recherche" placeholder="🔍 Rechercher : Maths Tle, BEPC 2024..." onkeyup="filtrer()">
+<div id="liste"></div>
+</div>
+</div>
+
+<script>
+let epreuves=[
+"BEPC 2024 - Maths","BEPC 2024 - PCT","BEPC 2023 - Français",
+"BAC 2024 - Maths Tle D","BAC 2024 - SVT Tle D","BAC 2024 - Anglais Tle",
+"3ème - Maths Devoir","Tle - Philo Examen Blanc","Licence 1 - Maths Générales"
+];
+function show(id){['ecran-bienvenue','ecran-inscription','ecran-abo','ecran-epreuves'].forEach(e=>document.getElementById(e).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function allerInscription(con){show('ecran-inscription'); if(con) mode('con');}
+function mode(m){
+document.getElementById('form-ins').classList.toggle('hidden',m!=='ins');
+document.getElementById('form-con').classList.toggle('hidden',m!=='con');
+document.getElementById('tab-ins').className=m==='ins'?'btn-green':'btn-grey';
+document.getElementById('tab-con').className=m==='con'?'btn-green':'btn-grey';
+}
+function inscrire(){
+let nom=document.getElementById('nom').value, tel=document.getElementById('tel').value, pass=document.getElementById('pass').value;
+if(!nom||!tel||!pass){alert('Remplis tout stp');return;}
+let type=document.querySelector('input[name="type"]:checked').value;
+localStorage.setItem('user_'+tel, JSON.stringify({nom,tel,pass,type,classe:document.getElementById('classe').value}));
+localStorage.setItem('current_user',tel);
+show('ecran-abo');
+}
+function connecter(){
+let tel=document.getElementById('tel2').value, pass=document.getElementById('pass2').value;
+let u=JSON.parse(localStorage.getItem('user_'+tel)||'null');
+if(!u||u.pass!==pass){alert('Numéro ou mot de passe incorrect');return;}
+localStorage.setItem('current_user',tel);
+if(localStorage.getItem('abo_'+tel)==='oui'){afficherEpreuves(u);} else {show('ecran-abo');}
+}
+function payer(){
+let tel=localStorage.getItem('current_user');
+localStorage.setItem('abo_'+tel,'oui');
+let u=JSON.parse(localStorage.getItem('user_'+tel));
+afficherEpreuves(u);
+}
+function afficherEpreuves(u){
+document.getElementById('salut').innerText='Salut '+u.nom+' • '+u.type+' • ⭐ Abonné 1000F / 1 AN';
+show('ecran-epreuves'); filtrer();
+}
+function filtrer(){
+let q=(document.getElementById('recherche').value||'').toLowerCase();
+document.getElementById('liste').innerHTML=epreuves.filter(e=>e.toLowerCase().includes(q)).map(e=>'<div class="epreuve"><span>'+e+'</span><b>📥</b></div>').join('')||'<p>Aucune épreuve trouvée</p>';
+}
+</script>
 </body>
-  </html>
+         </html>
