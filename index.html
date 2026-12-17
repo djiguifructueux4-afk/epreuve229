@@ -3,18 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Epreuve229 - Épreuves & Corrigés Bénin</title>
+<title>Epreuve229</title>
 <link rel="stylesheet" href="style.css">
-<style>
-.top-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}
-.top-btns button{padding:10px 16px;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
-.btn-white{background:white;color:#0a7a42}
-.btn-yellow{background:#ffcc00;color:black}
-.btn-black{background:black;color:white}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:99;justify-content:center;align-items:center;padding:15px}
-.modal.open{display:flex}
-.modal-box{background:white;width:100%;max-width:400px;padding:22px;border-radius:15px;position:relative}
-.modal-box input,.modal-box select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px}
-.modal-box button{width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold;margin-top:8px}
-.close{position:absolute;top:10px;right:15px;font-size:22px;cursor:pointer}
-.user-bar{background:#ffcc00;color:black;text-align:center;padding:10px;font-weight
+</head>
+<body>
+
+<div id="bar" style="display:none;background:#ffcc00;text-align:center;padding:10px;font-weight:bold"></div>
+
+<header>
+<div class="logo">📚 Epreuve<span>229</span></div>
+<p>BEPC - BAC - CEPE - CAP - Bénin</p>
+<br>
+<a href="compte.html?mode=creer" style="background:white;color:#0a7a42;padding:10px 15px;border-radius:20px;text-decoration:none;font-weight:bold">👤 Créer un compte</a>
+<a href="compte.html?mode=login" style="background:#ffcc00;color:black;padding:10px 15px;border-radius:20px;text-decoration:none;font-weight:bold">🔑 Se connecter</a>
+<br><br>
+<a href="abonnement.html" style="background:black;color:white;padding:11px 18px;border-radius:20px;text-decoration:none;font-weight:bold">⭐ S'abonner 2000F / 1 AN</a>
+<br><br>
+<input type="search" id="search" placeholder="🔍 Rechercher...">
+</header>
+
+<div class="filters">
+<button class="filter-btn active" data-filter="all">Tout</button>
+<button class="filter-btn" data-filter="BEPC">BEPC</button>
+<button class="filter-btn" data-filter="BAC">BAC</button>
+<button class="filter-btn" data-filter="CEPE">CEPE</button>
+<button class="filter-btn" data-filter="CAP">CAP</button>
+</div>
+
+<main id="epreuves-list"><p style="text-align:center;padding:20px">Chargement...</p></main>
+
+<!-- ===== MON PROFIL - C'EST ICI ===== -->
+<div id="profil" style="max-width:420px;margin:20px auto;background:white;padding:20px;border-radius:15px;display:none">
+<h2 style="text-align:center">👤 Mon Profil</h2>
+<p><b>Nom :</b> <span id="p-nom"></span></p>
+<p><b>Classe :</b> <span id="p-classe"></span></p>
+<p><b>Numéro :</b> <span id="p-tel"></span></p>
+<p><b>Abonnement :</b> <span id="p-abo"></span></p>
+<p><b>Valide jusqu'à :</b> <span id="p-fin"></span></p>
+<p><b>Téléchargements :</b> <span id="p-dl"></span></p>
+</div>
+<!-- ===== FIN PROFIL ===== -->
+
+<footer><p>© 2026 Epreuve229</p><a href="admin.html">Admin</a></footer>
+
+<script src="script.js"></script>
+<script>
+const tel = localStorage.getItem('current_user');
+if(tel){
+  const u = JSON.parse(localStorage.getItem('user_'+tel)||'{}');
+  const b = document.getElementById('bar');
+  b.style.display='block';
+  b.innerHTML = '👋 Salut '+u.nom+' | <a href="#profil">Mon Profil</a> | '+(u.abonne?'⭐ Abonné':'<a href="abonnement.html">S\'abonner</a>');
+  document.getElementById('profil').style.display='block';
+  document.getElementById('p-nom').innerText = u.nom || '';
+  document.getElementById('p-classe').innerText = (u.type||'')+' - '+(u.classe||'');
+  document.getElementById('p-tel').innerText = tel;
+  document.getElementById('p-abo').innerText = u.abonne ? '✅ Abonné 1 AN' : '❌ Pas abonné';
+  document.getElementById('p-fin').innerText = u.date_fin || '-';
+  document.getElementById('p-dl').innerText = localStorage.getItem('downloads') || '0';
+}
+</script>
+</body>
+  </html>
