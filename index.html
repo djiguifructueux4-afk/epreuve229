@@ -7,7 +7,7 @@
 <title>Epreuve229 - Bienvenue</title>
 <style>
 body{font-family:Arial;margin:0;background:#f4f6f8}
-.top{background:#0a7a42;color:white;text-align:center;padding:30px 15px}
+.top{background:#0a7a42;color:white;text-align:center;padding:30px 15px;position:relative}
 .top h1{font-size:32px;margin:5px}
 .card{background:white;margin:15px;padding:20px;border-radius:15px;max-width:480px;margin-left:auto;margin-right:auto}
 input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
@@ -16,6 +16,8 @@ button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;c
 .tabs{display:flex;gap:10px}.tabs button{flex:1}
 .epreuve{background:#f4f6f8;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
 label{font-size:13px;font-weight:bold}
+.back{position:absolute;left:10px;top:10px;width:auto;padding:8px 12px;background:white;color:#0a7a42;border-radius:10px;font-size:13px}
+.err{color:red;font-size:13px}
 </style>
 </head>
 <body>
@@ -57,8 +59,8 @@ label{font-size:13px;font-weight:bold}
 <div style="text-align:center;padding:10px">
 <a href="admin.html" style="display:inline-block;padding:10px 20px;background:#111;color:white;border-radius:10px;text-decoration:none;font-weight:bold">🔐 ADMIN</a>
 </div>
-         </div><div id="ecran-inscription" class="hidden">
-<div class="top"><h2>EPREUVE229</h2><p>Crée ton compte</p></div>
+                          </div><div id="ecran-inscription" class="hidden">
+<div class="top"><button class="back" onclick="show('ecran-bienvenue')">← Accueil</button><h2>EPREUVE229</h2><p>Crée ton compte</p></div>
 <div class="card">
 <div class="tabs">
 <button id="tab-ins" class="btn-green" onclick="mode('ins')">Inscription</button>
@@ -71,63 +73,57 @@ label{font-size:13px;font-weight:bold}
 </select>
 <div id="form-ins">
 <input id="nom" placeholder="Ton nom complet">
-<input id="tel" placeholder="Ton numéro WhatsApp ex: 0152021443">
+<input id="tel" placeholder="Ton numéro WhatsApp ex: 0152021443" inputmode="numeric">
+<p class="err" id="err-ins"></p>
 <label>2. Ta classe / ton niveau :</label>
 <select id="classe"></select>
-<input id="pass" type="password" placeholder="Crée un mot de passe">
+<input id="pass" type="password" placeholder="Mot de passe = 4 chiffres ex: 1234" inputmode="numeric" maxlength="4">
 <button class="btn-green" onclick="inscrire()">S'INSCRIRE →</button>
 </div>
 <div id="form-con" class="hidden">
-<input id="tel2" placeholder="Ton numéro">
-<input id="pass2" type="password" placeholder="Mot de passe">
+<input id="tel2" placeholder="Ton numéro ex: 0152021443" inputmode="numeric">
+<input id="pass2" type="password" placeholder="Mot de passe 4 chiffres" inputmode="numeric" maxlength="4">
+<p class="err" id="err-con"></p>
 <button class="btn-yellow" onclick="connecter()">SE CONNECTER →</button>
 </div>
 <button class="btn-grey" onclick="show('ecran-bienvenue')" style="margin-top:10px">← Retour à l'accueil</button>
 </div>
 </div>
 <div id="ecran-abo" class="hidden">
-<div class="top"><h2>⭐ Abonnement</h2><p>Il ne manque qu'une étape !</p></div>
+<div class="top"><button class="back" onclick="show('ecran-bienvenue')">← Accueil</button><h2>⭐ Abonnement</h2><p>Il ne manque qu'une étape !</p></div>
 <div class="card" style="text-align:center">
 <h1>1000F / 1 AN</h1><p>Toutes les épreuves illimitées pendant 1 an</p>
 <p style="background:#fff8d6;padding:12px;border-radius:10px">1. Envoie <b>1000F</b> sur :<br><b>MTN MoMo : 0152021443</b><br><b>Moov Money : 0158365345</b><br>Nom : DJIGUI KAYODÉ FRUCTUEUX<br>Motif : <b>EPREUVE229</b></p>
 <input id="abo-nom" placeholder="Ton nom">
 <input id="abo-prenom" placeholder="Ton prénom">
-<input id="abo-num" placeholder="Numéro qui a payé ex: 0152021443">
+<input id="abo-num" placeholder="Numéro qui a payé ex: 0152021443" inputmode="numeric">
 <input id="abo-ref" placeholder="Référence du transfert">
+<p class="err" id="err-abo"></p>
 <button class="btn-yellow" onclick="demanderAbo()">📲 ENVOYER LA DEMANDE SUR WHATSAPP</button>
-<p style="font-size:13px">Tu as reçu ton code ? Entre-le ici :</p>
-<input id="code-debloc" placeholder="Code ex: EP2291443">
+<p style="font-size:13px">Tu as reçu ton code de l'admin ? Entre-le ici :</p>
+<input id="code-debloc" placeholder="Ton code personnel ex: EP2291443">
 <button class="btn-green" onclick="verifierCode()">DÉBLOQUER MES ÉPREUVES 🔓</button>
 <p id="msg-code" style="color:red;font-size:13px"></p>
+<button class="btn-grey" onclick="show('ecran-bienvenue')" style="margin-top:10px">← Retour à l'accueil</button>
 </div>
 </div>
 <div id="ecran-epreuves" class="hidden">
-<div class="top"><h2>📚 Mes Épreuves Débloquées</h2><p id="salut"></p></div>
+<div class="top"><button class="back" onclick="show('ecran-bienvenue')">← Accueil</button><h2>📚 Mes Épreuves Débloquées</h2><p id="salut"></p></div>
 <div class="card">
 <p style="text-align:center;color:green"><b>✅ Abonnement actif - Tu peux télécharger</b></p>
 <div id="liste2"></div>
-<button class="btn-grey" onclick="show('ecran-bienvenue')" style="margin-top:10px">← Retour à l'accueil</button>
+<button class="btn-green" onclick="show('ecran-bienvenue')" style="margin-top:10px">🏠 ALLER À L'ACCUEIL - VOIR TOUTES LES ÉPREUVES</button>
 </div>
 </div>
 <script>
 let classesEleve=["6ème","5ème","4ème","3ème","2nde A","2nde C","2nde D","1ère A1","1ère A2","1ère B","1ère C","1ère D","Tle A1","Tle A2","Tle B","Tle C","Tle D","Tle E","Tle F1","Tle F2","Tle F3","Tle F4","Tle G1","Tle G2","Tle G3"];
 let classesEtudiant=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"];
-function remplirSelect(id,liste,placeholder){
-let s=document.getElementById(id);
-s.innerHTML='<option value="">'+placeholder+'</option>'+liste.map(c=>'<option>'+c+'</option>').join('');
-}
-function majFiltreClasse(){
-let t=document.getElementById('f-type').value;
-if(t==="Eleve") remplirSelect('f-classe',classesEleve,'Toutes classes Élève');
-else if(t==="Etudiant") remplirSelect('f-classe',classesEtudiant,'Tous niveaux Université');
-else document.getElementById('f-classe').innerHTML='<option value="">Choisis d’abord Élève ou Étudiant 👆</option>';
-filtrer();
-}
-function majInsClasse(){
-let t=document.getElementById('type-select').value;
-if(t==="Eleve") remplirSelect('classe',classesEleve,'Ta classe');
-else remplirSelect('classe',classesEtudiant,'Ton niveau');
-}
+function remplirSelect(id,liste,placeholder){let s=document.getElementById(id);s.innerHTML='<option value="">'+placeholder+'</option>'+liste.map(c=>'<option>'+c+'</option>').join('');}
+function majFiltreClasse(){let t=document.getElementById('f-type').value;if(t==="Eleve") remplirSelect('f-classe',classesEleve,'Toutes classes Élève');else if(t==="Etudiant") remplirSelect('f-classe',classesEtudiant,'Tous niveaux Université');else document.getElementById('f-classe').innerHTML='<option value="">Choisis d’abord Élève ou Étudiant 👆</option>';filtrer();}
+function majInsClasse(){let t=document.getElementById('type-select').value;if(t==="Eleve") remplirSelect('classe',classesEleve,'Ta classe');else remplirSelect('classe',classesEtudiant,'Ton niveau');}
+function cleanTel(t){return (t||'').replace(/[^0-9]/g,'');}
+function isValidTel(t){t=cleanTel(t);return t.length===10 && t.startsWith('01');}
+function isValidPass(p){return /^[0-9]{4}$/.test(p||'');}
 let epreuves=[
 {titre:"BEPC 2024 - Maths",type:"Eleve",classe:"3ème",matiere:"Maths",annee:"2024"},
 {titre:"BEPC 2024 - PCT",type:"Eleve",classe:"3ème",matiere:"PCT",annee:"2024"},
@@ -145,14 +141,59 @@ let epreuves=[
 function show(id){['ecran-bienvenue','ecran-inscription','ecran-abo','ecran-epreuves'].forEach(e=>document.getElementById(e).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
 function allerInscription(con){show('ecran-inscription'); if(con) mode('con');}
 function mode(m){document.getElementById('form-ins').classList.toggle('hidden',m!=='ins');document.getElementById('form-con').classList.toggle('hidden',m!=='con');document.getElementById('tab-ins').className=m==='ins'?'btn-green':'btn-grey';document.getElementById('tab-con').className=m==='con'?'btn-green':'btn-grey';}
-function inscrire(){let nom=document.getElementById('nom').value, tel=document.getElementById('tel').value, pass=document.getElementById('pass').value;if(!nom||!tel||!pass){alert('Remplis tout stp');return;}let type=document.getElementById('type-select').value;localStorage.setItem('user_'+tel, JSON.stringify({nom,tel,pass,type,classe:document.getElementById('classe').value}));localStorage.setItem('current_user',tel);show('ecran-abo');}
-function connecter(){let tel=document.getElementById('tel2').value, pass=document.getElementById('pass2').value;let u=JSON.parse(localStorage.getItem('user_'+tel)||'null');if(!u||u.pass!==pass){alert('Numéro ou mot de passe incorrect');return;}localStorage.setItem('current_user',tel);if(localStorage.getItem('abo_'+tel)==='oui'){afficherEpreuves(u);} else {show('ecran-abo');}}
-function demanderAbo(){let nom=document.getElementById('abo-nom').value.trim();let prenom=document.getElementById('abo-prenom').value.trim();let num=document.getElementById('abo-num').value.trim();let ref=document.getElementById('abo-ref').value.trim();if(!nom||!prenom||!num||!ref){alert('Remplis nom, prénom, numéro ET référence stp');return;}let tel=localStorage.getItem('current_user');localStorage.setItem('demande_'+tel, JSON.stringify({nom,prenom,num,ref}));let msg="Bonjour Epreuve229, je viens de payer 1000F.\nNom: "+nom+"\nPrenom: "+prenom+"\nNumero qui a paye: "+num+"\nReference transfert: "+ref+"\nMon compte: "+tel;window.open("https://wa.me/2290158365345?text="+encodeURIComponent(msg), "_blank");alert("Demande envoyée ! Attends ton code sur WhatsApp.");}
-function verifierCode(){let code=document.getElementById('code-debloc').value.trim().toUpperCase();let tel=localStorage.getItem('current_user');let d=JSON.parse(localStorage.getItem('demande_'+tel)||'{}');let numPayeur=d.num || tel;let bonCode="EP229"+numPayeur.slice(-4);if(code===bonCode){localStorage.setItem('abo_'+tel,'oui');let u=JSON.parse(localStorage.getItem('user_'+tel));afficherEpreuves(u);} else {document.getElementById('msg-code').innerText="Code incorrect. C'est EP229 + les 4 derniers chiffres du numéro qui a payé.";}}
+function inscrire(){
+let nom=document.getElementById('nom').value.trim(), tel=cleanTel(document.getElementById('tel').value), pass=document.getElementById('pass').value.trim();
+let err=document.getElementById('err-ins');
+if(!nom){err.innerText='Mets ton nom stp';return;}
+if(!isValidTel(tel)){err.innerText='Numéro invalide : doit commencer par 01 et faire 10 chiffres. Ex: 0152021443';return;}
+if(!isValidPass(pass)){err.innerText='Mot de passe invalide : exactement 4 chiffres, pas de lettre. Ex: 1234';return;}
+err.innerText='';
+let type=document.getElementById('type-select').value;
+localStorage.setItem('user_'+tel, JSON.stringify({nom,tel,pass,type,classe:document.getElementById('classe').value}));
+localStorage.setItem('current_user',tel);
+show('ecran-abo');
+}
+function connecter(){
+let tel=cleanTel(document.getElementById('tel2').value), pass=document.getElementById('pass2').value.trim();
+let err=document.getElementById('err-con');
+if(!isValidTel(tel)){err.innerText='Numéro invalide : doit commencer par 01 et faire 10 chiffres.';return;}
+if(!isValidPass(pass)){err.innerText='Mot de passe : exactement 4 chiffres.';return;}
+let u=JSON.parse(localStorage.getItem('user_'+tel)||'null');
+if(!u||u.pass!==pass){err.innerText='Numéro ou mot de passe incorrect';return;}
+err.innerText='';
+localStorage.setItem('current_user',tel);
+if(localStorage.getItem('abo_'+tel)==='oui'){afficherEpreuves(u);} else {show('ecran-abo');}
+}
+function demanderAbo(){
+let nom=document.getElementById('abo-nom').value.trim(), prenom=document.getElementById('abo-prenom').value.trim(), num=cleanTel(document.getElementById('abo-num').value), ref=document.getElementById('abo-ref').value.trim();
+let err=document.getElementById('err-abo');
+if(!nom||!prenom||!ref){err.innerText='Remplis nom, prénom ET référence stp';return;}
+if(!isValidTel(num)){err.innerText='Numéro qui a payé invalide : doit commencer par 01 et faire 10 chiffres.';return;}
+err.innerText='';
+let tel=localStorage.getItem('current_user');
+localStorage.setItem('demande_'+tel, JSON.stringify({nom,prenom,num,ref}));
+let msg="Bonjour Epreuve229, je viens de payer 1000F.\nNom: "+nom+"\nPrenom: "+prenom+"\nNumero qui a paye: "+num+"\nReference transfert: "+ref+"\nMon compte: "+tel;
+window.open("https://wa.me/2290158365345?text="+encodeURIComponent(msg), "_blank");
+alert("Demande envoyée ! Attends que l'admin valide et t'envoie ton code personnel sur WhatsApp.");
+}
+function verifierCode(){
+let code=document.getElementById('code-debloc').value.trim().toUpperCase();
+let tel=localStorage.getItem('current_user');
+let msgEl=document.getElementById('msg-code');
+if(!code){msgEl.innerText='Entre ton code stp.';return;}
+let d=JSON.parse(localStorage.getItem('demande_'+tel)||'{}');
+let numPayeur=d.num || tel;
+let bonCode="EP229"+numPayeur.slice(-4);
+if(code!==bonCode){msgEl.innerText='❌ Code incorrect. Ton code personnel c’est EP229 + les 4 derniers chiffres du numéro qui a payé.';return;}
+if(localStorage.getItem('valide_'+tel)!=='oui'){msgEl.innerText='⏳ Ton code est bon mais l’admin n’a pas encore validé ton paiement. Attends.';return;}
+localStorage.setItem('abo_'+tel,'oui');
+let u=JSON.parse(localStorage.getItem('user_'+tel));
+afficherEpreuves(u);
+}
 function afficherEpreuves(u){document.getElementById('salut').innerText='Salut '+u.nom+' • ⭐ Abonné 1000F / 1 AN';show('ecran-epreuves');document.getElementById('liste2').innerHTML=epreuves.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><b>📥 Télécharger</b></div>').join('');}
 function filtrer(){let q=(document.getElementById('recherche').value||'').toLowerCase();let typ=document.getElementById('f-type').value;let cla=document.getElementById('f-classe').value;let univ=document.getElementById('f-univ').value;let mat=document.getElementById('f-matiere').value;let ann=document.getElementById('f-annee').value;let res=epreuves.filter(e=>{if(q && !e.titre.toLowerCase().includes(q)) return false;if(typ && e.type!==typ) return false;if(cla && e.classe!==cla) return false;if(univ && e.univ!==univ) return false;if(mat && e.matiere!==mat) return false;if(ann && e.annee!==ann) return false;return true;});document.getElementById('liste').innerHTML=res.map(e=>'<div class="epreuve"><span>'+e.titre+'</span><button style="width:auto;padding:8px 12px" class="btn-yellow" onclick="allerInscription()">🔒 Voir</button></div>').join('')||'<p>Aucune épreuve trouvée.</p>';}
 majInsClasse();
 filtrer();
 </script>
 </body>
-                                           </html>
+         </html>
