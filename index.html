@@ -55,18 +55,23 @@ button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;c
 </div>
 </div>
 </div>
-
 <!-- 3. ABONNEMENT -->
 <div id="ecran-abo" class="hidden">
 <div class="top"><h2>⭐ Abonnement</h2><p>Il ne manque qu'une étape !</p></div>
 <div class="card" style="text-align:center">
 <h1>1000F / 1 AN</h1><p>Toutes les épreuves illimitées pendant 1 an</p>
-<p style="background:#fff8d6;padding:12px;border-radius:10px">1. Envoie <b>1000F</b> sur MTN MoMo ou Moov Money :<br><b>MTN MoMo : 0152021443</b><br><b>Moov Money : 0158365345</b><br>Nom : DJIGUI KAYODÉ FRUCTUEUX<br>2. Mets comme motif : <b>EPREUVE229</b></p>
-<button class="btn-green" onclick="payer()">J'AI PAYÉ, CONTINUER →</button>
+<p style="background:#fff8d6;padding:12px;border-radius:10px">1. Envoie <b>1000F</b> sur :<br><b>MTN MoMo : 0152021443</b><br><b>Moov Money : 0158365345</b><br>Nom : DJIGUI KAYODÉ FRUCTUEUX<br>Motif : <b>EPREUVE229</b></p>
+<p><b>2. Après avoir payé, remplis :</b></p>
+<input id="abo-nom" placeholder="Ton nom">
+<input id="abo-prenom" placeholder="Ton prénom">
+<input id="abo-num" placeholder="Numéro qui a payé ex: 0152021443">
+<button class="btn-yellow" onclick="demanderAbo()">📲 ENVOYER LA DEMANDE SUR WHATSAPP</button>
+<p style="font-size:13px;color:#666">Tu as reçu ton code ? Entre-le ici :</p>
+<input id="code-debloc" placeholder="Code ex: EP2291443">
+<button class="btn-green" onclick="verifierCode()">DÉBLOQUER MES ÉPREUVES 🔓</button>
+<p id="msg-code" style="color:red;font-size:13px"></p>
 </div>
 </div>
-
-<!-- 4. EPREUVES -->
 <div id="ecran-epreuves" class="hidden">
 <div class="top"><h2>📚 Épreuves</h2><p id="salut"></p></div>
 <div class="card">
