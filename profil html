@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mon Profil</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">👤 Mon <span>Profil</span></div></header>
+<div style="max-width:420px;margin:20px auto;background:white;padding:20px;border-radius:15px">
+<div style="text-align:center"><div style="font-size:50px">👤</div><h2 id="nom">...</h2><p id="type">...</p></div>
+<div style="background:#f4f6f8;padding:15px;border-radius:10px;margin:15px 0">
+<p><b>📱 Numéro :</b> <span id="tel"></span></p>
+<p><b>⭐ Abonnement :</b> <span id="abo"></span></p>
+<p><b>📅 Valide jusqu'à :</b> <span id="fin"></span></p>
+<p><b>📚 Épreuves téléchargées :</b> <span id="dl"></span></p>
+</div>
+<a href="abonnement.html" style="display:block;text-align:center;background:#ffcc00;color:black;padding:13px;border-radius:10px;text-decoration:none;font-weight:bold">⭐ S'abonner 2000F / 1 AN</a>
+<a href="index.html" style="display:block;text-align:center;background:#0a7a42;color:white;padding:13px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px">📚 Voir les épreuves</a>
+<button onclick="logout()" style="width:100%;padding:12px;background:#ff4444;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:10px">Déconnexion</button>
+</div>
+<script>
+const tel = localStorage.getItem('current_user');
+if(!tel){ location.href='compte.html?mode=login'; }
+else{
+  const u = JSON.parse(localStorage.getItem('user_'+tel)||'{}');
+  document.getElementById('nom').innerText = u.nom || 'Utilisateur';
+  document.getElementById('type').innerText = (u.type||'Élève')+' - '+(u.classe||'BEPC');
+  document.getElementById('tel').innerText = tel;
+  document.getElementById('abo').innerText = u.abonne ? '✅ Abonné 1 AN' : '❌ Pas abonné';
+  document.getElementById('fin').innerText = u.date_fin || '-';
+  document.getElementById('dl').innerText = localStorage.getItem('downloads') || '0';
+}
+function logout(){ localStorage.removeItem('current_user'); location.href='index.html'; }
+</script>
+</body>
+</html>
