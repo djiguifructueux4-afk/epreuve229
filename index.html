@@ -1,34 +1,101 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Epreuve229</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f2f2} header{background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header a{color:#fff;text-decoration:none;font-size:13px;margin-left:8px}
-.container{max-width:500px;margin:15px auto;padding:0 12px}
-.card{background:#fff;border-radius:15px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:10px}
-.btn{background:#ffcc00;border:none;padding:12px;border-radius:20px;font-weight:bold;cursor:pointer;width:100%;margin-top:12px}
-.btn2{background:#111;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
-.success{background:#d4edda;padding:12px;border-radius:10px;margin-top:10px;font-size:14px}
-.warn{background:#fff3cd;padding:12px;border-radius:10px;margin-top:10px;font-size:14px}
-.epreuve{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}
-.badge{background:#ffcc00;padding:3px 8px;border-radius:10px;font-size:12px;font-weight:bold}
-.momo{background:#ffcc00;border:2px dashed #111;padding:14px;border-radius:12px;text-align:center;margin-top:12px}
-.momo b{font-size:20px}
-</style>
-</head>
-<body>
-<header><b>EPREUVE229</b><div><a href="#home">Accueil</a><a href="#inscription">S'inscrire</a><a href="#login">Connexion</a></div></header>
-<div class="container">
-<div class="card" id="home"><h2>📚 Épreuves disponibles</h2><p>Bienvenue sur Epreuve229 !</p><br><a href="#inscription"><button class="btn">📝 S'inscrire</button></a><a href="#abo"><button class="btn2">⭐ S'abonner - 1000 F / mois</button></a><div id="listeEpreuves"></div></div>
-<div class="card" id="inscription"><h2>📝 Inscription</h2><select id="typeIns"><option value="eleve">Élève</option><option value="etudiant">Étudiant</option></select><input id="iNom" placeholder="Nom"><input id="iPrenom" placeholder="Prénom"><input id="iTel" placeholder="Numéro WhatsApp" type="tel"><input id="iCode" placeholder="Code à 4 chiffres" maxlength="4" inputmode="numeric"><button class="btn" onclick="inscrire()">Créer mon compte</button><div id="msgIns"></div></div>
-<div class="card" id="login"><h2>🔑 Se connecter</h2><input id="lTel" placeholder="Ton numéro" type="tel"><input id="lCode" placeholder="Ton code 4 chiffres" maxlength="4" inputmode="numeric"><button class="btn" onclick="login()">Se connecter</button><div id="msgLogin"></div><br><input id="fTel" placeholder="Numéro pour mot de passe oublié" type="tel"><input id="fNew" placeholder="Nouveau code 4 chiffres" maxlength="4" inputmode="numeric"><button class="btn2" onclick="forgot()">Changer mon code</button></div>
-<div class="card" id="abo"><h2>⭐ S'abonner - Paiement MoMo</h2><select id="plan"><option value="1 mois - 1000 FCFA">1 mois - 1000 FCFA</option><option value="3 mois - 2500 FCFA">3 mois - 2500 FCFA</option><option value="1 an - 8000 FCFA">1 an - 8000 FCFA</option></select><input id="aNom" placeholder="Ton nom"><input id="aTel" placeholder="Ton numéro" type="tel"><div class="momo">📱 Envoie sur :<br><br><b>0152021443</b><br><small>MTN MoMo - Fructueux Kayodé</small><br><br><b>0158365345</b><br><small>MoMo - Fructueux Kayodé</small></div><input id="aTrans" placeholder="ID de transaction MoMo après paiement"><button class="btn" onclick="demanderAbo()">✅ J'ai payé, valider ma demande</button><button class="btn2" style="background:#25D366" onclick="envoyerWhatsApp()">💬 Envoyer ma demande sur WhatsApp</button><div id="msgAbo"></div></div>
-<div class="card" id="admin"><h2>🔐 Admin</h2><input id="adminPass" type="password" placeholder="Mot de passe admin"><button class="btn2" onclick="loginAdmin()">Entrer Admin</button><div id="adminPanel" style="display:none"><h3 style="margin-top:15px">➕ Publier une épreuve</h3><input id="eTitre" placeholder="Titre"><input id="eClasse" placeholder="Classe"><input id="eMatiere" placeholder="Matière"><input id="ePrix" placeholder="Prix"><button class="btn" onclick="publier()">Publier l'épreuve</button><h3 style="margin-top:15px">📚 Épreuves</h3><div id="adminEpreuves"></div><h3 style="margin-top:15px">⭐ Demandes d'abonnement</h3><div id="adminAbos"></div><h3 style="margin-top:15px">👥 Utilisateurs</h3><div id="adminUsers"></div></div></div>
+< lang="fr">
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epreuve229 - Épreuves pour élèves & étudiants du Bénin</title>
+<link rel="stylesheet" href="style.css">
+<header>
+<div class="logo">📚 Epreuve<span>229</span></div>
+<div>
+<button onclick="location.href='admin.html'" style="background:#FFC107;border:none;padding:8px 12px;border-radius:20px;font-weight:bold">Admin</button>
+<button id="btn-compte" onclick="allerCompte()">Mon Compte</button>
+<button onclick="seDeconnecter()" style="background:#e74c3c;color:white;border:none;padding:8px 12px;border-radius:20px;font-weight:bold">Sortir</button>
 </div>
+</header>
+
+
+<h1>Toutes les épreuves du Bénin au même endroit</h1>
+<p>BEPC, BAC, Concours, Examens Universitaires</p>
+<div class="prix-box">
+<h2>Abonnement 3 Mois : 1000F seulement</h2>
+<button onclick="payerAbonnement()">Payer 1000F - MTN / Moov / Celtis</button>
+</div>
+  <div style="padding:15px">
+<input type="text" id="recherche" placeholder="🔍 Rechercher une matière, une classe..." oninput="afficherEpreuves()" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ddd;margin-bottom:10px">
+<div style="display:flex;gap:10px">
+<select id="filtre-classe" onchange="afficherEpreuves()" style="flex:1;padding:12px;border-radius:8px;border:1px solid #ddd">
+<option value="tout">Toutes les classes</option>
+</select>
+<select id="filtre-matiere" onchange="afficherEpreuves()" style="flex:1;padding:12px;border-radius:8px;border:1px solid #ddd">
+<option value="tout">Toutes les matières</option>
+</select>
+</div>
+</div>
+<div id="liste-epreuves" class="liste"></div>
+
+<div id="liste-epreuves" class="liste"></div>
+
+<!-- FENETRE COMPTE -->
+<div id="modal-compte" class="modal">
+<div class="modal-content">
+<h2>Crée ton compte</h2>
+<p>Tu es qui ?</p>
+<div class="choix-type">
+<button id="btn-eleve" class="active" onclick="choisirType('eleve')">Je suis Élève</button>
+<button id="btn-etudiant" onclick="choisirType('etudiant')">Je suis Étudiant</button>
+</div>
+
+<div id="form-eleve">
+<input type="tel" id="tel-eleve" placeholder="Ton numéro ex: 96000000">
+<input type="password" id="pass-eleve" maxlength="4" placeholder="Mot de passe 4 chiffres">
+<button class="btn-vert" onclick="inscrireEleve()">Créer mon compte Élève</button>
+<button class="btn-gris" onclick="seConnecterEleve()">J'ai déjà un compte - Se connecter</button>
+<p style="text-align:center;margin-top:10px"><a href="#" onclick="ouvrirOublie()">Mot de passe oublié ?</a></p>
+</div>
+
+<div id="form-etudiant" style="display:none">
+<input type="email" id="email-etudiant" placeholder="Ton email">
+<input type="password" id="pass-etudiant" maxlength="4" placeholder="4 derniers chiffres de ton NPI">
+<button class="btn-vert" onclick="inscrireEtudiant()">Créer mon compte Étudiant</button>
+<button class="btn-gris" onclick="seConnecterEtudiant()">J'ai déjà un compte - Se connecter</button>
+<p style="text-align:center;margin-top:10px"><a href="#" onclick="ouvrirOublie()">Mot de passe oublié ?</a></p>
+</div>
+
+<p id="msg-compte"></p>
+<button class="btn-gris" onclick="fermerCompte()">Fermer</button>
+</div>
+</div>
+
+<!-- FENETRE ABONNEMENT -->
+<div id="modal-abo" class="modal">
+<div class="modal-content">
+<h2>Abonnement 3 Mois - 1000F</h2>
+<p>1. Envoie 1000F par MTN MoMo ou Moov Money au <b>96 00 00 00</b></p>
+<input type="text" id="nom-paiement" placeholder="Ton nom utilisé pour le paiement">
+<button class="btn-vert" onclick="demanderAbonnement()">J'ai payé, activer</button>
+<p id="msg-abo"></p>
+<button class="btn-gris" onclick="fermerAbonnement()">Fermer</button>
+</div>
+</div>
+
+<!-- FENETRE MOT DE PASSE OUBLIE -->
+<div id="modal-oublie" class="modal">
+<div class="modal-content">
+<h2>Mot de passe oublié</h2>
+<input type="text" id="oublie-identifiant" placeholder="Numéro ou Email">
+<button class="btn-vert" onclick="envoyerCodeReset()">Envoyer le code</button>
+<input type="text" id="oublie-code" placeholder="Code reçu" maxlength="4" style="display:none">
+<input type="password" id="oublie-nouveau" placeholder="Nouveau mot de passe 4 chiffres" maxlength="4" style="display:none">
+<button class="btn-vert" id="btn-reset" onclick="validerReset()" style="display:none">Changer mon mot de passe</button>
+<p id="msg-oublie"></p>
+<button class="btn-gris" onclick="fermerOublie()">Fermer</button>
+</div>
+</div>
+
+<!-- LES SCRIPTS TOUJOURS A LA FIN, AVANT </body> -->
+<script src="https://cdn.fedapay.com/checkout.js?v=1.1.7"></script>
 <script src="script.js"></script>
-</body>
-                                                                                                                                                                                                                                                            </html>
+<script src="paiement.js"></script>
+</>
+  </html>
