@@ -2,17 +2,7 @@
 .chip{display:inline-block;padding:9px 14px;margin:4px;border-radius:20px;background:#eef2f7;font-size:13px;cursor:pointer;border:1px solid #ddd}
 .chip.active{background:#2563eb;color:white;border-color:#2563eb;font-weight:bold}
 label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
-/* JOLI BOUTON CREER UN COMPTE - SEUL AJOUT */
-.btn-creer{
-width:100%;padding:15px;margin-top:15px;
-background:linear-gradient(135deg,#2563eb,#7c3aed);
-color:white;border:none;border-radius:15px;
-font-size:17px;font-weight:bold;letter-spacing:0.5px;
-cursor:pointer;
-box-shadow:0 8px 20px rgba(37,99,235,0.35);
-transition:0.2s;
-display:flex;align-items:center;justify-content:center;gap:8px;
-}
+.btn-creer{width:100%;padding:15px;margin-top:15px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;border:none;border-radius:15px;font-size:17px;font-weight:bold;letter-spacing:0.5px;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,0.35);transition:0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-creer:active{transform:scale(0.97);box-shadow:0 4px 12px rgba(37,99,235,0.3)}
 </style></head>
 <body><header><div class="logo">📚 Epreuve229</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
@@ -23,26 +13,23 @@ display:flex;align-items:center;justify-content:center;gap:8px;
 <button id="btnEtud" class="btn-gris" onclick="choisir('etudiant')" style="flex:1">Je suis Étudiant</button>
 </div>
 
-<!-- FORM ELEVE -->
 <div id="form-eleve">
 <input id="prenomE" placeholder="Prénom">
 <input id="nomE" placeholder="Nom">
-<input id="contactE" type="tel" placeholder="Ton numéro WhatsApp ex: 0196202144">
+<input id="contactE" type="tel" placeholder="Ton numéro WhatsApp ex: 0152021443">
 <label>🎓 Ta classe</label>
 <select id="classeE"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select>
-<input id="mdpE" type="password" placeholder="Crée un mot de passe">
+<input id="mdpE" type="password" placeholder="Crée un mot de passe (au moins 6 caractères)">
 <button class="btn-creer" onclick="inscrireEleve()">✨ Créer mon compte Élève</button>
 </div>
 
-<!-- FORM ETUDIANT -->
 <div id="form-etud" style="display:none">
 <input id="prenomU" placeholder="Prénom">
 <input id="nomU" placeholder="Nom">
 <input id="emailU" type="email" placeholder="Ton email ex: kofi@gmail.com">
-<input id="whatsappU" type="tel" placeholder="Ton numéro WhatsApp ex: 0196202144 - pour recevoir ton code">
+<input id="whatsappU" type="tel" placeholder="Ton numéro WhatsApp ex: 0152021443 - pour recevoir ton code">
 <label>🏫 Ton établissement</label>
 <select id="etabU"><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
-
 <label>📚 Ton niveau - clique dessus</label>
 <div id="niveauChips">
 <span class="chip active" data-niv="L1" onclick="choisirNiv(this)">L1</span>
@@ -54,14 +41,12 @@ display:flex;align-items:center;justify-content:center;gap:8px;
 <span class="chip" data-niv="Doctorat 2" onclick="choisirNiv(this)">Doctorat 2</span>
 <span class="chip" data-niv="Doctorat 3" onclick="choisirNiv(this)">Doctorat 3</span>
 </div>
-
 <label>🎯 Ta filière - choisis dans la liste</label>
 <select id="filiereU" onchange="siAutre()"><option value="">-- Choisis ta filière --</option><option>Droit</option><option>Médecine</option><option>Économie</option><option>Gestion</option><option>Comptabilité</option><option>Informatique</option><option>Anglais</option><option>Lettres</option><option>Histoire</option><option>Géographie</option><option>Sociologie</option><option>Psychologie</option><option>Biologie</option><option>Chimie</option><option>Physique</option><option>Maths</option><option>Architecture</option><option>Agronomie</option><option>Communication</option><option>Marketing</option><option>Banque Finance</option><option>Transport Logistique</option><option>Génie Civil</option><option>Génie Électrique</option><option>Autre</option></select>
 <input id="filiereAutre" placeholder="Si Autre, écris ta filière ici..." style="display:none">
-<input id="mdpU" type="password" placeholder="Crée un mot de passe">
+<input id="mdpU" type="password" placeholder="Crée un mot de passe (au moins 6 caractères)">
 <button class="btn-creer" onclick="inscrireEtud()">✨ Créer mon compte Étudiant</button>
 </div>
-
 <p style="text-align:center;margin-top:15px">Déjà un compte ? <a href="connexion.html">Connecte-toi</a></p>
 </div>
 <script>
@@ -84,10 +69,12 @@ document.getElementById('filiereAutre').style.display=v=='Autre'?'block':'none';
 function inscrireEleve(){
 let prenom=document.getElementById('prenomE').value.trim();
 let nom=document.getElementById('nomE').value.trim();
-let contact=document.getElementById('contactE').value.trim();
+let contact=document.getElementById('contactE').value.trim().replace(/[^0-9]/g,'');
 let classe=document.getElementById('classeE').value;
 let mdp=document.getElementById('mdpE').value;
-if(!prenom||!nom||!contact||!mdp){alert('Remplis tout : prénom, nom, numéro WhatsApp, mot de passe');return;}
+if(!/^01\d{8}$/.test(contact)){alert('Numéro invalide ! Au Bénin, le numéro doit avoir 10 chiffres et commencer par 01. Ex: 0152021443');return;}
+if(mdp.length<6){alert('Mot de passe trop court ! Mets au moins 6 caractères. Ex: kofi1234');return;}
+if(!prenom||!nom||!mdp){alert('Remplis tout');return;}
 let users=JSON.parse(localStorage.getItem('users229')||'[]');
 if(users.find(u=>u.identifiant==contact)){alert('Ce numéro a déjà un compte. Connecte-toi.');return;}
 users.push({prenom:prenom,nom:nom,identifiant:contact,contact:contact,whatsapp:contact,mdp:mdp,type:'eleve',classe:classe,abonne:false,code:'',debloque:false});
@@ -99,13 +86,15 @@ function inscrireEtud(){
 let prenom=document.getElementById('prenomU').value.trim();
 let nom=document.getElementById('nomU').value.trim();
 let email=document.getElementById('emailU').value.trim();
-let whatsapp=document.getElementById('whatsappU').value.trim();
+let whatsapp=document.getElementById('whatsappU').value.trim().replace(/[^0-9]/g,'');
 let etab=document.getElementById('etabU').value;
 let niveau=niveauChoisi;
 let filiereSel=document.getElementById('filiereU').value;
 let filiere=filiereSel=='Autre'?document.getElementById('filiereAutre').value.trim():filiereSel;
 let mdp=document.getElementById('mdpU').value;
-if(!prenom||!nom||!email||!whatsapp||!filiere||!mdp){alert('Remplis tout : prénom, nom, email, numéro WhatsApp, filière, mot de passe');return;}
+if(!/^01\d{8}$/.test(whatsapp)){alert('Numéro WhatsApp invalide ! Au Bénin, le numéro doit avoir 10 chiffres et commencer par 01. Ex: 0152021443');return;}
+if(mdp.length<6){alert('Mot de passe trop court ! Mets au moins 6 caractères. Ex: kofi1234');return;}
+if(!prenom||!nom||!email||!filiere||!mdp){alert('Remplis tout');return;}
 let users=JSON.parse(localStorage.getItem('users229')||'[]');
 if(users.find(u=>u.identifiant==email)){alert('Cet email a déjà un compte. Connecte-toi.');return;}
 users.push({prenom:prenom,nom:nom,identifiant:email,contact:whatsapp,whatsapp:whatsapp,email:email,mdp:mdp,type:'etudiant',etab:etab,niveau:niveau,filiere:filiere,abonne:false,code:'',debloque:false});
