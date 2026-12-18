@@ -20,13 +20,7 @@
 <div id="liste"></div>
 <p class="center"><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></p>
 <script>
-let defaut=[
-{titre:'BAC 2024 - Maths Série C',cat:'BAC',type:'eleve',classe:'Tle C',fichier:'#'},
-{titre:'BEPC 2024 - Maths',cat:'BEPC',type:'eleve',classe:'3ème',fichier:'#'},
-{titre:'Examen UAC - Droit L1',cat:'Université',type:'etudiant',etab:'UAC',niveau:'L1',filiere:'Droit',fichier:'#'},
-{titre:'Examen UP - Maths L2',cat:'Université',type:'etudiant',etab:'UP',niveau:'L2',filiere:'Maths',fichier:'#'},
-{titre:'Examen UNSTIM - Physique L1',cat:'Université',type:'etudiant',etab:'UNSTIM',niveau:'L1',filiere:'Physique',fichier:'#'},
-{titre:'Concours ENS - Maths',cat:'Concours',type:'eleve',classe:'Tle C',fichier:'#'}];
+let defaut=[];
 let epreuves=JSON.parse(localStorage.getItem('epreuves229')||JSON.stringify(defaut));
 let cur=JSON.parse(localStorage.getItem('current229')||'null');
 let debloque=cur && cur.debloque==true;
