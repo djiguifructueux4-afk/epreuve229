@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Inscription</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+<div class="box"><h2>Crée ton compte</h2>
+<div class="choix"><button id="b-eleve" class="active" onclick="choisir('eleve')">Élève</button><button id="b-etud" onclick="choisir('etudiant')">Étudiant</button></div>
+<input id="prenom" placeholder="Prénom">
+<input id="nom" placeholder="Nom de famille">
+<div id="f-eleve"><input id="tel" type="tel" placeholder="Numéro 10 chiffres ex: 0196202144"><input id="pass-eleve" type="password" placeholder="Mot de passe 8 car: lettre+chiffre+@#"></div>
+<div id="f-etud" style="display:none"><input id="email" type="email" placeholder="Email ex: kofi@gmail.com"><input id="npi" maxlength="4" placeholder="4 derniers chiffres NPI"><input id="pass-etud" type="password" placeholder="Mot de passe 8 car: lettre+chiffre+@#"></div>
+<p class="center">Ex mot de passe : Kofi@2024 - 8 caractères, 1 lettre + 1 chiffre + 1 caractère spécial</p>
+<p id="msg" class="rouge"></p>
+<button class="btn-vert" onclick="inscrire()">Valider mon inscription</button>
+<button class="btn-gris" onclick="location.href='connexion.html'">J'ai déjà un compte, me connecter</button></div>
+<script>
+let type='eleve';
+function choisir(t){type=t;document.getElementById('b-eleve').classList.toggle('active',t=='eleve');document.getElementById('b-etud').classList.toggle('active',t=='etudiant');document.getElementById('f-eleve').style.display=t=='eleve'?'block':'none';document.getElementById('f-etud').style.display=t=='etudiant'?'block':'none';}
+function validePass(p){return p.length>=8 && /[0-9]/.test(p) && /[a-zA-Z]/.test(p) && /[@#€_*\.\!%]/.test(p);}
+function inscrire(){
+let prenom=document.getElementById('prenom').value.trim();let nom=document.getElementById('nom').value.trim();
+if(!prenom||!nom){document.getElementById('msg').innerText='Mets ton prénom et ton nom';return;}
+let users=JSON.parse(localStorage.getItem('users229')||'[]');let user=null;
+if(type=='eleve'){
+let tel=document.getElementById('tel').value.trim();let pass=document.getElementById('pass-eleve').value;
+if(!/^01[0-9]{8}$/.test(tel)){document.getElementById('msg').innerText='Numéro invalide: 10 chiffres, commence par 01';return;}
+if(!validePass(pass)){document.getElementById('msg').innerText='Mot de passe: 8 caractères, 1 lettre + 1 chiffre + 1 caractère @#€_*';return;}
+if(users.find(u=>u.identifiant==tel)){document.getElementById('msg').innerText='Ce numéro a déjà un compte.';return;}
+user={type:'eleve',prenom:prenom,nom:nom,identifiant:tel,contact:tel,pass:pass,abonne:false,debloque:false,code:'',finAbo:null};
+}else{
+let email=document.getElementById('email').value.trim();let npi=document.getElementById('npi').value.trim();let pass=document.getElementById('pass-etud').value;
+if(!email.includes('@')){document.getElementById('msg').innerText='Email invalide';return;}
+if(!/^[0-9]{4}$/.test(npi)){document.getElementById('msg').innerText='NPI: 4 derniers chiffres';return;}
+if(!validePass(pass)){document.getElementById('msg').innerText='Mot de passe: 8 caractères, 1 lettre + 1 chiffre + 1 caractère';return;}
+if(users.find(u=>u.identifiant==email)){document.getElementById('msg').innerText='Cet email a déjà un compte.';return;}
+user={type:'etudiant',prenom:prenom,nom:nom,identifiant:email,contact:email,npi:npi,pass:pass,abonne:false,debloque:false,code:'',finAbo:null};
+}
+users.push(user);localStorage.setItem('users229',JSON.stringify(users));localStorage.setItem('current229',JSON.stringify(user));
+document.getElementById('msg').innerHTML='<span class="vert">✅ Votre inscription est validée. Passez maintenant à l’abonnement.</span>';
+setTimeout(()=>{location.href='abonnement.html';},1200);
+}
+</script></body></html>
