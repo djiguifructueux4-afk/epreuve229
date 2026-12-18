@@ -1,61 +1,74 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Inscription</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
-<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
-<div class="box"><h2>Crée ton compte</h2>
-<div class="choix"><button id="b-eleve" class="active" onclick="choisir('eleve')">Élève</button><button id="b-etud" onclick="choisir('etudiant')">Étudiant</button></div>
-<input id="prenom" placeholder="Prénom">
-<input id="nom" placeholder="Nom de famille">
-<div id="f-eleve">
-<input id="tel" type="tel" placeholder="Numéro 10 chiffres ex: 0196202144">
-<label>Classe / Série</label>
-<select id="classeEleve"><option value="">Choisis ta classe / série</option>
-<option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option>
-<option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option>
-<option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option>
-<option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select>
-<input id="pass-eleve" type="password" placeholder="Mot de passe 8 car: lettre+chiffre+@#"></div>
-<div id="f-etud" style="display:none">
-<input id="email" type="email" placeholder="Email ex: kofi@gmail.com">
-<input id="npi" maxlength="4" placeholder="4 derniers chiffres NPI">
-<label>Établissement</label><select id="etab"><option value="">Choisis ton établissement</option><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
-<label>Niveau</label><select id="niveau"><option value="">Choisis ton niveau</option><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option><option>Doctorat 1</option><option>Doctorat 2</option><option>Doctorat 3</option></select>
-<label>Filière</label><select id="filiere"><option value="">Choisis ta filière</option></select>
-<input id="pass-etud" type="password" placeholder="Mot de passe 8 car: lettre+chiffre+@#"></div>
-<p class="center">Ex mot de passe : Kofi@2024 - 8 caractères, 1 lettre + 1 chiffre + 1 caractère spécial</p>
-<p id="msg" class="rouge"></p>
-<button class="btn-vert" onclick="inscrire()">Valider mon inscription</button>
-<button class="btn-gris" onclick="location.href='connexion.html'">J'ai déjà un compte, me connecter</button></div>
+<body><header><div class="logo">📚 Epreuve229</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button></div>
+<div class="box"><h2>Créer un compte</h2>
+<div style="display:flex;gap:10px;margin-bottom:15px">
+<button id="btnEleve" class="btn-bleu" onclick="choisir('eleve')" style="flex:1">Je suis Élève</button>
+<button id="btnEtud" class="btn-gris" onclick="choisir('etudiant')" style="flex:1">Je suis Étudiant</button>
+</div>
+
+<!-- FORM ELEVE -->
+<div id="form-eleve">
+<input id="prenomE" placeholder="Prénom">
+<input id="nomE" placeholder="Nom">
+<input id="contactE" type="tel" placeholder="Ton numéro WhatsApp ex: 0196202144">
+<select id="classeE"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select>
+<input id="mdpE" type="password" placeholder="Crée un mot de passe">
+<button class="btn-bleu" onclick="inscrireEleve()">Créer mon compte Élève</button>
+</div>
+
+<!-- FORM ETUDIANT -->
+<div id="form-etud" style="display:none">
+<input id="prenomU" placeholder="Prénom">
+<input id="nomU" placeholder="Nom">
+<input id="emailU" type="email" placeholder="Ton email ex: kofi@gmail.com">
+<input id="whatsappU" type="tel" placeholder="Ton numéro WhatsApp ex: 0196202144 - pour recevoir ton code">
+<select id="etabU"><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
+<select id="niveauU"><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option><option>Doctorat 1</option><option>Doctorat 2</option><option>Doctorat 3</option></select>
+<input id="filiereU" placeholder="Filière ex: Droit, Médecine...">
+<input id="mdpU" type="password" placeholder="Crée un mot de passe">
+<button class="btn-bleu" onclick="inscrireEtud()">Créer mon compte Étudiant</button>
+</div>
+
+<p style="text-align:center;margin-top:15px">Déjà un compte ? <a href="connexion.html">Connecte-toi</a></p>
+</div>
 <script>
-const FILIERES=["Droit","Droit privé","Droit public","Sciences politiques","Anglais","Lettres Modernes","Linguistique","Histoire","Géographie","Sociologie","Anthropologie","Psychologie","Philosophie","Communication","Journalisme","Maths","Mathématiques Appliquées","Physique","Chimie","Biologie","Biochimie","Génétique","Géologie","Informatique","Informatique de Gestion","Génie Informatique","Génie Civil","Génie Électrique","Génie Mécanique","Génie Chimique","Économie","Gestion","Comptabilité","Finance","Banque","Marketing","Commerce International","Logistique","Tourisme","Médecine","Pharmacie","Sciences Infirmières","Sage-Femme","Nutrition","Santé Publique","Agronomie","Production Végétale","Production Animale","Agroalimentaire","Environnement","Eau et Forêt","Pêche et Aquaculture","Vétérinaire","Architecture","Urbanisme","Arts Plastiques","Éducation","Espagnol","Allemand","Chinois","Traduction","Relations Internationales","Administration","Statistique","Data Science","Intelligence Artificielle","Cybersécurité","Réseaux et Télécoms","Électronique","Énergies Renouvelables","Mécanique","Mécatronique","Bâtiment","Travaux Publics","Topographie","Géomatique","Mines","Pétrole","Biotechnologie","Microbiologie","Écologie","Sciences de la Mer","Météorologie","Génie Logiciel","Développement Web","Multimédia","Design","Audit","Fiscalité","Assurance","Management","Ressources Humaines","Entrepreneuriat","Droit des Affaires","Criminologie","Agriculture","Horticulture","Foresterie","Élevage","Pisciculture","Transformation Alimentaire","Génie Rural","Hydraulique","Gestion de Projets","Suivi-Évaluation","Humanitaire","Genre et Développement","Démographie","Bibliothéconomie","Archivistique","Patrimoine","Archéologie","Littérature","Audiovisuel","Publicité","Sport","Éducation Physique","STAPS","Diététique","Physiothérapie","Orthophonie","Optométrie","Imagerie Médicale","Laboratoire Médical","Pédiatrie","Gynécologie","Cardiologie","Neurologie","Psychiatrie","Radiologie","Médecine Générale","Pharmacologie","Hydrologie","Géophysique","Climatologie","Télédétection","SIG","Aménagement du Territoire","Développement Durable","Gestion Environnementale","Gestion des Déchets","Hygiène et Sécurité","Maintenance Industrielle","Production Industrielle","Froid et Climatisation","Électricité Bâtiment","Mécanique Auto","Transport","Douane","Transit","Commerce","Vente","E-commerce","Marketing Digital","Communication Digitale","Graphisme","Web Design","Animation 3D","Musique","Couture","Stylisme","Coiffure","Esthétique","Pâtisserie","Cuisine","Boulangerie","Restauration","Agriculture Biologique","Permaculture","Apiculture","Aviculture","Autre Filière"];
 let type='eleve';
-let selFil=document.getElementById('filiere');FILIERES.forEach(f=>{let o=document.createElement('option');o.textContent=f;selFil.appendChild(o);});
-function choisir(t){type=t;document.getElementById('b-eleve').classList.toggle('active',t=='eleve');document.getElementById('b-etud').classList.toggle('active',t=='etudiant');document.getElementById('f-eleve').style.display=t=='eleve'?'block':'none';document.getElementById('f-etud').style.display=t=='etudiant'?'block':'none';}
-function validePass(p){return p.length>=8 && /[0-9]/.test(p) && /[a-zA-Z]/.test(p) && /[@#€_*\.\!%]/.test(p);}
-function inscrire(){
-let prenom=document.getElementById('prenom').value.trim();let nom=document.getElementById('nom').value.trim();
-if(!prenom||!nom){document.getElementById('msg').innerText='Mets ton prénom et ton nom';return;}
-let users=JSON.parse(localStorage.getItem('users229')||'[]');let user=null;
-if(type=='eleve'){
-let tel=document.getElementById('tel').value.trim();let pass=document.getElementById('pass-eleve').value;let classe=document.getElementById('classeEleve').value;
-if(!/^01[0-9]{8}$/.test(tel)){document.getElementById('msg').innerText='Numéro invalide: 10 chiffres, commence par 01';return;}
-if(!classe){document.getElementById('msg').innerText='Choisis ta classe / série';return;}
-if(!validePass(pass)){document.getElementById('msg').innerText='Mot de passe: 8 caractères, 1 lettre + 1 chiffre + 1 caractère @#€_*';return;}
-if(users.find(u=>u.identifiant==tel)){document.getElementById('msg').innerText='Ce numéro a déjà un compte.';return;}
-user={type:'eleve',prenom:prenom,nom:nom,identifiant:tel,contact:tel,classe:classe,pass:pass,abonne:false,debloque:false,code:'',finAbo:null};
-}else{
-let email=document.getElementById('email').value.trim();let npi=document.getElementById('npi').value.trim();let pass=document.getElementById('pass-etud').value;
-let etab=document.getElementById('etab').value;let niveau=document.getElementById('niveau').value;let filiere=document.getElementById('filiere').value;
-if(!email.includes('@')){document.getElementById('msg').innerText='Email invalide';return;}
-if(!/^[0-9]{4}$/.test(npi)){document.getElementById('msg').innerText='NPI: 4 derniers chiffres';return;}
-if(!etab){document.getElementById('msg').innerText='Choisis ton établissement: UAC, UP, UNA, UNSTIM';return;}
-if(!niveau){document.getElementById('msg').innerText='Choisis ton niveau';return;}
-if(!filiere){document.getElementById('msg').innerText='Choisis ta filière';return;}
-if(!validePass(pass)){document.getElementById('msg').innerText='Mot de passe: 8 caractères, 1 lettre + 1 chiffre + 1 caractère';return;}
-if(users.find(u=>u.identifiant==email)){document.getElementById('msg').innerText='Cet email a déjà un compte.';return;}
-user={type:'etudiant',prenom:prenom,nom:nom,identifiant:email,contact:email,npi:npi,etab:etab,niveau:niveau,filiere:filiere,pass:pass,abonne:false,debloque:false,code:'',finAbo:null};
+function choisir(t){type=t;
+document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';
+document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';
+document.getElementById('btnEleve').className=t=='eleve'?'btn-bleu':'btn-gris';
+document.getElementById('btnEtud').className=t=='etudiant'?'btn-bleu':'btn-gris';
 }
-users.push(user);localStorage.setItem('users229',JSON.stringify(users));localStorage.setItem('current229',JSON.stringify(user));
-document.getElementById('msg').innerHTML='<span class="vert">✅ Votre inscription est validée. Passez maintenant à l’abonnement.</span>';
-setTimeout(()=>{location.href='abonnement.html';},1200);
+function inscrireEleve(){
+let prenom=document.getElementById('prenomE').value.trim();
+let nom=document.getElementById('nomE').value.trim();
+let contact=document.getElementById('contactE').value.trim();
+let classe=document.getElementById('classeE').value;
+let mdp=document.getElementById('mdpE').value;
+if(!prenom||!nom||!contact||!mdp){alert('Remplis tout : prénom, nom, numéro WhatsApp, mot de passe');return;}
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+if(users.find(u=>u.identifiant==contact)){alert('Ce numéro a déjà un compte. Connecte-toi.');return;}
+users.push({prenom:prenom,nom:nom,identifiant:contact,contact:contact,whatsapp:contact,mdp:mdp,type:'eleve',classe:classe,abonne:false,code:'',debloque:false});
+localStorage.setItem('users229',JSON.stringify(users));
+localStorage.setItem('current229',JSON.stringify(users[users.length-1]));
+alert('Compte créé ! Maintenant abonne-toi.');location.href='abonnement.html';
+}
+function inscrireEtud(){
+let prenom=document.getElementById('prenomU').value.trim();
+let nom=document.getElementById('nomU').value.trim();
+let email=document.getElementById('emailU').value.trim();
+let whatsapp=document.getElementById('whatsappU').value.trim();
+let etab=document.getElementById('etabU').value;
+let niveau=document.getElementById('niveauU').value;
+let filiere=document.getElementById('filiereU').value.trim();
+let mdp=document.getElementById('mdpU').value;
+if(!prenom||!nom||!email||!whatsapp||!filiere||!mdp){alert('Remplis tout : prénom, nom, email, numéro WhatsApp, filière, mot de passe');return;}
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+if(users.find(u=>u.identifiant==email)){alert('Cet email a déjà un compte. Connecte-toi.');return;}
+users.push({prenom:prenom,nom:nom,identifiant:email,contact:whatsapp,whatsapp:whatsapp,email:email,mdp:mdp,type:'etudiant',etab:etab,niveau:niveau,filiere:filiere,abonne:false,code:'',debloque:false});
+localStorage.setItem('users229',JSON.stringify(users));
+localStorage.setItem('current229',JSON.stringify(users[users.length-1]));
+alert('Compte créé ! Maintenant abonne-toi.');location.href='abonnement.html';
 }
 </script></body></html>
