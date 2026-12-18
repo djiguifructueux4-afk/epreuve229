@@ -9,6 +9,16 @@ select,input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 .badge-bleu{background:#dbeafe;color:#1e40af}
 .badge-vert{background:#dcfce7;color:#166534}
 .badge-orange{background:#ffedd5;color:#9a3412}
+/* JOLI DESIGN BOUTONS EPREUVES */
+.btn-choix{flex:1;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:bold;cursor:pointer;transition:0.2s}
+.btn-choix-eleve{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;box-shadow:0 6px 16px rgba(37,99,235,0.35)}
+.btn-choix-etud{background:linear-gradient(135deg,#059669,#10b981);color:white;box-shadow:0 6px 16px rgba(5,150,105,0.35)}
+.btn-choix-inactif{background:#eef2f7;color:#64748b;box-shadow:none}
+.btn-telecharger{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(5,150,105,0.35);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-telecharger:active{transform:scale(0.97)}
+.btn-abonner{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#f97316);color:white;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(245,158,11,0.35);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-abonner:active{transform:scale(0.97)}
+.btn-cat{padding:9px 14px;border-radius:20px;border:1px solid #e2e8f0;background:white;font-size:13px;font-weight:600;cursor:pointer}
 </style></head>
 <body><header><div class="logo">📚 Epreuve229</div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button><button id="btnDeco" class="btn-gris2" onclick="seDeconnecter()" style="background:#fee2e2;color:#991b1b;display:none">🚪 Déconnexion</button></div></header>
 <div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
@@ -17,8 +27,8 @@ select,input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 <h2>🔍 Trouver une épreuve</h2>
 <div id="infoUser" style="margin-bottom:10px;font-weight:bold"></div>
 <div style="display:flex;gap:10px">
-<button id="bEleve" class="btn-bleu" style="flex:1" onclick="setType('eleve')">Je suis Élève</button>
-<button id="bEtud" class="btn-gris" style="flex:1" onclick="setType('etudiant')">Je suis Étudiant</button>
+<button id="bEleve" class="btn-choix btn-choix-eleve" onclick="setType('eleve')">🎓 Je suis Élève</button>
+<button id="bEtud" class="btn-choix btn-choix-inactif" onclick="setType('etudiant')">🎓 Je suis Étudiant</button>
 </div>
 
 <div id="filtre-eleve" class="filtre-box" style="margin-top:15px">
@@ -56,8 +66,8 @@ let typeActuel='eleve';
 let niveauActuel='';
 function seDeconnecter(){localStorage.removeItem('current229');alert('Tu es déconnecté !');location.href='index.html';}
 function setType(t){typeActuel=t;
-document.getElementById('bEleve').className=t=='eleve'?'btn-bleu':'btn-gris';
-document.getElementById('bEtud').className=t=='etudiant'?'btn-bleu':'btn-gris';
+document.getElementById('bEleve').className=t=='eleve'?'btn-choix btn-choix-eleve':'btn-choix btn-choix-inactif';
+document.getElementById('bEtud').className=t=='etudiant'?'btn-choix btn-choix-etud':'btn-choix btn-choix-inactif';
 document.getElementById('filtre-eleve').style.display=t=='eleve'?'block':'none';
 document.getElementById('filtre-etud').style.display=t=='etudiant'?'block':'none';
 afficher();}
@@ -68,7 +78,6 @@ el.classList.add('active');niveauActuel=el.getAttribute('data-niv');afficher();
 function afficher(){
 let eps=JSON.parse(localStorage.getItem('epreuves229')||'[]');
 let user=JSON.parse(localStorage.getItem('current229')||'null');
-// On recharge l'utilisateur depuis la liste pour avoir le vrai statut abonné / débloqué
 if(user){
 let all=JSON.parse(localStorage.getItem('users229')||'[]');
 let frais=all.find(u=>u.identifiant==user.identifiant);
@@ -102,7 +111,7 @@ filtres.forEach(ep=>{
 let det=ep.type=='eleve'?'<span class="badge badge-bleu">'+ep.classe+'</span>':'<span class="badge badge-vert">'+ep.etab+'</span> <span class="badge badge-orange">'+ep.niveau+'</span> <span class="badge badge-bleu">'+(ep.filiere||'')+'</span>';
 let peutVoir=user && user.abonne && user.debloque;
 let lien=ep.fichier||'#';
-div.innerHTML+=`<div class="carte"><b>${ep.titre}</b><br>${det} - ${ep.cat}<br><br>${peutVoir?`<a href="${lien}" target="_blank"><button class="btn-vert">📥 Télécharger le PDF</button></a>`:`<button class="btn-bleu" onclick="location.href='abonnement.html'">🔒 Abonne-toi pour télécharger - 1000F / 3 mois</button><br><small style="color:#888">Connecte-toi + abonne-toi + mets ton code de déblocage pour télécharger</small>`}</div>`;
+div.innerHTML+=`<div class="carte"><b>${ep.titre}</b><br>${det} - ${ep.cat}<br><br>${peutVoir?`<a href="${lien}" target="_blank" style="text-decoration:none"><button class="btn-telecharger">📥 Télécharger le PDF</button></a>`:`<button class="btn-abonner" onclick="location.href='abonnement.html'">🔒 Abonne-toi pour télécharger - 1000F / 3 mois</button><br><small style="color:#888">Connecte-toi + abonne-toi + mets ton code de déblocage pour télécharger</small>`}</div>`;
 });
 }
 let u=JSON.parse(localStorage.getItem('current229')||'null');
