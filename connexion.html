@@ -1,28 +1,91 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Connexion</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
-<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Connexion</title><link rel="stylesheet" href="style.css"><style>
+.btn-creer{width:100%;padding:15px;margin-top:15px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;border:none;border-radius:15px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,0.35);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-creer:active{transform:scale(0.97)}
+.lien-oublie{display:block;text-align:center;margin-top:12px;color:#2563eb;font-weight:bold;cursor:pointer;text-decoration:underline;font-size:14px}
+.box-oublie{display:none;background:#eff6ff;border:1px solid #bfdbfe;padding:15px;border-radius:12px;margin-top:15px}
+</style></head>
+<body><header><div class="logo">📚 Epreuve229</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button></div>
 <div class="box"><h2>Se connecter</h2>
-<div class="choix"><button id="b-eleve" class="active" onclick="choisir('eleve')">Élève</button><button id="b-etud" onclick="choisir('etudiant')">Étudiant</button></div>
-<input id="ident" placeholder="Ton numéro ex: 0196202144">
-<input id="pass" type="password" placeholder="Mot de passe 8 caractères">
-<p id="msg" class="rouge"></p>
-<button class="btn-vert" onclick="connecter()">Se connecter</button>
-<p class="center"><a href="#" onclick="oublie();return false;">Mot de passe oublié ?</a></p>
-<div id="oublie-box" style="display:none"><input id="oublie-ident" placeholder="Ton numéro ou email"><button class="btn-vert" onclick="envoyerOublie()">Envoyer sur WhatsApp</button></div>
-<button class="btn-gris" onclick="location.href='inscription.html'">Pas de compte ? M'inscrire</button></div>
+<div style="display:flex;gap:10px;margin-bottom:15px">
+<button id="btnEleve" class="btn-bleu" onclick="choisir('eleve')" style="flex:1">Élève</button>
+<button id="btnEtud" class="btn-gris" onclick="choisir('etudiant')" style="flex:1">Étudiant</button>
+</div>
+<div id="form-eleve">
+<input id="contactE" type="tel" placeholder="Ton numéro WhatsApp ex: 0152021443">
+<input id="mdpE" type="password" placeholder="Ton mot de passe">
+<button class="btn-creer" onclick="connecterEleve()">🔓 Se connecter</button>
+</div>
+<div id="form-etud" style="display:none">
+<input id="emailU" type="email" placeholder="Ton email ex: kofi@gmail.com">
+<input id="mdpU" type="password" placeholder="Ton mot de passe">
+<button class="btn-creer" onclick="connecterEtud()">🔓 Se connecter</button>
+</div>
+
+<span class="lien-oublie" onclick="afficherOublie()">❓ Mot de passe oublié ? Clique ici</span>
+
+<div id="boxOublie" class="box-oublie">
+<b>🔑 Récupérer ton mot de passe</b><br>
+<p style="font-size:13px;color:#555">Mets ton numéro WhatsApp (élève) ou ton email (étudiant), on va te permettre de créer un nouveau mot de passe.</p>
+<input id="oublieContact" placeholder="Ton numéro 01... ou ton email">
+<button class="btn-bleu" onclick="verifierOublie()">Vérifier mon compte</button>
+<div id="zoneNouveauMdp" style="display:none;margin-top:12px">
+<input id="nouveauMdp" type="password" placeholder="Nouveau mot de passe (au moins 6 caractères)">
+<button class="btn-creer" onclick="changerMdp()">✅ Changer mon mot de passe</button>
+</div>
+<p style="font-size:12px;color:#888;margin-top:10px">Si ça ne marche pas, contacte l'admin sur WhatsApp : <a href="https://wa.me/2290152021443?text=Bonjour%2C%20j%27ai%20oubli%C3%A9%20mon%20mot%20de%20passe" target="_blank">0152021443</a></p>
+</div>
+
+<p style="text-align:center;margin-top:15px">Pas encore de compte ? <a href="inscription.html">Inscris-toi</a></p>
+</div>
 <script>
 let type='eleve';
-function choisir(t){type=t;document.getElementById('b-eleve').classList.toggle('active',t=='eleve');document.getElementById('b-etud').classList.toggle('active',t=='etudiant');document.getElementById('ident').placeholder=t=='eleve'?'Ton numéro':'Ton email';}
-function connecter(){
-let users=JSON.parse(localStorage.getItem('users229')||'[]');
-let ident=document.getElementById('ident').value.trim();let pass=document.getElementById('pass').value;
-let u=users.find(x=>x.identifiant==ident && x.pass==pass && x.type==type);
-if(!u){document.getElementById('msg').innerText='Identifiant ou mot de passe incorrect';return;}
-localStorage.setItem('current229',JSON.stringify(u));
-if(!u.abonne){location.href='abonnement.html';}
-else if(!u.debloque){location.href='deblocage.html';}
-else{location.href='index.html';}
+let compteTrouve=null;
+function choisir(t){type=t;
+document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';
+document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';
+document.getElementById('btnEleve').className=t=='eleve'?'btn-bleu':'btn-gris';
+document.getElementById('btnEtud').className=t=='etudiant'?'btn-bleu':'btn-gris';
 }
-function oublie(){document.getElementById('oublie-box').style.display='block';}
-function envoyerOublie(){let id=document.getElementById('oublie-ident').value;let msg=encodeURIComponent('Bonjour, j’ai oublié mon mot de passe. Mon compte: '+id+' Je suis '+type);window.open('https://wa.me/22996202144?text='+msg,'_blank');}
+function connecterEleve(){
+let contact=document.getElementById('contactE').value.trim().replace(/[^0-9]/g,'');
+let mdp=document.getElementById('mdpE').value;
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+let u=users.find(x=>x.identifiant==contact && x.mdp==mdp);
+if(!u){alert('Numéro ou mot de passe incorrect. Si tu as oublié, clique sur Mot de passe oublié.');return;}
+localStorage.setItem('current229',JSON.stringify(u));alert('Bienvenue '+u.prenom+' !');location.href='epreuves.html';
+}
+function connecterEtud(){
+let email=document.getElementById('emailU').value.trim();
+let mdp=document.getElementById('mdpU').value;
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+let u=users.find(x=>x.identifiant==email && x.mdp==mdp);
+if(!u){alert('Email ou mot de passe incorrect. Si tu as oublié, clique sur Mot de passe oublié.');return;}
+localStorage.setItem('current229',JSON.stringify(u));alert('Bienvenue '+u.prenom+' !');location.href='epreuves.html';
+}
+function afficherOublie(){
+let b=document.getElementById('boxOublie');
+b.style.display=b.style.display=='none'?'block':'none';
+}
+function verifierOublie(){
+let contact=document.getElementById('oublieContact').value.trim();
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+let u=users.find(x=>x.identifiant==contact || x.contact==contact || x.email==contact || x.whatsapp==contact);
+if(!u){alert('On ne trouve pas ce numéro / email. Vérifie que tu as bien mis le même numéro que pour l’inscription, avec 01 au début. Ex: 0152021443');return;}
+compteTrouve=u;
+document.getElementById('zoneNouveauMdp').style.display='block';
+alert('Compte trouvé : '+u.prenom+' '+u.nom+' ✅ Mets maintenant ton nouveau mot de passe.');
+}
+function changerMdp(){
+let nouveau=document.getElementById('nouveauMdp').value;
+if(nouveau.length<6){alert('Mot de passe trop court ! Mets au moins 6 caractères.');return;}
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+let idx=users.findIndex(x=>x.identifiant==compteTrouve.identifiant);
+if(idx>=0){users[idx].mdp=nouveau;localStorage.setItem('users229',JSON.stringify(users));}
+let cur=JSON.parse(localStorage.getItem('current229')||'null');
+if(cur && cur.identifiant==compteTrouve.identifiant){cur.mdp=nouveau;localStorage.setItem('current229',JSON.stringify(cur));}
+alert('Mot de passe changé ! Connecte-toi maintenant avec ton nouveau mot de passe.');
+document.getElementById('boxOublie').style.display='none';
+if(type=='eleve'){document.getElementById('mdpE').value=nouveau;}else{document.getElementById('mdpU').value=nouveau;}
+}
 </script></body></html>
