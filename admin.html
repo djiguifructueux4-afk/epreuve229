@@ -1,125 +1,38 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin - Epreuve229</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-body{font-family:Arial;background:#f4f6f8;margin:0;padding:15px}
-.card{background:white;padding:20px;border-radius:15px;max-width:520px;margin:auto;margin-bottom:15px}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-button{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px 0}
-.btn-green{background:#0a7a42;color:white}.btn-red{background:#e74c3c;color:white}.btn-grey{background:#eee}
-.demande,.ep{border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0}
-small{color:#666;font-size:12px}
-a.link{word-break:break-all;font-size:12px;color:#007bff}
-</style>
-</head>
-<body>
-<div class="card" id="login">
-<h2>🔐 ADMIN EPREUVE229</h2>
-<input id="mdp" type="password" placeholder="Mot de passe admin">
-<button class="btn-green" onclick="login()">ENTRER</button>
-<p id="err" style="color:red"></p>
-</div>
-<div id="panel" style="display:none">
-<div class="card">
-<h2>➕ Ajouter une épreuve</h2>
-<input id="titre" placeholder="Titre ex: BAC 2024 - Maths Tle D">
-<label>Tu es :</label>
-<select id="type" onchange="majClasseAdmin()"><option value="Eleve">Élève</option><option value="Etudiant">Étudiant</option></select>
-<label>Classe / Niveau :</label>
-<select id="classe"></select>
-<div id="bloc-filiere-admin" style="display:none">
-<label>Filière (pour Étudiant) :</label>
-<select id="filiere"></select>
-</div>
-<input id="matiere" placeholder="Matière ex: Maths">
-<input id="annee" placeholder="Année ex: 2024">
-<input id="univ" placeholder="Université (si Étudiant)">
-<input id="lien" placeholder="Colle juste ton lien Drive normal ici">
-<p style="font-size:12px;color:#666">Tu colles le lien normal, l'ADMIN le transforme tout seul.</p>
-<button class="btn-green" onclick="ajouter()">➕ AJOUTER L'ÉPREUVE</button>
-<p id="msg-add" style="color:green"></p>
-</div>
-<div class="card">
-<h2>📚 Toutes les épreuves</h2>
-<div id="listeEp"><p>Chargement...</p></div>
-</div>
-<div class="card">
-<h2>💰 Demandes d'abonnement</h2>
-<p>Code de l'élève = <b>EP229 + 4 derniers chiffres du numéro qui a payé</b></p>
-<div id="liste"></div>
-<button class="btn-grey" onclick="chargerTout()">🔄 Actualiser</button>
-<a href="index.html" style="display:block;text-align:center;margin-top:10px">← Retour au site</a>
-</div>
-</div><script>
-const SUPA_URL="https://ezdfhzfnousciiuzkaoe.supabase.co";
-const SUPA_KEY="sb_publishable_daq25nFGUrld9QZXT3oPEw__zPl5VSE";
-const supa=supabase.createClient(SUPA_URL,SUPA_KEY);
-let classesEleve=["6ème","5ème","4ème","3ème","2nde A","2nde C","2nde D","1ère A1","1ère A2","1ère B","1ère C","1ère D","Tle A1","Tle A2","Tle B","Tle C","Tle D","Tle E","Tle F1","Tle F2","Tle F3","Tle F4","Tle G1","Tle G2","Tle G3"];
-let classesEtudiant=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"];
-const FILIERES=["Toutes Filières","Droit Privé","Droit Public","Sciences Politiques","Sciences Economiques","Gestion des Entreprises","Comptabilité Finance","Banque Finance Assurance","Marketing Communication","Gestion des Ressources Humaines","Gestion de Projets","Logistique Transport","Lettres Modernes","Linguistique","Anglais","Allemand","Espagnol","Histoire","Géographie","Sociologie","Psychologie","Philosophie","Sciences de l'Education","Mathématiques","Physique Chimie","Sciences de la Vie","Biochimie","Informatique","Statistiques","Médecine Générale","Pharmacie","Sciences Infirmières","Sage-Femme","Santé Publique","Nutrition","Analyse Biomédicale","Agronomie","Production Végétale","Production Animale","Aquaculture","Agrobusiness","Génie Rural","Environnement","Génie Civil","Génie Electrique","Génie Mécanique","Génie Informatique","Télécommunications","Architecture","Energie Renouvelable","Journalisme","Communication","Arts Plastiques","Tourisme Hôtellerie","Administration Générale","Administration des Finances","Education Physique et Sportive","Commerce International","Entrepreneuriat","Autres"];
-function majClasseAdmin(){
-let t=document.getElementById('type').value;
-let liste=t==="Eleve"?classesEleve:classesEtudiant;
-document.getElementById('classe').innerHTML=liste.map(c=>'<option>'+c+'</option>').join('');
-if(t==="Etudiant"){document.getElementById('bloc-filiere-admin').style.display='block';document.getElementById('filiere').innerHTML=FILIERES.map(f=>'<option>'+f+'</option>').join('');}
-else{document.getElementById('bloc-filiere-admin').style.display='none';}
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="logo">📚 Admin</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+<div class="box"><h2>Publier une épreuve</h2>
+<input id="titre" placeholder="Titre ex: BAC 2024 Maths / Examen UAC Droit L1">
+<select id="cat"><option>BEPC</option><option>BAC</option><option>Université</option><option>Concours</option></select>
+<select id="typeEp" onchange="changerForm()"><option value="eleve">Pour Élève</option><option value="etudiant">Pour Étudiant</option></select>
+<div id="form-eleve"><input id="classe" placeholder="Classe ex: Tle C"></div>
+<div id="form-etud" style="display:none">
+<select id="etab"><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
+<select id="niveau"><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option></select>
+<select id="filiere"><option>Droit</option><option>Anglais</option><option>Maths</option><option>Physique</option><option>Économie</option><option>Médecine</option><option>Informatique</option><option>Lettres</option><option>Gestion</option><option>Sociologie</option><option>Géographie</option></select></div>
+<input id="fichier" placeholder="Nom PDF ex: bac-maths.pdf">
+<button class="btn-vert" onclick="publier()">Publier</button></div>
+<div class="box"><h2>📚 Épreuves publiées - Supprimer</h2><div id="listeEp"></div></div>
+<div class="box"><h2>💰 Demandes d'abonnement - Valider + Donner code</h2><div id="demandes"></div></div>
+<div class="box"><h2>👥 Liste des abonnés - Codes de déblocage</h2><div id="users"></div></div>
+<script>
+if(localStorage.getItem('admin229')!='ok')location.href='admin-login.html';
+function changerForm(){let t=document.getElementById('typeEp').value;document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';}
+function publier(){let e=JSON.parse(localStorage.getItem('epreuves229')||'[]');let t=document.getElementById('titre').value;if(!t){alert('Mets un titre');return;}
+let type=document.getElementById('typeEp').value;
+let obj={titre:t,cat:document.getElementById('cat').value,type:type,fichier:document.getElementById('fichier').value||'#'};
+if(type=='eleve'){obj.classe=document.getElementById('classe').value;}else{obj.etab=document.getElementById('etab').value;obj.niveau=document.getElementById('niveau').value;obj.filiere=document.getElementById('filiere').value;}
+e.push(obj);localStorage.setItem('epreuves229',JSON.stringify(e));alert('Publié !');afficher();}
+function afficher(){
+let eps=JSON.parse(localStorage.getItem('epreuves229')||'[]');let ze=document.getElementById('listeEp');ze.innerHTML=eps.length?'':'<p>Aucune épreuve.</p>';
+eps.forEach((ep,i)=>{let det=ep.type=='eleve'?ep.classe:(ep.etab+' - '+ep.niveau+' - '+ep.filiere);ze.innerHTML+=`<div class="carte"><b>${ep.titre}</b> - ${ep.cat} - ${det}<br><button class="btn-gris" onclick="suppEp(${i})">🗑 Supprimer</button></div>`;});
+let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');let zd=document.getElementById('demandes');zd.innerHTML=dem.length?'':'<p>Aucune demande.</p>';
+dem.forEach((d,i)=>{zd.innerHTML+=`<div class="carte"><b>${d.prenom} ${d.nom}</b><br>Contact: ${d.contact} (${d.type}) - ${d.etab||''} ${d.niveau||''} ${d.filiere||d.classe||''}<br>Nom paiement: ${d.nomPay} - ${d.date}<br><button class="btn-vert" onclick="valider(${i})">✅ Valider 3 mois + Créer code</button> <button class="btn-gris" onclick="refuser(${i})">Refuser</button></div>`;});
+let users=JSON.parse(localStorage.getItem('users229')||'[]');let zu=document.getElementById('users');zu.innerHTML=users.map((u,idx)=>`<div class="carte"><b>${u.prenom||''} ${u.nom||''}</b> - ${u.identifiant} - Contact: ${u.contact} - ${u.type} - ${u.etab||''} ${u.niveau||''} ${u.filiere||u.classe||''}<br>${u.abonne?'✅ Abonné - Code: <b>'+u.code+'</b> - '+(u.debloque?'Débloqué':'Pas encore débloqué'):'❌ Pas abonné'}<br><button class="btn-gris" onclick="copierCode(${idx})">Copier son code</button></div>`).join('')||'<p>Aucun utilisateur.</p>';
 }
-async function login(){if(document.getElementById('mdp').value==='DJIGUI229'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';majClasseAdmin();chargerTout();}else{document.getElementById('err').innerText='Mot de passe incorrect';}}
-async function chargerTout(){chargerEp();chargerDemandes();}
-function convertirLienDrive(lien){
-lien=lien.trim();if(!lien) return "";
-let m=lien.match(/\/file\/d\/([^\/\?]+)/);
-if(m) return "https://drive.google.com/uc?export=download&id="+m[1];
-let m2=lien.match(/[?&]id=([^&]+)/);
-if(m2) return "https://drive.google.com/uc?export=download&id="+m2[1];
-if(lien.includes("uc?export=download")) return lien;
-return lien;
-}
-async function chargerEp(){
-let {data,error}=await supa.from('epreuves').select('*').order('id',{ascending:false});
-if(error){document.getElementById('listeEp').innerHTML='Erreur: '+error.message;return;}
-document.getElementById('listeEp').innerHTML=(data||[]).map(e=>{
-let lienBtn = e.lien ? '<br><a class="link" href="'+e.lien+'" target="_blank">📄 Tester le téléchargement</a> <span style="color:green;font-size:12px">✅ Lien OK</span>' : '<br><span style="color:red;font-size:12px">⚠️ PAS DE LIEN</span>';
-return '<div class="ep"><b>'+e.titre+'</b><br><small>'+e.type+' • '+e.classe+' • '+(e.filiere||'')+' • '+(e.matiere||'')+' • '+(e.annee||'')+' • '+(e.univ||'')+'</small>'+lienBtn+'<br><button class="btn-red" onclick="supprimerEp('+e.id+')">🗑️ SUPPRIMER</button></div>';
-}).join('')||'<p>Aucune épreuve.</p>';
-}
-async function ajouter(){
-let titre=document.getElementById('titre').value.trim();
-let lienBrut=document.getElementById('lien').value.trim();
-if(!titre){alert('Mets le titre');return;}
-if(!lienBrut){if(!confirm('Tu n’as pas mis de lien ! Continuer ?')) return;}
-let lien=convertirLienDrive(lienBrut);
-let filiere=document.getElementById('type').value==="Etudiant" ? document.getElementById('filiere').value : "";
-let {error}=await supa.from('epreuves').insert([{titre:titre,type:document.getElementById('type').value,classe:document.getElementById('classe').value,filiere:filiere,matiere:document.getElementById('matiere').value.trim(),annee:document.getElementById('annee').value.trim(),univ:document.getElementById('univ').value.trim(),lien:lien}]);
-if(error){alert('Erreur: '+error.message);return;}
-document.getElementById('msg-add').innerText='✅ Épreuve ajoutée : '+titre+' '+(filiere?'('+filiere+')':'');
-document.getElementById('titre').value='';document.getElementById('matiere').value='';document.getElementById('annee').value='';document.getElementById('univ').value='';document.getElementById('lien').value='';
-chargerEp();
-}
-async function supprimerEp(id){if(!confirm('Supprimer cette épreuve ?'))return;await supa.from('epreuves').delete().eq('id',id);chargerEp();}
-async function chargerDemandes(){
-let {data}=await supa.from('demandes').select('*').order('created_at',{ascending:false});
-let {data:vals}=await supa.from('validations').select('*');
-let valMap={};(vals||[]).forEach(v=>valMap[v.tel]=v.valide);
-let html='';
-(data||[]).forEach(d=>{
-let code="EP229"+d.num.slice(-4);
-let deja=valMap[d.tel];
-html+='<div class="demande"><b>'+d.nom+' '+d.prenom+'</b><br>Compte: '+d.tel+'<br>Numéro qui a payé: '+d.num+'<br>Réf: '+d.ref+'<br><b>Son code: '+code+'</b><br>'+(deja?'<p style="color:green">✅ DÉJÀ VALIDÉ</p>':'<button class="btn-green" onclick="valider(\''+d.tel+'\',\''+code+'\',\''+d.prenom+'\',\''+d.num+'\')">✅ VALIDER</button>')+'</div>';
-});
-document.getElementById('liste').innerHTML=html||'<p>Aucune demande.</p>';
-}
-async function valider(tel,code,prenom,num){
-await supa.from('validations').upsert({tel:tel,valide:true});
-let msg="Salut "+prenom+", ton paiement Epreuve229 est validé ✅\nTon code personnel est : "+code+"\nEntre-le sur le site pour débloquer tes épreuves.";
-window.open("https://wa.me/229"+num+"?text="+encodeURIComponent(msg),"_blank");
-chargerDemandes();
-alert("Validé ! Code : "+code);
-}
-</script>
-</body>
-  </html>
+function suppEp(i){let e=JSON.parse(localStorage.getItem('epreuves229')||'[]');e.splice(i,1);localStorage.setItem('epreuves229',JSON.stringify(e));afficher();}
+function valider(i){let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');let d=dem[i];let users=JSON.parse(localStorage.getItem('users229')||'[]');let u=users.find(x=>x.identifiant==d.identifiant);if(u){let code='E229-'+Math.floor(1000+Math.random()*9000);let fin=new Date();fin.setMonth(fin.getMonth()+3);u.abonne=true;u.finAbo=fin.toISOString();u.code=code;u.debloque=false;localStorage.setItem('users229',JSON.stringify(users));let cur=JSON.parse(localStorage.getItem('current229')||'null');if(cur&&cur.identifiant==u.identifiant){localStorage.setItem('current229',JSON.stringify(u));}let msg=encodeURIComponent('Bonjour '+u.prenom+', ton abonnement Epreuve229 est validé pour 3 mois ! Ton code de déblocage est : '+code);window.open('https://wa.me/22996202144?text='+msg,'_blank');alert('Validé ! Code créé : '+code);}dem.splice(i,1);localStorage.setItem('demandes229',JSON.stringify(dem));afficher();}
+function refuser(i){let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');dem.splice(i,1);localStorage.setItem('demandes229',JSON.stringify(dem));afficher();}
+function copierCode(idx){let users=JSON.parse(localStorage.getItem('users229')||'[]');prompt('Copie ce code pour lui envoyer:',users[idx].code||'Pas de code');}
+afficher();
+</script></body></html>
