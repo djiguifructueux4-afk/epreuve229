@@ -47,3 +47,70 @@ display:flex;align-items:center;justify-content:center;gap:8px;
 <div id="niveauChips">
 <span class="chip active" data-niv="L1" onclick="choisirNiv(this)">L1</span>
 <span class="chip" data-niv="L2" onclick="choisirNiv(this)">L2</span>
+<span class="chip" data-niv="L3" onclick="choisirNiv(this)">L3</span>
+<span class="chip" data-niv="Master 1" onclick="choisirNiv(this)">Master 1</span>
+<span class="chip" data-niv="Master 2" onclick="choisirNiv(this)">Master 2</span>
+<span class="chip" data-niv="Doctorat 1" onclick="choisirNiv(this)">Doctorat 1</span>
+<span class="chip" data-niv="Doctorat 2" onclick="choisirNiv(this)">Doctorat 2</span>
+<span class="chip" data-niv="Doctorat 3" onclick="choisirNiv(this)">Doctorat 3</span>
+</div>
+
+<label>🎯 Ta filière - choisis dans la liste</label>
+<select id="filiereU" onchange="siAutre()"><option value="">-- Choisis ta filière --</option><option>Droit</option><option>Médecine</option><option>Économie</option><option>Gestion</option><option>Comptabilité</option><option>Informatique</option><option>Anglais</option><option>Lettres</option><option>Histoire</option><option>Géographie</option><option>Sociologie</option><option>Psychologie</option><option>Biologie</option><option>Chimie</option><option>Physique</option><option>Maths</option><option>Architecture</option><option>Agronomie</option><option>Communication</option><option>Marketing</option><option>Banque Finance</option><option>Transport Logistique</option><option>Génie Civil</option><option>Génie Électrique</option><option>Autre</option></select>
+<input id="filiereAutre" placeholder="Si Autre, écris ta filière ici..." style="display:none">
+<input id="mdpU" type="password" placeholder="Crée un mot de passe">
+<button class="btn-creer" onclick="inscrireEtud()">✨ Créer mon compte Étudiant</button>
+</div>
+
+<p style="text-align:center;margin-top:15px">Déjà un compte ? <a href="connexion.html">Connecte-toi</a></p>
+</div>
+<script>
+let type='eleve';
+let niveauChoisi='L1';
+function choisir(t){type=t;
+document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';
+document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';
+document.getElementById('btnEleve').className=t=='eleve'?'btn-bleu':'btn-gris';
+document.getElementById('btnEtud').className=t=='etudiant'?'btn-bleu':'btn-gris';
+}
+function choisirNiv(el){
+document.querySelectorAll('#niveauChips .chip').forEach(c=>c.classList.remove('active'));
+el.classList.add('active');niveauChoisi=el.getAttribute('data-niv');
+}
+function siAutre(){
+let v=document.getElementById('filiereU').value;
+document.getElementById('filiereAutre').style.display=v=='Autre'?'block':'none';
+}
+function inscrireEleve(){
+let prenom=document.getElementById('prenomE').value.trim();
+let nom=document.getElementById('nomE').value.trim();
+let contact=document.getElementById('contactE').value.trim();
+let classe=document.getElementById('classeE').value;
+let mdp=document.getElementById('mdpE').value;
+if(!prenom||!nom||!contact||!mdp){alert('Remplis tout : prénom, nom, numéro WhatsApp, mot de passe');return;}
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+if(users.find(u=>u.identifiant==contact)){alert('Ce numéro a déjà un compte. Connecte-toi.');return;}
+users.push({prenom:prenom,nom:nom,identifiant:contact,contact:contact,whatsapp:contact,mdp:mdp,type:'eleve',classe:classe,abonne:false,code:'',debloque:false});
+localStorage.setItem('users229',JSON.stringify(users));
+localStorage.setItem('current229',JSON.stringify(users[users.length-1]));
+alert('Compte créé ! Maintenant abonne-toi.');location.href='abonnement.html';
+}
+function inscrireEtud(){
+let prenom=document.getElementById('prenomU').value.trim();
+let nom=document.getElementById('nomU').value.trim();
+let email=document.getElementById('emailU').value.trim();
+let whatsapp=document.getElementById('whatsappU').value.trim();
+let etab=document.getElementById('etabU').value;
+let niveau=niveauChoisi;
+let filiereSel=document.getElementById('filiereU').value;
+let filiere=filiereSel=='Autre'?document.getElementById('filiereAutre').value.trim():filiereSel;
+let mdp=document.getElementById('mdpU').value;
+if(!prenom||!nom||!email||!whatsapp||!filiere||!mdp){alert('Remplis tout : prénom, nom, email, numéro WhatsApp, filière, mot de passe');return;}
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+if(users.find(u=>u.identifiant==email)){alert('Cet email a déjà un compte. Connecte-toi.');return;}
+users.push({prenom:prenom,nom:nom,identifiant:email,contact:whatsapp,whatsapp:whatsapp,email:email,mdp:mdp,type:'etudiant',etab:etab,niveau:niveau,filiere:filiere,abonne:false,code:'',debloque:false});
+localStorage.setItem('users229',JSON.stringify(users));
+localStorage.setItem('current229',JSON.stringify(users[users.length-1]));
+alert('Compte créé ! Maintenant abonne-toi.');location.href='abonnement.html';
+}
+</script></body></html>
