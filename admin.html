@@ -3,10 +3,11 @@
 .chip{display:inline-block;padding:8px 14px;margin:4px;border-radius:20px;background:#eef2f7;font-size:13px;cursor:pointer;border:1px solid #ddd}
 .chip.active{background:#2563eb;color:white;border-color:#2563eb;font-weight:bold}
 label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
+.aide{background:#eff6ff;border:1px solid #bfdbfe;padding:12px;border-radius:12px;font-size:13px;margin-top:10px}
 </style></head>
 <body><header><div class="logo">📚 Admin</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
 <div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
-<div class="box"><h2>Publier une épreuve</h2>
+<div class="box"><h2>Publier une épreuve - FACILE</h2>
 <input id="titre" placeholder="Titre ex: Devoir Maths Tle C / Examen UAC Droit L1">
 <select id="cat"><option>Devoirs</option><option>Examen</option><option>BEPC</option><option>BAC</option><option>Concours</option></select>
 <select id="typeEp" onchange="changerForm()"><option value="eleve">Pour Élève</option><option value="etudiant">Pour Étudiant</option></select>
@@ -28,7 +29,17 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
 <label>🎯 Filière - Tri</label>
 <select id="filiere"><option value="">-- Choisis la filière --</option><option>Droit</option><option>Médecine</option><option>Économie</option><option>Gestion</option><option>Comptabilité</option><option>Informatique</option><option>Anglais</option><option>Lettres</option><option>Histoire</option><option>Géographie</option><option>Sociologie</option><option>Psychologie</option><option>Biologie</option><option>Chimie</option><option>Physique</option><option>Maths</option><option>Architecture</option><option>Agronomie</option><option>Communication</option><option>Marketing</option><option>Banque Finance</option><option>Transport Logistique</option><option>Génie Civil</option><option>Génie Électrique</option><option>Toutes filières</option></select>
 </div>
-<input id="fichier" placeholder="Nom PDF ex: devoir-maths.pdf">
+<label>📄 Ton document - Colle le lien Google Drive ici</label>
+<input id="fichier" placeholder="Colle ici le lien Google Drive du PDF">
+<div class="aide">
+<b>Comment mettre ton PDF ? C'est facile :</b><br>
+1. Va sur <b>Google Drive</b> sur ton téléphone<br>
+2. Clique sur <b>+ Nouveau → Importer</b> → choisis ton PDF<br>
+3. Sur ton PDF, clique sur les <b>3 petits points → Partager → Gérer l'accès → Tout le monde avec le lien</b><br>
+4. Clique sur <b>Copier le lien</b><br>
+5. Reviens ici, colle le lien dans la case ci-dessus, puis clique sur Publier<br>
+✅ L'élève pourra télécharger le vrai PDF, ce ne sera plus vide.
+</div>
 <button class="btn-creer" onclick="publier()">✨ Publier l'épreuve</button></div>
 <div class="box"><h2>📚 Épreuves publiées - Supprimer</h2><div id="listeEp"></div></div>
 <div class="box"><h2>💰 Demandes d'abonnement - Valider + Donner code</h2><div id="demandes"></div></div>
@@ -41,14 +52,27 @@ document.querySelectorAll('#niveauChipsAdmin .chip').forEach(c=>c.classList.remo
 el.classList.add('active');niveauAdmin=el.getAttribute('data-niv');
 }
 function changerForm(){let t=document.getElementById('typeEp').value;document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';}
+function convertirDrive(lien){
+if(!lien) return '#';
+if(lien.includes('drive.google.com')){
+let id='';
+let m=lien.match(/\/d\/([^\/]+)/);
+if(m) id=m[1];
+else{let m2=lien.match(/id=([^&]+)/); if(m2) id=m2[1];}
+if(id) return 'https://drive.google.com/uc?export=download&id='+id;
+}
+return lien;
+}
 function publier(){let e=JSON.parse(localStorage.getItem('epreuves229')||'[]');let t=document.getElementById('titre').value;if(!t){alert('Mets un titre');return;}
+let lien=document.getElementById('fichier').value.trim();
+if(!lien){alert('Mets le lien Google Drive du PDF, sinon l’élève va télécharger du vide !');return;}
 let type=document.getElementById('typeEp').value;
-let obj={titre:t,cat:document.getElementById('cat').value,type:type,fichier:document.getElementById('fichier').value||'#'};
+let obj={titre:t,cat:document.getElementById('cat').value,type:type,fichier:convertirDrive(lien),lienOriginal:lien};
 if(type=='eleve'){obj.classe=document.getElementById('classe').value;}else{obj.etab=document.getElementById('etab').value;obj.niveau=niveauAdmin;obj.filiere=document.getElementById('filiere').value||'Toutes filières';}
-e.push(obj);localStorage.setItem('epreuves229',JSON.stringify(e));alert('Publié !');afficher();}
+e.push(obj);localStorage.setItem('epreuves229',JSON.stringify(e));alert('Publié avec le vrai document !');document.getElementById('fichier').value='';document.getElementById('titre').value='';afficher();}
 function afficher(){
 let eps=JSON.parse(localStorage.getItem('epreuves229')||'[]');let ze=document.getElementById('listeEp');ze.innerHTML=eps.length?'':'<p>Aucune épreuve.</p>';
-eps.forEach((ep,i)=>{let det=ep.type=='eleve'?ep.classe:(ep.etab+' - '+ep.niveau+' - '+ep.filiere);ze.innerHTML+=`<div class="carte"><b>${ep.titre}</b> - ${ep.cat} - ${det}<br><button class="btn-gris" onclick="suppEp(${i})">🗑 Supprimer</button></div>`;});
+eps.forEach((ep,i)=>{let det=ep.type=='eleve'?ep.classe:(ep.etab+' - '+ep.niveau+' - '+ep.filiere);ze.innerHTML+=`<div class="carte"><b>${ep.titre}</b> - ${ep.cat} - ${det}<br><a href="${ep.fichier}" target="_blank">📄 Voir le document</a> <button class="btn-gris" onclick="suppEp(${i})">🗑 Supprimer</button></div>`;});
 let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');let zd=document.getElementById('demandes');zd.innerHTML=dem.length?'':'<p>Aucune demande.</p>';
 dem.forEach((d,i)=>{zd.innerHTML+=`<div class="carte"><b>${d.prenom} ${d.nom}</b><br>Contact WhatsApp: ${d.contact} (${d.type}) - ${d.etab||''} ${d.niveau||''} ${d.filiere||d.classe||''}<br>Nom paiement: ${d.nomPay} - ${d.date}<br><button class="btn-vert" onclick="valider(${i})">✅ Valider 3 mois + Envoyer code à LUI</button> <button class="btn-gris" onclick="refuser(${i})">Refuser</button></div>`;});
 let users=JSON.parse(localStorage.getItem('users229')||'[]');let zu=document.getElementById('users');zu.innerHTML=users.map((u,idx)=>`<div class="carte"><b>${u.prenom||''} ${u.nom||''}</b> - ${u.identifiant} - WhatsApp: ${u.contact} - ${u.type} - ${u.etab||''} ${u.niveau||''} ${u.filiere||u.classe||''}<br>${u.abonne?'✅ Abonné - Code: <b>'+u.code+'</b> - '+(u.debloque?'Débloqué':'Pas encore débloqué'):'❌ Pas abonné'}<br><button class="btn-gris" onclick="copierCode(${idx})">Copier son code</button> <button class="btn-vert" onclick="renvoyer(${idx})">📩 Renvoyer code sur son WhatsApp</button></div>`).join('')||'<p>Aucun utilisateur.</p>';
@@ -77,7 +101,7 @@ if(numWA){
 window.open('https://wa.me/'+numWA+'?text='+encodeURIComponent(msg),'_blank');
 alert('Validé ! Code '+code+' envoyé sur le WhatsApp DE L’ÉLÈVE : '+u.contact+' -> wa.me/'+numWA);
 }else{
-alert('Validé ! Code : '+code+' - Pas de numéro WhatsApp valide pour cet utilisateur. Copie le code.');
+alert('Validé ! Code : '+code+' - Pas de numéro WhatsApp valide. Copie le code.');
 prompt('Copie ce code pour lui envoyer :',code);
 }
 }
