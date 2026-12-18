@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Abonnement</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+<div class="box"><h2>Abonnement 3 Mois - 1000F</h2>
+<p><b>1.</b> Envoie <b>1000F</b> par MTN MoMo ou Moov Money au <b>0196202144</b></p>
+<p><b>2.</b> Mets ton nom + prénom en motif</p>
+<p><b>3.</b> Mets ton nom ci-dessous et clique J'ai payé</p>
+<input id="nomPay" placeholder="Ton nom + prénom utilisé pour payer">
+<p id="msg" class="rouge"></p>
+<button class="btn-vert" onclick="demander()">J'ai payé 1000F, envoyer sur WhatsApp</button>
+<p class="center">Après paiement, l'admin va te donner ton <b>code de déblocage</b> sur WhatsApp. Tu le mettras sur la page Déblocage.</p>
+<button class="btn-gris" onclick="location.href='deblocage.html'">J'ai déjà mon code, aller débloquer →</button></div>
+<script>
+function demander(){
+let cur=JSON.parse(localStorage.getItem('current229')||'null');if(!cur){location.href='inscription.html';return;}
+let nom=document.getElementById('nomPay').value.trim();if(!nom){document.getElementById('msg').innerText='Mets ton nom de paiement';return;}
+let demandes=JSON.parse(localStorage.getItem('demandes229')||'[]');
+demandes.push({identifiant:cur.identifiant,prenom:cur.prenom,nom:cur.nom,contact:cur.contact,type:cur.type,nomPay:nom,date:new Date().toLocaleString()});
+localStorage.setItem('demandes229',JSON.stringify(demandes));
+let msg=encodeURIComponent('Bonjour, j’ai payé 1000F pour Epreuve229. Nom paiement: '+nom+' | Prénom: '+cur.prenom+' | Nom: '+cur.nom+' | Compte: '+cur.identifiant+' | Type: '+cur.type+' - Donnez-moi mon code de déblocage svp');
+window.open('https://wa.me/22996202144?text='+msg,'_blank');
+alert('Demande envoyée ! Attends ton code de déblocage sur WhatsApp, puis va sur Déblocage.');
+location.href='deblocage.html';
+}
+</script></body></html>
