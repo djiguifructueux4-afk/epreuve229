@@ -1,67 +1,82 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Abonnement</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
-<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Abonnement</title><link rel="stylesheet" href="style.css"><style>
+.btn-creer{width:100%;padding:15px;margin-top:15px;background:linear-gradient(135deg,#f59e0b,#f97316);color:white;border:none;border-radius:15px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(245,158,11,0.35);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-creer:active{transform:scale(0.97)}
+.carte-pay{border-radius:15px;padding:15px;margin:10px 0}
+.carte-moov{border:2px solid #facc15;background:#fefce8}
+.carte-mtn{border:2px solid #22c55e;background:#f0fdf4}
+.numero{font-size:24px;font-weight:bold;letter-spacing:1px}
+.nom{font-size:15px;font-weight:bold;color:#333}
+.etape{background:#eff6ff;border-radius:12px;padding:12px;margin:8px 0;font-size:14px}
+</style></head>
+<body><header><div class="logo">📚 Epreuve229</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button></div>
 
-<div class="box"><h2>Abonnement 3 Mois - 1000F</h2>
-<p>Choisis <b>MTN</b> ou <b>Moov</b>, les deux marchent. Tu envoies <b>1000F</b> à un seul numéro.</p>
+<div class="box" id="boxAbo" style="display:none">
+<h2>💰 Abonnement - 1000F / 3 mois</h2>
+<p id="bonjourAbo" style="font-weight:bold"></p>
 
-<div style="background:#FFC107;padding:15px;border-radius:12px;margin:10px 0">
-<h3>🟡 MTN MoMo</h3>
-<p><b>Numéro : 0152021443</b></p>
-<p><b>Nom : DJIGUI KAYODÉ FRUCTUEUX</b></p>
-<button class="btn-vert" onclick="copier('0152021443')">📋 Copier le numéro MTN</button>
+<h3>📱 Comment payer ? C'est facile :</h3>
+<div class="etape"><b>Étape 1 :</b> Choisis Moov ou MTN ci-dessous et envoie <b>1000F</b></div>
+<div class="etape"><b>Étape 2 :</b> Mets le nom que tu as utilisé pour payer dans la case en bas</div>
+<div class="etape"><b>Étape 3 :</b> Clique sur <b>"J'ai déjà payé"</b>, ça envoie un message WhatsApp à l'admin pour valider</div>
+
+<h3>💛 1. Payer par Moov Money</h3>
+<div class="carte-pay carte-moov">
+<div style="font-size:13px;font-weight:bold;color:#a16207">🟡 MOOV MONEY - BÉNIN</div>
+<div class="numero">0158365345</div>
+<div class="nom">Nom : SÉRAPHINE ACAKPO</div>
+<p style="font-size:13px;color:#666;margin:5px 0">Sur ton téléphone : *855# → Transfert → Mets ce numéro → 1000F → Nom SÉRAPHINE ACAKPO</p>
+<button class="btn-gris" onclick="copierNum('0158365345')">📋 Copier le numéro Moov</button>
 </div>
 
-<div style="background:#00A8E8;color:white;padding:15px;border-radius:12px;margin:10px 0">
-<h3>🔵 Moov Money</h3>
-<p><b>Numéro : 0158365345</b></p>
-<p><b>Nom : Séraphine Acakpo</b></p>
-<button class="btn-vert" onclick="copier('0158365345')">📋 Copier le numéro Moov</button>
+<h3>💚 2. Payer par MTN MoMo</h3>
+<div class="carte-pay carte-mtn">
+<div style="font-size:13px;font-weight:bold;color:#166534">🟢 MTN MoMo - BÉNIN</div>
+<div class="numero">052021443</div>
+<div class="nom">Nom : DJIGUI KAYODÉ FRUCTUEUX</div>
+<p style="font-size:13px;color:#666;margin:5px 0">Sur ton téléphone : *880# → Transfert → Mets ce numéro → 1000F → Nom DJIGUI KAYODÉ FRUCTUEUX</p>
+<button class="btn-gris" onclick="copierNum('052021443')">📋 Copier le numéro MTN</button>
 </div>
 
-<h3>📱 Comment payer ? C'est simple :</h3>
-<p><b>Si tu paies avec MTN :</b></p>
-<p>1. Compose <b>*880#</b><br>
-2. Choisis <b>Transfert d'argent / Envoyer</b><br>
-3. Mets le numéro <b>0152021443</b><br>
-4. Mets le montant <b>1000</b><br>
-5. En motif, mets <b>ton nom + prénom</b><br>
-6. Mets ton code MoMo pour valider<br>
-7. Vérifie que le nom affiché est <b>DJIGUI KAYODÉ FRUCTUEUX</b></p>
+<input id="nomPay" placeholder="Ton nom utilisé pour le paiement ex: Kofi Mensah">
+<select id="methodePay"><option>Moov Money</option><option>MTN MoMo</option></select>
+<button class="btn-creer" onclick="envoyerDemande()">✅ J'ai déjà payé - Envoyer à l'admin</button>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:10px">Après validation par l'admin, tu vas recevoir ton code sur WhatsApp.</p>
+</div>
 
-<p><b>Si tu paies avec Moov :</b></p>
-<p>1. Compose <b>*855#</b><br>
-2. Choisis <b>Transfert / Envoyer de l'argent</b><br>
-3. Mets le numéro <b>0158365345</b><br>
-4. Mets le montant <b>1000</b><br>
-5. En motif, mets <b>ton nom + prénom</b><br>
-6. Mets ton code Moov Money pour valider<br>
-7. Vérifie que le nom affiché est <b>Séraphine Acakpo</b></p>
-
-<p><b>Ou plus simple avec l'application :</b><br>
-Ouvre ton appli MTN MoMo ou Moov Money > Transfert > Mets le numéro > Mets 1000F > Mets ton nom en motif > Valide.</p>
-
-<hr>
-<label>Tu as payé avec quoi ?</label>
-<select id="reseau"><option>MTN MoMo - 0152021443</option><option>Moov Money - 0158365345</option></select>
-<input id="nomPay" placeholder="Ton nom + prénom utilisé pour payer">
-<p id="msg" class="rouge"></p>
-<button class="btn-vert" onclick="demander()">J'ai payé 1000F, envoyer sur WhatsApp</button>
-<p class="center">Après paiement, l'admin va te donner ton <b>code de déblocage</b> sur WhatsApp. Tu le mettras sur la page Déblocage.</p>
-<button class="btn-gris" onclick="location.href='deblocage.html'">J'ai déjà mon code, aller débloquer →</button></div>
+<div class="box" id="boxPasInscrit" style="display:none;text-align:center">
+<h2>🔒 Tu dois d'abord t'inscrire</h2>
+<p>Tu ne peux pas t'abonner sans être inscrit.<br>Inscris-toi d'abord, après tu pourras t'abonner.</p>
+<div style="display:flex;gap:10px;margin-top:15px">
+<button class="btn-bleu" onclick="location.href='inscription.html'" style="flex:1">✨ Créer un compte</button>
+<button class="btn-vert" onclick="location.href='connexion.html'" style="flex:1">🔓 Se connecter</button>
+</div>
+</div>
 
 <script>
-function copier(num){navigator.clipboard.writeText(num);alert('Numéro copié : '+num+' - Colle-le dans ton MoMo / Moov');}
-function demander(){
-let cur=JSON.parse(localStorage.getItem('current229')||'null');if(!cur){location.href='inscription.html';return;}
-let nom=document.getElementById('nomPay').value.trim();let reseau=document.getElementById('reseau').value;
-if(!nom){document.getElementById('msg').innerText='Mets ton nom de paiement';return;}
-let demandes=JSON.parse(localStorage.getItem('demandes229')||'[]');
-demandes.push({identifiant:cur.identifiant,prenom:cur.prenom,nom:cur.nom,contact:cur.contact,type:cur.type,etab:cur.etab||'',niveau:cur.niveau||'',filiere:cur.filiere||cur.classe||'',nomPay:nom,reseau:reseau,date:new Date().toLocaleString()});
-localStorage.setItem('demandes229',JSON.stringify(demandes));
-let msg=encodeURIComponent('Bonjour, j’ai payé 1000F pour Epreuve229 via '+reseau+'. Nom paiement: '+nom+' | Prénom: '+cur.prenom+' | Nom: '+cur.nom+' | Compte: '+cur.identifiant+' | Type: '+cur.type+' - Donnez-moi mon code de déblocage svp');
-window.open('https://wa.me/2290158365345?text='+msg,'_blank');
-alert('Demande envoyée ! Attends ton code de déblocage sur WhatsApp, puis va sur Déblocage.');
-location.href='deblocage.html';
+let u = JSON.parse(localStorage.getItem('current229')||'null');
+if(!u){
+document.getElementById('boxPasInscrit').style.display='block';
+document.getElementById('boxAbo').style.display='none';
+alert('Tu dois d’abord t’inscrire ou te connecter avant de faire l’abonnement !');
+}else{
+document.getElementById('boxAbo').style.display='block';
+document.getElementById('boxPasInscrit').style.display='none';
+document.getElementById('bonjourAbo').innerHTML='👋 Bonjour '+u.prenom+' '+u.nom+' !';
+}
+function copierNum(num){prompt('Copie ce numéro pour payer :',num);}
+function envoyerDemande(){
+let user=JSON.parse(localStorage.getItem('current229')||'null');
+if(!user){alert('Tu dois d’abord t’inscrire !');location.href='inscription.html';return;}
+let nomPay=document.getElementById('nomPay').value.trim();
+let methode=document.getElementById('methodePay').value;
+if(!nomPay){alert('Mets ton nom utilisé pour le paiement');return;}
+let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');
+dem.push({prenom:user.prenom,nom:user.nom,identifiant:user.identifiant,contact:user.contact||user.whatsapp,type:user.type,etab:user.etab||'',niveau:user.niveau||'',filiere:user.filiere||'',classe:user.classe||'',nomPay:nomPay,methode:methode,date:new Date().toLocaleDateString()});
+localStorage.setItem('demandes229',JSON.stringify(dem));
+let msg='Bonjour, je suis '+user.prenom+' '+user.nom+' ('+user.type+' - '+(user.classe||user.etab+' '+user.niveau+' '+user.filiere)+'). J’ai déjà fait le paiement de 1000F par '+methode+' pour l’abonnement Epreuve229. Nom paiement : '+nomPay+'. Mon contact WhatsApp : '+user.contact+'. Merci de valider mon abonnement.';
+// Message de paiement -> sur ton Moov 0158365345
+window.open('https://wa.me/2290158365345?text='+encodeURIComponent(msg),'_blank');
+alert('Demande envoyée à l’admin sur Moov ! Attends qu’il valide et t’envoie ton code sur WhatsApp.');
 }
 </script></body></html>
