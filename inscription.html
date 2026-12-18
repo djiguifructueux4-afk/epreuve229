@@ -2,6 +2,18 @@
 .chip{display:inline-block;padding:9px 14px;margin:4px;border-radius:20px;background:#eef2f7;font-size:13px;cursor:pointer;border:1px solid #ddd}
 .chip.active{background:#2563eb;color:white;border-color:#2563eb;font-weight:bold}
 label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
+/* JOLI BOUTON CREER UN COMPTE - SEUL AJOUT */
+.btn-creer{
+width:100%;padding:15px;margin-top:15px;
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+color:white;border:none;border-radius:15px;
+font-size:17px;font-weight:bold;letter-spacing:0.5px;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(37,99,235,0.35);
+transition:0.2s;
+display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-creer:active{transform:scale(0.97);box-shadow:0 4px 12px rgba(37,99,235,0.3)}
 </style></head>
 <body><header><div class="logo">📚 Epreuve229</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
 <div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button></div>
@@ -19,7 +31,7 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
 <label>🎓 Ta classe</label>
 <select id="classeE"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select>
 <input id="mdpE" type="password" placeholder="Crée un mot de passe">
-<button class="btn-bleu" onclick="inscrireEleve()">Créer mon compte Élève</button>
+<button class="btn-creer" onclick="inscrireEleve()">✨ Créer mon compte Élève</button>
 </div>
 
 <!-- FORM ETUDIANT -->
@@ -35,70 +47,3 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
 <div id="niveauChips">
 <span class="chip active" data-niv="L1" onclick="choisirNiv(this)">L1</span>
 <span class="chip" data-niv="L2" onclick="choisirNiv(this)">L2</span>
-<span class="chip" data-niv="L3" onclick="choisirNiv(this)">L3</span>
-<span class="chip" data-niv="Master 1" onclick="choisirNiv(this)">Master 1</span>
-<span class="chip" data-niv="Master 2" onclick="choisirNiv(this)">Master 2</span>
-<span class="chip" data-niv="Doctorat 1" onclick="choisirNiv(this)">Doctorat 1</span>
-<span class="chip" data-niv="Doctorat 2" onclick="choisirNiv(this)">Doctorat 2</span>
-<span class="chip" data-niv="Doctorat 3" onclick="choisirNiv(this)">Doctorat 3</span>
-</div>
-
-<label>🎯 Ta filière - choisis dans la liste</label>
-<select id="filiereU" onchange="siAutre()"><option value="">-- Choisis ta filière --</option><option>Droit</option><option>Médecine</option><option>Économie</option><option>Gestion</option><option>Comptabilité</option><option>Informatique</option><option>Anglais</option><option>Lettres</option><option>Histoire</option><option>Géographie</option><option>Sociologie</option><option>Psychologie</option><option>Biologie</option><option>Chimie</option><option>Physique</option><option>Maths</option><option>Architecture</option><option>Agronomie</option><option>Communication</option><option>Marketing</option><option>Banque Finance</option><option>Transport Logistique</option><option>Génie Civil</option><option>Génie Électrique</option><option>Autre</option></select>
-<input id="filiereAutre" placeholder="Si Autre, écris ta filière ici..." style="display:none">
-<input id="mdpU" type="password" placeholder="Crée un mot de passe">
-<button class="btn-bleu" onclick="inscrireEtud()">Créer mon compte Étudiant</button>
-</div>
-
-<p style="text-align:center;margin-top:15px">Déjà un compte ? <a href="connexion.html">Connecte-toi</a></p>
-</div>
-<script>
-let type='eleve';
-let niveauChoisi='L1';
-function choisir(t){type=t;
-document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';
-document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';
-document.getElementById('btnEleve').className=t=='eleve'?'btn-bleu':'btn-gris';
-document.getElementById('btnEtud').className=t=='etudiant'?'btn-bleu':'btn-gris';
-}
-function choisirNiv(el){
-document.querySelectorAll('#niveauChips .chip').forEach(c=>c.classList.remove('active'));
-el.classList.add('active');niveauChoisi=el.getAttribute('data-niv');
-}
-function siAutre(){
-let v=document.getElementById('filiereU').value;
-document.getElementById('filiereAutre').style.display=v=='Autre'?'block':'none';
-}
-function inscrireEleve(){
-let prenom=document.getElementById('prenomE').value.trim();
-let nom=document.getElementById('nomE').value.trim();
-let contact=document.getElementById('contactE').value.trim();
-let classe=document.getElementById('classeE').value;
-let mdp=document.getElementById('mdpE').value;
-if(!prenom||!nom||!contact||!mdp){alert('Remplis tout : prénom, nom, numéro WhatsApp, mot de passe');return;}
-let users=JSON.parse(localStorage.getItem('users229')||'[]');
-if(users.find(u=>u.identifiant==contact)){alert('Ce numéro a déjà un compte. Connecte-toi.');return;}
-users.push({prenom:prenom,nom:nom,identifiant:contact,contact:contact,whatsapp:contact,mdp:mdp,type:'eleve',classe:classe,abonne:false,code:'',debloque:false});
-localStorage.setItem('users229',JSON.stringify(users));
-localStorage.setItem('current229',JSON.stringify(users[users.length-1]));
-alert('Compte créé ! Maintenant abonne-toi.');location.href='abonnement.html';
-}
-function inscrireEtud(){
-let prenom=document.getElementById('prenomU').value.trim();
-let nom=document.getElementById('nomU').value.trim();
-let email=document.getElementById('emailU').value.trim();
-let whatsapp=document.getElementById('whatsappU').value.trim();
-let etab=document.getElementById('etabU').value;
-let niveau=niveauChoisi;
-let filiereSel=document.getElementById('filiereU').value;
-let filiere=filiereSel=='Autre'?document.getElementById('filiereAutre').value.trim():filiereSel;
-let mdp=document.getElementById('mdpU').value;
-if(!prenom||!nom||!email||!whatsapp||!filiere||!mdp){alert('Remplis tout : prénom, nom, email, numéro WhatsApp, filière, mot de passe');return;}
-let users=JSON.parse(localStorage.getItem('users229')||'[]');
-if(users.find(u=>u.identifiant==email)){alert('Cet email a déjà un compte. Connecte-toi.');return;}
-users.push({prenom:prenom,nom:nom,identifiant:email,contact:whatsapp,whatsapp:whatsapp,email:email,mdp:mdp,type:'etudiant',etab:etab,niveau:niveau,filiere:filiere,abonne:false,code:'',debloque:false});
-localStorage.setItem('users229',JSON.stringify(users));
-localStorage.setItem('current229',JSON.stringify(users[users.length-1]));
-alert('Compte créé ! Maintenant abonne-toi.');location.href='abonnement.html';
-}
-</script></body></html>
