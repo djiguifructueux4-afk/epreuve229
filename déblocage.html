@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Déblocage</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+<div class="box"><h2>🔓 Débloquer mes épreuves</h2>
+<p>Entre le code que l'admin t'a donné sur WhatsApp après ton paiement de <b>1000F</b>.</p>
+<p>Exemple de code : <b>E229-4521</b></p>
+<input id="code" placeholder="Ton code de déblocage ex: E229-4521">
+<p id="msg" class="rouge"></p>
+<button class="btn-vert" onclick="debloquer()">Débloquer mes épreuves</button>
+<button class="btn-gris" onclick="location.href='abonnement.html'">Je n'ai pas encore payé, aller payer 1000F</button></div>
+<script>
+function debloquer(){
+let cur=JSON.parse(localStorage.getItem('current229')||'null');if(!cur){location.href='inscription.html';return;}
+let code=document.getElementById('code').value.trim().toUpperCase();
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+let u=users.find(x=>x.identifiant==cur.identifiant);
+if(!u||!u.code||u.code.toUpperCase()!=code){document.getElementById('msg').innerText='Code incorrect ou pas encore validé par l’admin. Vérifie ton WhatsApp ou paie d’abord 1000F.';return;}
+u.debloque=true;localStorage.setItem('users229',JSON.stringify(users));localStorage.setItem('current229',JSON.stringify(u));
+alert('✅ Épreuves débloquées ! Tu peux maintenant télécharger.');
+location.href='index.html';
+}
+</script></body></html>
