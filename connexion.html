@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Connexion</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+<div class="box"><h2>Se connecter</h2>
+<div class="choix"><button id="b-eleve" class="active" onclick="choisir('eleve')">Élève</button><button id="b-etud" onclick="choisir('etudiant')">Étudiant</button></div>
+<input id="ident" placeholder="Ton numéro ex: 0196202144">
+<input id="pass" type="password" placeholder="Mot de passe 8 caractères">
+<p id="msg" class="rouge"></p>
+<button class="btn-vert" onclick="connecter()">Se connecter</button>
+<p class="center"><a href="#" onclick="oublie();return false;">Mot de passe oublié ?</a></p>
+<div id="oublie-box" style="display:none"><input id="oublie-ident" placeholder="Ton numéro ou email"><button class="btn-vert" onclick="envoyerOublie()">Envoyer sur WhatsApp</button></div>
+<button class="btn-gris" onclick="location.href='inscription.html'">Pas de compte ? M'inscrire</button></div>
+<script>
+let type='eleve';
+function choisir(t){type=t;document.getElementById('b-eleve').classList.toggle('active',t=='eleve');document.getElementById('b-etud').classList.toggle('active',t=='etudiant');document.getElementById('ident').placeholder=t=='eleve'?'Ton numéro':'Ton email';}
+function connecter(){
+let users=JSON.parse(localStorage.getItem('users229')||'[]');
+let ident=document.getElementById('ident').value.trim();let pass=document.getElementById('pass').value;
+let u=users.find(x=>x.identifiant==ident && x.pass==pass && x.type==type);
+if(!u){document.getElementById('msg').innerText='Identifiant ou mot de passe incorrect';return;}
+localStorage.setItem('current229',JSON.stringify(u));
+if(!u.abonne){location.href='abonnement.html';}
+else if(!u.debloque){location.href='deblocage.html';}
+else{location.href='index.html';}
+}
+function oublie(){document.getElementById('oublie-box').style.display='block';}
+function envoyerOublie(){let id=document.getElementById('oublie-ident').value;let msg=encodeURIComponent('Bonjour, j’ai oublié mon mot de passe. Mon compte: '+id+' Je suis '+type);window.open('https://wa.me/22996202144?text='+msg,'_blank');}
+</script></body></html>
