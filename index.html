@@ -1,269 +1,56 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Epreuve229 - Épreuves du Bénin</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-body{font-family:Arial;background:#f4f6f8;margin:0;padding:0}
-header{background:#0a7a42;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:26px} header p{margin:5px 0 0}
-.wrap{max-width:520px;margin:auto;padding:15px}
-.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-button{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px 0}
-.btn-green{background:#0a7a42;color:white}.btn-orange{background:#ff9800;color:white}.btn-dark{background:#333;color:white}.btn-red{background:#e74c3c;color:white}.btn-grey{background:#eee}.btn-blue{background:#007bff;color:white}
-.ep,.demande{border:1px solid #eee;padding:12px;border-radius:10px;margin:10px 0}
-small{color:#666}
-.badge{display:inline-block;background:#e8f5e9;color:#0a7a42;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
-.paybox{display:none;background:#fff3cd;padding:15px;border-radius:12px;border:1px solid #ff9800;margin:10px 0}
-a.link{word-break:break-all;font-size:12px;color:#007bff}
-</style>
-</head>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Epreuve229</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><h1>📚 EPREUVE229</h1><p>Toutes les épreuves du Bénin - Élèves & Étudiants</p></header>
-<div class="wrap">
-<div class="card" id="card-compte">
-<h2>👤 Mon Compte</h2>
-<div id="zone-non-connecte">
-<input id="c-nom" placeholder="Ton nom complet">
-<input id="c-tel" placeholder="Ton numéro de téléphone ex: 0152021443">
-<input id="c-mdp" type="password" placeholder="Crée un mot de passe">
-<button class="btn-blue" onclick="creerCompte()">✅ CRÉER MON COMPTE</button>
-<button class="btn-green" onclick="seConnecter()">🔓 SE CONNECTER</button>
-<p id="msg-compte"></p>
-</div>
-<div id="zone-connecte" style="display:none">
-<p>Bonjour <b id="nom-connecte"></b> 👋<br><small id="tel-connecte"></small></p>
-<button class="btn-red" onclick="seDeconnecter()">🚪 SORTIR / DÉCONNEXION</button>
-</div>
-</div>
-<div class="card">
-<h2>🔓 Débloquer mes épreuves</h2>
-<p style="font-size:13px">Entre ton code reçu sur WhatsApp après paiement. Ex: EP2291234</p>
-<input id="code" placeholder="Ton code ex: EP2291234">
-<button class="btn-green" onclick="verifier()">DÉBLOQUER</button>
-<p id="msg-code"></p>
-<button class="btn-orange" onclick="document.getElementById('pay').style.display='block'">❓ COMMENT PAYER ? CLIQUE ICI</button>
-<div id="pay" class="paybox">
-<h3>📱 COMMENT PAYER 1000F ?</h3>
-<p><b>MTN :</b> Tape <b>*880#</b> → Transfert → <b>0152021443</b> → 1000<br>Nom : <b>KAYODÉ FRUCTUEUX DJIGUI</b></p>
-<p><b>MOOV :</b> Tape <b>*855#</b> → Transfert → <b>0158365345</b> → 1000<br>Nom : <b>Séraphine Acakpo</b></p>
-<p>Après paiement, remplis le formulaire en bas, tu reçois ton code sur WhatsApp.</p>
-<button class="btn-dark" onclick="document.getElementById('pay').style.display='none'">Fermer</button>
-</div>
-</div>
-<div class="card">
-<h2>🔍 Rechercher une épreuve</h2>
-<label>Tu es :</label>
-<select id="type" onchange="majClasse()"><option value="Eleve">Élève</option><option value="Etudiant">Étudiant</option></select>
-<label>Classe / Niveau :</label>
-<select id="classe"></select>
-<div id="bloc-filiere" style="display:none"><label>Filière :</label><select id="filiere"></select></div>
-<input id="recherche" placeholder="Rechercher : Maths, BAC 2024...">
-<button class="btn-green" onclick="charger()">🔍 RECHERCHER</button>
-</div>
-<div class="card"><h2>📚 Résultats</h2><div id="liste"><p>Choisis ta classe et clique RECHERCHER.</p></div></div>
-<div class="card">
-<h2>💰 Je veux m'abonner - 1000F</h2>
-<input id="nom" placeholder="Nom">
-<input id="prenom" placeholder="Prénom">
-<input id="tel" placeholder="Ton numéro de téléphone">
-<input id="num" placeholder="Numéro qui a payé">
-<input id="ref" placeholder="Référence du paiement">
-<button class="btn-orange" onclick="demander()">📩 ENVOYER MA DEMANDE</button>
-<p id="msg-dem"></p>
-</div>
-<div class="card" style="text-align:center;background:#f9f9f9">
-<button class="btn-dark" onclick="document.getElementById('admin-login').style.display='block'">🔐 ADMIN</button>
-<div id="admin-login" style="display:none">
-<input id="mdp" type="password" placeholder="Mot de passe admin">
-<button class="btn-green" onclick="loginAdmin()">ENTRER ADMIN</button>
-<p id="err" style="color:red"></p>
-</div>
-</div>
-<div id="panel-admin" style="display:none">
-<div class="card"><h2>➕ Ajouter une épreuve (Admin)</h2>
-<input id="titre" placeholder="Titre ex: BAC 2024 - Maths Tle D">
-<label>Tu es :</label>
-<select id="typeA" onchange="majClasseAdmin()"><option value="Eleve">Élève</option><option value="Etudiant">Étudiant</option></select>
-<label>Classe / Niveau :</label><select id="classeA"></select>
-<div id="bloc-filiere-admin" style="display:none"><label>Filière :</label><select id="filiereA"></select></div>
-<input id="matiere" placeholder="Matière">
-<input id="annee" placeholder="Année ex: 2024">
-<input id="univ" placeholder="Université (si Étudiant)">
-<input id="lien" placeholder="Colle ton lien Drive normal ici">
-<button class="btn-green" onclick="ajouter()">➕ AJOUTER L'ÉPREUVE</button>
-<p id="msg-add" style="color:green"></p>
-</div>
-<div class="card"><h2>📚 Toutes les épreuves</h2><div id="listeEp"></div></div>
-<div class="card"><h2>💰 Demandes d'abonnement</h2><div id="listeDem"></div><button class="btn-grey" onclick="chargerToutAdmin()">🔄 Actualiser</button></div>
-</div>
-                                                                             </div><script>
-const SUPA_URL="https://ezdfhzfnousciiuzkaoe.supabase.co";
-const SUPA_KEY="sb_publishable_daq25nFGUrld9QZXT3oPEw__zPl5VSE";
-const supa=supabase.createClient(SUPA_URL,SUPA_KEY);
-let classesEleve=["6ème","5ème","4ème","3ème","2nde A","2nde C","2nde D","1ère A1","1ère A2","1ère B","1ère C","1ère D","Tle A1","Tle A2","Tle B","Tle C","Tle D","Tle E","Tle F1","Tle F2","Tle F3","Tle F4","Tle G1","Tle G2","Tle G3"];
-let classesEtudiant=["Licence 1","Licence 2","Licence 3","Master 1","Master 2","Doctorat"];
-const FILIERES=["Toutes Filières","Droit Privé","Droit Public","Sciences Politiques","Sciences Economiques","Gestion des Entreprises","Comptabilité Finance","Banque Finance Assurance","Marketing Communication","Gestion des Ressources Humaines","Gestion de Projets","Logistique Transport","Lettres Modernes","Linguistique","Anglais","Allemand","Espagnol","Histoire","Géographie","Sociologie","Psychologie","Philosophie","Sciences de l'Education","Mathématiques","Physique Chimie","Sciences de la Vie","Biochimie","Informatique","Statistiques","Médecine Générale","Pharmacie","Sciences Infirmières","Sage-Femme","Santé Publique","Nutrition","Analyse Biomédicale","Agronomie","Production Végétale","Production Animale","Aquaculture","Agrobusiness","Génie Rural","Environnement","Génie Civil","Génie Electrique","Génie Mécanique","Génie Informatique","Télécommunications","Architecture","Energie Renouvelable","Journalisme","Communication","Arts Plastiques","Tourisme Hôtellerie","Administration Générale","Administration des Finances","Education Physique et Sportive","Commerce International","Entrepreneuriat","Autres"];
-let debloque=false;
-function majClasse(){
-let t=document.getElementById('type').value;
-let liste=t==="Eleve"?classesEleve:classesEtudiant;
-document.getElementById('classe').innerHTML=liste.map(c=>'<option>'+c+'</option>').join('');
-if(t==="Etudiant"){document.getElementById('bloc-filiere').style.display='block';document.getElementById('filiere').innerHTML=FILIERES.map(f=>'<option>'+f+'</option>').join('');}
-else{document.getElementById('bloc-filiere').style.display='none';}
-}
-function majClasseAdmin(){
-let t=document.getElementById('typeA').value;
-let liste=t==="Eleve"?classesEleve:classesEtudiant;
-document.getElementById('classeA').innerHTML=liste.map(c=>'<option>'+c+'</option>').join('');
-if(t==="Etudiant"){document.getElementById('bloc-filiere-admin').style.display='block';document.getElementById('filiereA').innerHTML=FILIERES.map(f=>'<option>'+f+'</option>').join('');}
-else{document.getElementById('bloc-filiere-admin').style.display='none';}
-}
-majClasse();
-function afficherCompte(){
-let c=JSON.parse(localStorage.getItem('ep229_compte')||'null');
-if(c){document.getElementById('zone-non-connecte').style.display='none';document.getElementById('zone-connecte').style.display='block';document.getElementById('nom-connecte').innerText=c.nom;document.getElementById('tel-connecte').innerText=c.tel;}
-else{document.getElementById('zone-non-connecte').style.display='block';document.getElementById('zone-connecte').style.display='none';}
-}
-afficherCompte();
- async function creerCompte(){
-let nom=document.getElementById('c-nom').value.trim();
-let tel=document.getElementById('c-tel').value.trim().replace(/[\s\-\+]/g,'');
-let mdp=document.getElementById('c-mdp').value.trim();
+<header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='admin-login.html'">Admin</button></header>
+<div class="hero"><h1>Epreuve229</h1><p>Bienvenue dans le monde des épreuves 🇧🇯</p><p>BEPC, BAC, Concours, Université</p>
+<div class="prix-box"><h2>Abonnement 3 Mois : 1000F</h2><p>Débloque tout avec ton code personnel</p></div>
+<button class="btn-vert" onclick="location.href='inscription.html'">S'inscrire</button>
+<button class="btn-blanc" onclick="location.href='connexion.html'">Se connecter - J'ai déjà un compte</button>
+<button class="btn-blanc" onclick="location.href='deblocage.html'">🔓 Débloquer mes épreuves avec mon code</button></div>
 
-// Nettoyage numéro Bénin
-if(tel.startsWith('229')) tel=tel.slice(3);
-if(tel.length===8) tel='01'+tel; // ancien format 8 chiffres -> on met 01 devant
-
-if(!nom){alert('Mets ton nom');return;}
-if(!/^01[0-9]{8}$/.test(tel)){
-  document.getElementById('msg-compte').innerHTML='<span style="color:red">❌ Numéro invalide. Mets un numéro Bénin : 10 chiffres qui commence par 01, ex: 0152021443</span>';
-  return;
+<div class="box"><h2>🔍 Rechercher les épreuves</h2>
+<input id="recherche" placeholder="Ex: Maths BAC, Droit UAC..." oninput="afficher()">
+<select id="qui" onchange="changerTri()"><option value="tout">Tout le monde</option><option value="eleve">Je suis Élève</option><option value="etudiant">Je suis Étudiant</option></select>
+<select id="cat" onchange="afficher()"><option value="tout">Toutes catégories</option><option>BEPC</option><option>BAC</option><option>Université</option><option>Concours</option></select>
+<div id="tri-eleve"><select id="classeF" onchange="afficher()"><option value="tout">Toutes classes</option><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde</option><option>1ère</option><option>Tle A</option><option>Tle C</option><option>Tle D</option></select></div>
+<div id="tri-etud" style="display:none">
+<select id="etabF" onchange="afficher()"><option value="tout">Tous établissements</option><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
+<select id="niveauF" onchange="afficher()"><option value="tout">Tous niveaux</option><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option></select>
+<select id="filiereF" onchange="afficher()"><option value="tout">Toutes filières</option><option>Droit</option><option>Anglais</option><option>Maths</option><option>Physique</option><option>Économie</option><option>Médecine</option><option>Informatique</option><option>Lettres</option><option>Gestion</option><option>Sociologie</option><option>Géographie</option></select>
+</div></div>
+<div id="liste"></div>
+<p class="center"><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></p>
+<script>
+let defaut=[
+{titre:'BAC 2024 - Maths Série C',cat:'BAC',type:'eleve',classe:'Tle C',fichier:'#'},
+{titre:'BEPC 2024 - Maths',cat:'BEPC',type:'eleve',classe:'3ème',fichier:'#'},
+{titre:'Examen UAC - Droit L1',cat:'Université',type:'etudiant',etab:'UAC',niveau:'L1',filiere:'Droit',fichier:'#'},
+{titre:'Examen UP - Maths L2',cat:'Université',type:'etudiant',etab:'UP',niveau:'L2',filiere:'Maths',fichier:'#'},
+{titre:'Examen UNSTIM - Physique L1',cat:'Université',type:'etudiant',etab:'UNSTIM',niveau:'L1',filiere:'Physique',fichier:'#'},
+{titre:'Concours ENS - Maths',cat:'Concours',type:'eleve',classe:'Tle C',fichier:'#'}];
+let epreuves=JSON.parse(localStorage.getItem('epreuves229')||JSON.stringify(defaut));
+let cur=JSON.parse(localStorage.getItem('current229')||'null');
+let debloque=cur && cur.debloque==true;
+function changerTri(){let q=document.getElementById('qui').value;document.getElementById('tri-eleve').style.display=(q=='eleve'||q=='tout')?'block':'none';document.getElementById('tri-etud').style.display=(q=='etudiant'||q=='tout')?'block':'none';afficher();}
+function afficher(){
+let r=document.getElementById('recherche').value.toLowerCase();let cat=document.getElementById('cat').value;let q=document.getElementById('qui').value;
+let classe=document.getElementById('classeF').value;let etab=document.getElementById('etabF').value;let niv=document.getElementById('niveauF').value;let fil=document.getElementById('filiereF').value;
+let zone=document.getElementById('liste');zone.innerHTML='';
+epreuves.filter(e=>{
+if(q!='tout' && e.type!=q) return false;
+if(cat!='tout' && e.cat!=cat) return false;
+if(!e.titre.toLowerCase().includes(r)) return false;
+if(e.type=='eleve' && q=='eleve' && classe!='tout' && e.classe!=classe) return false;
+if(e.type=='etudiant' && q=='etudiant'){
+if(etab!='tout' && e.etab!=etab) return false;
+if(niv!='tout' && e.niveau!=niv) return false;
+if(fil!='tout' && e.filiere!=fil) return false;
 }
-if(!/^[0-9]{4}$/.test(mdp)){
-  document.getElementById('msg-compte').innerHTML='<span style="color:red">❌ Mot de passe invalide. Mets exactement 4 chiffres, ex: 1234</span>';
-  return;
-}
-
-let {data:ex}=await supa.from('comptes').select('*').eq('tel',tel);
-if(ex&&ex.length>0){document.getElementById('msg-compte').innerHTML='<span style="color:red">Ce numéro a déjà un compte. Clique sur SE CONNECTER.</span>';return;}
-let {error}=await supa.from('comptes').insert([{nom:nom,tel:tel,mdp:mdp}]);
-if(error){document.getElementById('msg-compte').innerHTML='<span style="color:red">Erreur: '+error.message+'</span>';return;}
-localStorage.setItem('ep229_compte',JSON.stringify({nom:nom,tel:tel}));
-afficherCompte();document.getElementById('msg-compte').innerHTML='<span style="color:green">✅ Compte créé ! Bienvenue '+nom+'</span>';
-  }
-async function seConnecter(){
-let tel=document.getElementById('c-tel').value.trim().replace(/[\s\-\+]/g,'');
-let mdp=document.getElementById('c-mdp').value.trim();
-if(tel.startsWith('229')) tel=tel.slice(3);
-if(tel.length===8) tel='01'+tel;
-if(!/^[0-9]{4}$/.test(mdp)){alert('Mot de passe = exactement 4 chiffres');return;}
-let {data,error}=await supa.from('comptes').select('*').eq('tel',tel).eq('mdp',mdp);
-if(error||!data||data.length===0){document.getElementById('msg-compte').innerHTML='<span style="color:red">❌ Numéro ou mot de passe incorrect.</span>';return;}
-localStorage.setItem('ep229_compte',JSON.stringify({nom:data[0].nom,tel:data[0].tel}));
-afficherCompte();
-  }
-function seDeconnecter(){
-localStorage.removeItem('ep229_compte');
-afficherCompte();document.getElementById('msg-compte').innerHTML='Tu es déconnecté. À bientôt 👋';
-}
-async function verifier(){
-let code=document.getElementById('code').value.trim().toUpperCase();
-if(!code){alert('Mets ton code');return;}
-let telPart=code.replace('EP229','');
-let {data}=await supa.from('validations').select('*').eq('valide',true);
-let ok=(data||[]).some(v=>v.tel.slice(-4)===telPart);
-if(ok){debloque=true;document.getElementById('msg-code').innerHTML='<span style="color:green">✅ Code validé ! Tu peux télécharger.</span>';charger();}
-else{document.getElementById('msg-code').innerHTML='<span style="color:red">❌ Code invalide ou pas encore validé.</span>';}
-}
-async function charger(){
-let type=document.getElementById('type').value;
-let classe=document.getElementById('classe').value;
-let filiere=document.getElementById('filiere')?document.getElementById('filiere').value:"Toutes Filières";
-let rech=document.getElementById('recherche').value.trim().toLowerCase();
-let {data,error}=await supa.from('epreuves').select('*').eq('type',type).eq('classe',classe).order('id',{ascending:false});
-if(error){document.getElementById('liste').innerHTML='Erreur: '+error.message;return;}
-let fil=(data||[]).filter(e=>{
-if(rech && !((e.titre||'').toLowerCase().includes(rech)||(e.matiere||'').toLowerCase().includes(rech))) return false;
-if(type==="Etudiant"&&filiere&&filiere!=="Toutes Filières"){let f=(e.filiere||'').toLowerCase();if(f&&f!==filiere.toLowerCase()) return false;}
 return true;
-});
-if(fil.length===0){document.getElementById('liste').innerHTML='<p>Aucune épreuve pour '+classe+' pour le moment.</p>';return;}
-document.getElementById('liste').innerHTML=fil.map(e=>{
-let btn=debloque?'<a href="'+(e.lien||'#')+'" target="_blank" style="display:block;text-align:center;background:#0a7a42;color:white;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px">⬇️ TÉLÉCHARGER PDF</a>':'<button class="btn-orange" onclick="alert(\'Paie 1000F d’abord, puis entre ton code.\')">🔒 TÉLÉCHARGER - 1000F</button>';
-return '<div class="ep"><span class="badge">'+e.classe+'</span> '+(e.filiere?'<span class="badge" style="background:#fff3cd;color:#333">'+e.filiere+'</span>':'')+' <b>'+e.titre+'</b><br><small>'+(e.matiere||'')+' • '+(e.annee||'')+' • '+(e.univ||'')+'</small>'+btn+'</div>';
-}).join('');
+}).forEach(e=>{
+let detail=e.type=='eleve'?e.classe:(e.etab+' - '+e.niveau+' - '+e.filiere);
+let btn=debloque?`<a href="${e.fichier}" download><button class="btn-vert">⬇ Télécharger PDF</button></a>`:`<button class="btn-vert" onclick="location.href='inscription.html'">🔒 S'inscrire + S'abonner 1000F pour télécharger</button>`;
+zone.innerHTML+=`<div class="carte"><span class="badge">${e.cat} - ${detail}</span><h3>${e.titre}</h3><p>${e.type=='eleve'?'Pour Élève':'Pour Étudiant'}</p>${btn}</div>`;});
+if(zone.innerHTML=='')zone.innerHTML='<p class="center">Aucune épreuve pour ce tri. Essaie un autre filtre.</p>';
 }
-async function demander(){
-let nom=document.getElementById('nom').value.trim();
-let prenom=document.getElementById('prenom').value.trim();
-let tel=document.getElementById('tel').value.trim();
-let num=document.getElementById('num').value.trim();
-let ref=document.getElementById('ref').value.trim();
-if(!nom||!prenom||!tel||!num||!ref){alert('Remplis tous les champs');return;}
-let {error}=await supa.from('demandes').insert([{nom:nom,prenom:prenom,tel:tel,num:num,ref:ref}]);
-if(error){document.getElementById('msg-dem').innerHTML='<span style="color:red">Erreur: '+error.message+'</span>';return;}
-document.getElementById('msg-dem').innerHTML='<span style="color:green">✅ Demande envoyée ! Ton code arrive sur WhatsApp. Ton futur code sera EP229'+num.slice(-4)+'</span>';
-document.getElementById('nom').value='';document.getElementById('prenom').value='';document.getElementById('tel').value='';document.getElementById('num').value='';document.getElementById('ref').value='';
-}
-function loginAdmin(){
-if(document.getElementById('mdp').value==='DJIGUI229'){document.getElementById('panel-admin').style.display='block';document.getElementById('admin-login').style.display='none';majClasseAdmin();chargerToutAdmin();alert('Bienvenue Admin ✅');}
-else{document.getElementById('err').innerText='Mot de passe incorrect';}
-}
-async function chargerToutAdmin(){chargerEp();chargerDemandes();}
-function convertirLienDrive(lien){
-lien=lien.trim();if(!lien) return "";
-let m=lien.match(/\/file\/d\/([^\/\?]+)/);
-if(m) return "https://drive.google.com/uc?export=download&id="+m[1];
-let m2=lien.match(/[?&]id=([^&]+)/);
-if(m2) return "https://drive.google.com/uc?export=download&id="+m2[1];
-if(lien.includes("uc?export=download")) return lien;
-return lien;
-}
-async function chargerEp(){
-let {data,error}=await supa.from('epreuves').select('*').order('id',{ascending:false});
-if(error){document.getElementById('listeEp').innerHTML='Erreur: '+error.message;return;}
-document.getElementById('listeEp').innerHTML=(data||[]).map(e=>{
-let lienBtn=e.lien?'<br><a class="link" href="'+e.lien+'" target="_blank">📄 Tester le téléchargement</a> ✅':'<br><span style="color:red">⚠️ PAS DE LIEN</span>';
-return '<div class="ep"><b>'+e.titre+'</b><br><small>'+e.type+' • '+e.classe+' • '+(e.filiere||'')+' • '+(e.matiere||'')+' • '+(e.annee||'')+'</small>'+lienBtn+'<br><button class="btn-red" onclick="supprimerEp('+e.id+')">🗑️ SUPPRIMER</button></div>';
-}).join('')||'<p>Aucune épreuve.</p>';
-}
-async function ajouter(){
-let titre=document.getElementById('titre').value.trim();
-let lienBrut=document.getElementById('lien').value.trim();
-if(!titre){alert('Mets le titre');return;}
-if(!lienBrut){if(!confirm('Pas de lien ! Continuer ?')) return;}
-let lien=convertirLienDrive(lienBrut);
-let filiere=document.getElementById('typeA').value==="Etudiant"?document.getElementById('filiereA').value:"";
-let {error}=await supa.from('epreuves').insert([{titre:titre,type:document.getElementById('typeA').value,classe:document.getElementById('classeA').value,filiere:filiere,matiere:document.getElementById('matiere').value.trim(),annee:document.getElementById('annee').value.trim(),univ:document.getElementById('univ').value.trim(),lien:lien}]);
-if(error){alert('Erreur: '+error.message);return;}
-document.getElementById('msg-add').innerText='✅ Épreuve ajoutée : '+titre;
-document.getElementById('titre').value='';document.getElementById('matiere').value='';document.getElementById('annee').value='';document.getElementById('univ').value='';document.getElementById('lien').value='';
-chargerEp();
-}
-async function supprimerEp(id){if(!confirm('Supprimer cette épreuve ?'))return;await supa.from('epreuves').delete().eq('id',id);chargerEp();}
-async function chargerDemandes(){
-let {data}=await supa.from('demandes').select('*').order('created_at',{ascending:false});
-let {data:vals}=await supa.from('validations').select('*');
-let valMap={};(vals||[]).forEach(v=>valMap[v.tel]=v.valide);
-let html='';
-(data||[]).forEach(d=>{
-let code="EP229"+d.num.slice(-4);
-let deja=valMap[d.tel];
-html+='<div class="demande"><b>'+d.nom+' '+d.prenom+'</b><br>Compte: '+d.tel+'<br>Numéro qui a payé: '+d.num+'<br>Réf: '+d.ref+'<br><b>Son code: '+code+'</b><br>'+(deja?'<p style="color:green">✅ DÉJÀ VALIDÉ</p>':'<button class="btn-green" onclick="valider(\''+d.tel+'\',\''+code+'\',\''+d.prenom+'\',\''+d.num+'\')">✅ VALIDER</button>')+'</div>';
-});
-document.getElementById('listeDem').innerHTML=html||'<p>Aucune demande.</p>';
-}
-async function valider(tel,code,prenom,num){
-await supa.from('validations').upsert({tel:tel,valide:true});
-let msg="Salut "+prenom+", ton paiement Epreuve229 est validé ✅\nTon code personnel est : "+code+"\nEntre-le sur le site pour débloquer tes épreuves.";
-window.open("https://wa.me/229"+num+"?text="+encodeURIComponent(msg),"_blank");
-chargerDemandes();
-alert("Validé ! Code : "+code);
-}
-</script>
-</body>
-</html>
+changerTri();
+</script></body></html>
