@@ -60,7 +60,7 @@ let demandes=JSON.parse(localStorage.getItem('demandes229')||'[]');
 demandes.push({identifiant:cur.identifiant,prenom:cur.prenom,nom:cur.nom,contact:cur.contact,type:cur.type,etab:cur.etab||'',niveau:cur.niveau||'',filiere:cur.filiere||cur.classe||'',nomPay:nom,reseau:reseau,date:new Date().toLocaleString()});
 localStorage.setItem('demandes229',JSON.stringify(demandes));
 let msg=encodeURIComponent('Bonjour, j’ai payé 1000F pour Epreuve229 via '+reseau+'. Nom paiement: '+nom+' | Prénom: '+cur.prenom+' | Nom: '+cur.nom+' | Compte: '+cur.identifiant+' | Type: '+cur.type+' - Donnez-moi mon code de déblocage svp');
-window.open('https://wa.me/229152021443?text='+msg,'_blank');
+window.open('https://wa.me/2290158365345?text='+msg,'_blank');
 alert('Demande envoyée ! Attends ton code de déblocage sur WhatsApp, puis va sur Déblocage.');
 location.href='deblocage.html';
 }
