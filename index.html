@@ -1,143 +1,81 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Epreuve229 - Épreuves Bénin</title><link rel="stylesheet" href="style.css"><style>
-.hero{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;padding:25px 20px;border-radius:20px;text-align:center;box-shadow:0 10px 25px rgba(37,99,235,0.3)}
-.hero h1{font-size:28px;margin:0 0 8px 0;line-height:1.2}
-.hero p{font-size:14px;opacity:0.9;margin:0}
-.recherche-box{display:flex;gap:8px;margin-top:18px;background:white;padding:6px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
-.recherche-box input{flex:1;border:none;outline:none;padding:12px;font-size:15px;border-radius:10px}
-.btn-recherche{background:#2563eb;color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
-.chip{display:inline-block;padding:9px 14px;margin:4px;border-radius:20px;background:#eef2f7;font-size:13px;cursor:pointer;border:1px solid #ddd;font-weight:600}
-.chip.active{background:#2563eb;color:white;border-color:#2563eb}
-.btn-joli{width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-bleu-degrade{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white}
-.btn-vert-degrade{background:linear-gradient(135deg,#059669,#10b981);color:white}
-.btn-orange-degrade{background:linear-gradient(135deg,#f59e0b,#f97316);color:white}
-.btn-rouge-clair{background:#fee2e2;color:#991b1b;box-shadow:none}
-.btn-admin{background:#1f2937;color:white;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px}
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Epreuve229 - Épreuves du Bénin</title><link rel="stylesheet" href="style.css"><style>
+.hero{text-align:center;padding:20px 10px}
+.hero h1{font-size:28px;line-height:1.2}
+.hero p{color:#666;font-size:15px}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin:5px 0}
+.btn-joli{width:100%;padding:15px;margin-top:10px;border:none;border-radius:15px;font-size:16px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-bleu-degrade{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;box-shadow:0 8px 20px rgba(37,99,235,0.35)}
+.btn-orange-degrade{background:linear-gradient(135deg,#f59e0b,#f97316);color:white;box-shadow:0 8px 20px rgba(245,158,11,0.35)}
+.btn-vert-degrade{background:linear-gradient(135deg,#059669,#10b981);color:white;box-shadow:0 8px 20px rgba(5,150,105,0.35)}
+.btn-gris-clair{background:#f1f5f9;color:#333}
+.card-mini{background:white;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,0.05);text-align:center}
+.card-mini b{font-size:15px}
+.card-mini p{font-size:13px;color:#666;margin:5px 0}
 </style></head>
-<body>
-<header><div class="logo">📚 Epreuve229</div>
-<div style="display:flex;gap:5px;flex-wrap:wrap">
-<button class="btn-admin" onclick="location.href='admin-login.html'">⚙️ Admin</button>
-<button id="btnEpreuvesTop" class="btn-gris2" onclick="location.href='epreuves.html'" style="display:none;background:#2563eb;color:white">📚 Voir les épreuves</button>
-<button id="btnDeco" class="btn-gris2" onclick="seDeconnecter()" style="display:none;background:#fee2e2;color:#991b1b">🚪 Déconnexion</button>
-</div></header>
+<body><header><div class="logo">📚 Epreuve229</div><div style="display:flex;gap:8px"><button class="btn-gris2" onclick="location.href='admin.html'">Admin</button><button class="btn-gris2" id="btnCompte" onclick="location.href='connexion.html'">Se connecter</button></div></header>
 
-<div class="box" style="padding:0;background:transparent;box-shadow:none">
 <div class="hero">
-<div style="font-size:40px">📚</div>
-<h1>Epreuve229</h1>
-<p id="texteBienvenue">Bienvenue sur Epreuve229<br>Toutes les épreuves du Bénin au même endroit</p>
-<div class="recherche-box">
-<input id="rechercheAccueil" placeholder="🔍 Recherche une épreuve... ex: Maths Tle C, Droit L1...">
-<button class="btn-recherche" onclick="rechercher()">Rechercher</button>
-</div>
-</div>
+<div class="badge">🇧🇯 100% BÉNIN - COLLÈGE & UNIVERSITÉ</div>
+<h1>📚 Toutes les épreuves du Bénin, en un seul endroit</h1>
+<p>Épreuves, corrections, devoirs, examens. Télécharge en PDF et révise partout, même sans internet.</p>
 </div>
 
-<div id="zoneConnecte" class="box" style="display:none;text-align:center">
-<h2 id="bonjourUser" style="margin:0">👋 Bonjour !</h2>
-<p id="statutUser" style="color:#666;font-size:14px"></p>
-<div style="display:flex;gap:10px;margin-top:15px">
-<button class="btn-joli btn-bleu-degrade" onclick="location.href='epreuves.html'" style="flex:1">📚 Voir les épreuves</button>
-<button class="btn-joli btn-orange-degrade" onclick="location.href='abonnement.html'" style="flex:1">💰 S'abonner - 1000F / 3 mois</button>
-</div>
-<button class="btn-joli btn-rouge-clair" onclick="seDeconnecter()" style="margin-top:10px">🚪 Se déconnecter</button>
-</div>
-
-<div id="zoneVisiteur" class="box" style="text-align:center">
-<h2>🚀 Commence ici</h2>
-<p style="color:#666;font-size:14px">Inscris-toi d'abord, après tu pourras t'abonner</p>
-<div style="display:flex;gap:10px;margin-top:15px">
-<button class="btn-joli btn-bleu-degrade" onclick="location.href='inscription.html'" style="flex:1">✨ Créer un compte</button>
-<button class="btn-joli btn-vert-degrade" onclick="location.href='connexion.html'" style="flex:1">🔓 Se connecter</button>
-</div>
+<!-- SI PAS CONNECTÉ -->
+<div class="box" id="boxPasConnecte">
+<h3 style="text-align:center">👋 Bienvenue ! Commence ici :</h3>
+<button class="btn-joli btn-bleu-degrade" onclick="location.href='inscription.html'">✨ Créer mon compte gratuit</button>
+<button class="btn-joli btn-gris-clair" onclick="location.href='connexion.html'">🔓 J'ai déjà un compte - Se connecter</button>
+<button class="btn-joli btn-orange-degrade" onclick="location.href='epreuves.html'">📚 Voir les épreuves</button>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:10px">1. Tu t'inscris avec TON numéro WhatsApp à TOI<br>2. Tu t'abonnes - 1000F / 3 mois<br>3. Tu reçois ton code sur TON WhatsApp<br>4. Tu mets ton code pour débloquer et tu télécharges</p>
 </div>
 
-<div class="box"><h2>🔍 Triage - Trouve vite ton épreuve</h2>
-<p style="color:#666;font-size:14px">Choisis ton type :</p>
-<div style="text-align:center">
-<span class="chip active" id="chipEleve" onclick="choisirTri('eleve')">🎓 Élève</span>
-<span class="chip" id="chipEtud" onclick="choisirTri('etudiant')">🎓 Étudiant</span>
-</div>
-<div id="triEleve" style="margin-top:12px">
-<label>🎓 Ta classe</label>
-<select id="triClasse" onchange="allerEpreuves()"><option value="">-- Choisis ta classe --</option><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select>
-</div>
-<div id="triEtud" style="display:none;margin-top:12px">
-<label>🏫 Ton établissement</label>
-<select id="triEtab"><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
-<label>📚 Ton niveau</label>
-<select id="triNiveau"><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option><option>Doctorat 1</option><option>Doctorat 2</option><option>Doctorat 3</option></select>
-<label>🎯 Ta filière</label>
-<select id="triFiliere"><option>Droit</option><option>Médecine</option><option>Économie</option><option>Gestion</option><option>Comptabilité</option><option>Informatique</option><option>Anglais</option><option>Lettres</option><option>Autres</option></select>
-<button class="btn-joli btn-bleu-degrade" onclick="allerEpreuves()" style="margin-top:10px">🔍 Voir les épreuves →</button>
-</div>
+<!-- SI CONNECTÉ -->
+<div class="box" id="boxConnecte" style="display:none">
+<h3 id="bonjourAccueil">👋 Bonjour !</h3>
+<p id="statutAccueil" style="font-size:14px;color:#666"></p>
+<button class="btn-joli btn-bleu-degrade" onclick="location.href='epreuves.html'">📚 Voir les épreuves</button>
+<button class="btn-joli btn-orange-degrade" onclick="location.href='abonnement.html'">💰 S'abonner - 1000F / 3 mois</button>
+<button class="btn-joli btn-vert-degrade" onclick="location.href='debloquer.html'">🔓 Mettre mon code pour débloquer</button>
+<button class="btn-joli btn-gris-clair" onclick="seDeconnecter()">🚪 Se déconnecter</button>
 </div>
 
-<div class="box"><h2>🎓 Pour Élèves - Par Classe</h2>
-<p style="color:#666;font-size:14px">6ème à Tle - Toutes les séries A, B, C, D, E, F, G, T</p>
-<button class="btn-joli btn-bleu-degrade" onclick="location.href='epreuves.html'">Voir les épreuves Élèves →</button></div>
-
-<div class="box"><h2>🎓 Pour Étudiants - Par Université</h2>
-<p style="color:#666;font-size:14px">UAC - UP - UNA - UNSTIM<br>L1, L2, L3, Master, Doctorat - Toutes filières : Droit, Médecine, Économie, Gestion, Informatique...</p>
-<button class="btn-joli btn-vert-degrade" onclick="location.href='epreuves.html'">Voir les épreuves Étudiants →</button></div>
-
-<div class="box"><h2>📂 Catégories</h2>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<span class="chip" onclick="location.href='epreuves.html'">📝 Devoirs</span>
-<span class="chip" onclick="location.href='epreuves.html'">📚 Examen</span>
-<span class="chip" onclick="location.href='epreuves.html'">🎓 BEPC</span>
-<span class="chip" onclick="location.href='epreuves.html'">🎓 BAC</span>
-<span class="chip" onclick="location.href='epreuves.html'">🏆 Concours</span>
-</div></div>
-
-<div id="boxBas" class="box" style="text-align:center;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white">
-<h2 id="titreBas" style="color:white">✨ Crée ton compte d'abord</h2>
-<p id="texteBas">Inscris-toi gratuitement, après tu pourras t'abonner à 1000F / 3 mois pour télécharger</p>
-<div style="display:flex;gap:10px;margin-top:15px">
-<button onclick="location.href='inscription.html'" style="flex:1;padding:14px;border:none;border-radius:12px;background:white;color:#2563eb;font-weight:bold;font-size:16px;cursor:pointer">✨ S'inscrire</button>
-<button onclick="location.href='connexion.html'" style="flex:1;padding:14px;border:none;border-radius:12px;background:#10b981;color:white;font-weight:bold;font-size:16px;cursor:pointer">🔓 Se connecter</button>
-</div>
+<div class="box">
+<h3 style="text-align:center">Pourquoi Epreuve229 ?</h3>
+<div class="card-mini"><b>📚 +500 Épreuves</b><p>BEPC, BAC, Devoirs, Examens universitaires - UAC, UP, UNA, UNSTIM</p></div>
+<div class="card-mini"><b>⚡ Téléchargement rapide</b><p>PDF en 1 clic, même avec une petite connexion</p></div>
+<div class="card-mini"><b>💰 1000F seulement / 3 mois</b><p>Moins cher qu'une photocopie par jour. Paiement Moov & MTN</p></div>
+<div class="card-mini"><b>📱 100% sur ton téléphone</b><p>Pas besoin d'ordinateur. Tout marche sur WhatsApp et sur ton téléphone</p></div>
 </div>
 
-<div class="box" style="text-align:center"><p style="color:#888;font-size:13px">Epreuve229 - Bénin</p></div>
+<div class="box" style="text-align:center">
+<h3>💰 Comment ça marche ?</h3>
+<p style="font-size:14px;line-height:1.6">
+<b>1.</b> Tu t'inscris avec <b>TON</b> numéro WhatsApp à TOI<br>
+<b>2.</b> Tu paies 1000F sur <b>Moov 0158365345</b> ou <b>MTN 052021443</b><br>
+<b>3.</b> Tu reçois ton code sur <b>TON</b> WhatsApp<br>
+<b>4.</b> Tu vas sur <b>Débloquer</b>, tu mets ton code, et tu télécharges ✅
+</p>
+<button class="btn-joli btn-orange-degrade" onclick="location.href='abonnement.html'">💰 S'abonner maintenant</button>
+</div>
 
 <script>
-let triActuel='eleve';
-function choisirTri(t){triActuel=t;
-document.getElementById('chipEleve').className=t=='eleve'?'chip active':'chip';
-document.getElementById('chipEtud').className=t=='etudiant'?'chip active':'chip';
-document.getElementById('triEleve').style.display=t=='eleve'?'block':'none';
-document.getElementById('triEtud').style.display=t=='etudiant'?'block':'none';
-}
-function allerEpreuves(){location.href='epreuves.html';}
-function rechercher(){
-let q=document.getElementById('rechercheAccueil').value.trim();
-if(!q){alert('Écris ce que tu cherches, ex: Maths Tle C');return;}
-localStorage.setItem('recherche229',q);
-location.href='epreuves.html';
+let u = JSON.parse(localStorage.getItem('current229')||'null');
+if(u){
+document.getElementById('boxPasConnecte').style.display='none';
+document.getElementById('boxConnecte').style.display='block';
+document.getElementById('btnCompte').innerHTML='👤 '+u.prenom;
+document.getElementById('bonjourAccueil').innerHTML='👋 Bonjour '+u.prenom+' '+u.nom+' !';
+let statut = '';
+if(u.debloque){ statut = '✅ <b>Tu es débloqué !</b> Tu peux télécharger toutes les épreuves.'; }
+else if(u.abonne){ statut = '🟡 Tu es abonné mais pas encore débloqué. Clique sur <b>Mettre mon code pour débloquer</b> et mets ton code reçu sur WhatsApp.'; }
+else{ statut = '🔒 Tu n’es pas encore abonné. Clique sur <b>S’abonner</b> pour payer 1000F.'; }
+document.getElementById('statutAccueil').innerHTML=statut;
+}else{
+document.getElementById('boxPasConnecte').style.display='block';
+document.getElementById('boxConnecte').style.display='none';
 }
 function seDeconnecter(){
 localStorage.removeItem('current229');
-alert('Tu es déconnecté !');
-location.href='index.html';
-}
-let u = JSON.parse(localStorage.getItem('current229')||'null');
-if(u){
-document.getElementById('zoneConnecte').style.display='block';
-document.getElementById('zoneVisiteur').style.display='none';
-document.getElementById('btnEpreuvesTop').style.display='block';
-document.getElementById('btnDeco').style.display='block';
-document.getElementById('bonjourUser').innerHTML='👋 Bonjour '+u.prenom+' !';
-document.getElementById('statutUser').innerHTML=u.abonne?(u.debloque?'✅ Tu es abonné + débloqué - Tu peux télécharger':'🔒 Tu es abonné, mets ton code sur Débloquer'):'❌ Tu n’es pas encore abonné';
-document.getElementById('texteBienvenue').innerHTML='Bienvenue '+u.prenom+' 👋<br>Choisis ton épreuve et télécharge';
-document.getElementById('titreBas').innerHTML='💰 Abonnement 1000F / 3 mois';
-document.getElementById('texteBas').innerHTML='Tu as déjà un compte, abonne-toi maintenant pour télécharger';
-document.getElementById('boxBas').innerHTML='<h2 style="color:white">💰 Abonnement 1000F / 3 mois</h2><p>Accès à toutes les épreuves, téléchargement illimité pendant 3 mois</p><button onclick="location.href=\'abonnement.html\'" style="width:100%;padding:14px;border:none;border-radius:12px;background:white;color:#2563eb;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px">S\'abonner maintenant →</button>';
-}else{
-document.getElementById('zoneConnecte').style.display='none';
-document.getElementById('zoneVisiteur').style.display='block';
-document.getElementById('btnEpreuvesTop').style.display='none';
-document.getElementById('btnDeco').style.display='none';
+location.reload();
 }
 </script></body></html>
