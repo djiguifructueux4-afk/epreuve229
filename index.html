@@ -129,27 +129,43 @@ if(c){document.getElementById('zone-non-connecte').style.display='none';document
 else{document.getElementById('zone-non-connecte').style.display='block';document.getElementById('zone-connecte').style.display='none';}
 }
 afficherCompte();
-async function creerCompte(){
+ async function creerCompte(){
 let nom=document.getElementById('c-nom').value.trim();
-let tel=document.getElementById('c-tel').value.trim();
+let tel=document.getElementById('c-tel').value.trim().replace(/[\s\-\+]/g,'');
 let mdp=document.getElementById('c-mdp').value.trim();
-if(!nom||!tel||!mdp){alert('Remplis Nom + Numéro de téléphone + Mot de passe');return;}
+
+// Nettoyage numéro Bénin
+if(tel.startsWith('229')) tel=tel.slice(3);
+if(tel.length===8) tel='01'+tel; // ancien format 8 chiffres -> on met 01 devant
+
+if(!nom){alert('Mets ton nom');return;}
+if(!/^01[0-9]{8}$/.test(tel)){
+  document.getElementById('msg-compte').innerHTML='<span style="color:red">❌ Numéro invalide. Mets un numéro Bénin : 10 chiffres qui commence par 01, ex: 0152021443</span>';
+  return;
+}
+if(!/^[0-9]{4}$/.test(mdp)){
+  document.getElementById('msg-compte').innerHTML='<span style="color:red">❌ Mot de passe invalide. Mets exactement 4 chiffres, ex: 1234</span>';
+  return;
+}
+
 let {data:ex}=await supa.from('comptes').select('*').eq('tel',tel);
 if(ex&&ex.length>0){document.getElementById('msg-compte').innerHTML='<span style="color:red">Ce numéro a déjà un compte. Clique sur SE CONNECTER.</span>';return;}
 let {error}=await supa.from('comptes').insert([{nom:nom,tel:tel,mdp:mdp}]);
-if(error){document.getElementById('msg-compte').innerHTML='<span style="color:red">Erreur: '+error.message+' - Fais le SQL comptes d’abord.</span>';return;}
+if(error){document.getElementById('msg-compte').innerHTML='<span style="color:red">Erreur: '+error.message+'</span>';return;}
 localStorage.setItem('ep229_compte',JSON.stringify({nom:nom,tel:tel}));
 afficherCompte();document.getElementById('msg-compte').innerHTML='<span style="color:green">✅ Compte créé ! Bienvenue '+nom+'</span>';
-}
+  }
 async function seConnecter(){
-let tel=document.getElementById('c-tel').value.trim();
+let tel=document.getElementById('c-tel').value.trim().replace(/[\s\-\+]/g,'');
 let mdp=document.getElementById('c-mdp').value.trim();
-if(!tel||!mdp){alert('Mets ton numéro de téléphone + mot de passe');return;}
+if(tel.startsWith('229')) tel=tel.slice(3);
+if(tel.length===8) tel='01'+tel;
+if(!/^[0-9]{4}$/.test(mdp)){alert('Mot de passe = exactement 4 chiffres');return;}
 let {data,error}=await supa.from('comptes').select('*').eq('tel',tel).eq('mdp',mdp);
 if(error||!data||data.length===0){document.getElementById('msg-compte').innerHTML='<span style="color:red">❌ Numéro ou mot de passe incorrect.</span>';return;}
 localStorage.setItem('ep229_compte',JSON.stringify({nom:data[0].nom,tel:data[0].tel}));
 afficherCompte();
-}
+  }
 function seDeconnecter(){
 localStorage.removeItem('ep229_compte');
 afficherCompte();document.getElementById('msg-compte').innerHTML='Tu es déconnecté. À bientôt 👋';
