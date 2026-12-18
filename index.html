@@ -12,17 +12,16 @@
 .btn-vert-degrade{background:linear-gradient(135deg,#059669,#10b981);color:white}
 .btn-orange-degrade{background:linear-gradient(135deg,#f59e0b,#f97316);color:white}
 .btn-rouge-clair{background:#fee2e2;color:#991b1b;box-shadow:none}
+.btn-admin{background:#1f2937;color:white;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px}
 </style></head>
 <body>
 <header><div class="logo">📚 Epreuve229</div>
 <div style="display:flex;gap:5px;flex-wrap:wrap">
-<button class="btn-gris2" onclick="location.href='inscription.html'">Inscription</button>
-<button class="btn-gris2" onclick="location.href='connexion.html'">Connexion</button>
+<button class="btn-admin" onclick="location.href='admin-login.html'">⚙️ Admin</button>
 <button id="btnEpreuvesTop" class="btn-gris2" onclick="location.href='epreuves.html'" style="display:none;background:#2563eb;color:white">📚 Voir les épreuves</button>
 <button id="btnDeco" class="btn-gris2" onclick="seDeconnecter()" style="display:none;background:#fee2e2;color:#991b1b">🚪 Déconnexion</button>
 </div></header>
 
-<!-- HERO - BIENVENUE + NOM DU SITE + DESIGN -->
 <div class="box" style="padding:0;background:transparent;box-shadow:none">
 <div class="hero">
 <div style="font-size:40px">📚</div>
@@ -35,28 +34,25 @@
 </div>
 </div>
 
-<!-- BOUTONS QUI APPARAISSENT SEULEMENT SI CONNECTÉ -->
 <div id="zoneConnecte" class="box" style="display:none;text-align:center">
 <h2 id="bonjourUser" style="margin:0">👋 Bonjour !</h2>
 <p id="statutUser" style="color:#666;font-size:14px"></p>
 <div style="display:flex;gap:10px;margin-top:15px">
 <button class="btn-joli btn-bleu-degrade" onclick="location.href='epreuves.html'" style="flex:1">📚 Voir les épreuves</button>
-<button class="btn-joli btn-orange-degrade" onclick="location.href='abonnement.html'" style="flex:1">💰 S'abonner - 1000F</button>
+<button class="btn-joli btn-orange-degrade" onclick="location.href='abonnement.html'" style="flex:1">💰 S'abonner - 1000F / 3 mois</button>
 </div>
 <button class="btn-joli btn-rouge-clair" onclick="seDeconnecter()" style="margin-top:10px">🚪 Se déconnecter</button>
 </div>
 
-<!-- POUR LES VISITEURS - PAS CONNECTÉ -->
 <div id="zoneVisiteur" class="box" style="text-align:center">
 <h2>🚀 Commence ici</h2>
-<p style="color:#666;font-size:14px">Inscris-toi ou connecte-toi pour voir les épreuves et télécharger</p>
+<p style="color:#666;font-size:14px">Inscris-toi d'abord, après tu pourras t'abonner</p>
 <div style="display:flex;gap:10px;margin-top:15px">
 <button class="btn-joli btn-bleu-degrade" onclick="location.href='inscription.html'" style="flex:1">✨ Créer un compte</button>
 <button class="btn-joli btn-vert-degrade" onclick="location.href='connexion.html'" style="flex:1">🔓 Se connecter</button>
 </div>
 </div>
 
-<!-- TRIAGE -->
 <div class="box"><h2>🔍 Triage - Trouve vite ton épreuve</h2>
 <p style="color:#666;font-size:14px">Choisis ton type :</p>
 <div style="text-align:center">
@@ -95,13 +91,16 @@
 <span class="chip" onclick="location.href='epreuves.html'">🏆 Concours</span>
 </div></div>
 
-<div class="box" style="text-align:center;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white">
-<h2 style="color:white">💰 Abonnement 1000F / 3 mois</h2>
-<p>Accès à toutes les épreuves, téléchargement illimité pendant 3 mois</p>
-<button onclick="location.href='abonnement.html'" style="width:100%;padding:14px;border:none;border-radius:12px;background:white;color:#2563eb;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px">S'abonner maintenant →</button>
+<div id="boxBas" class="box" style="text-align:center;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white">
+<h2 id="titreBas" style="color:white">✨ Crée ton compte d'abord</h2>
+<p id="texteBas">Inscris-toi gratuitement, après tu pourras t'abonner à 1000F / 3 mois pour télécharger</p>
+<div style="display:flex;gap:10px;margin-top:15px">
+<button onclick="location.href='inscription.html'" style="flex:1;padding:14px;border:none;border-radius:12px;background:white;color:#2563eb;font-weight:bold;font-size:16px;cursor:pointer">✨ S'inscrire</button>
+<button onclick="location.href='connexion.html'" style="flex:1;padding:14px;border:none;border-radius:12px;background:#10b981;color:white;font-weight:bold;font-size:16px;cursor:pointer">🔓 Se connecter</button>
+</div>
 </div>
 
-<div class="box" style="text-align:center"><p style="color:#888;font-size:13px">Epreuve229 - Bénin<br><a href="admin-login.html">Admin</a></p></div>
+<div class="box" style="text-align:center"><p style="color:#888;font-size:13px">Epreuve229 - Bénin</p></div>
 
 <script>
 let triActuel='eleve';
@@ -123,10 +122,8 @@ localStorage.removeItem('current229');
 alert('Tu es déconnecté !');
 location.href='index.html';
 }
-// LOGIQUE : BOUTONS SEULEMENT SI CONNECTÉ
 let u = JSON.parse(localStorage.getItem('current229')||'null');
 if(u){
-// Si connecté : on montre Voir les épreuves + Déconnexion, on cache Visiteur
 document.getElementById('zoneConnecte').style.display='block';
 document.getElementById('zoneVisiteur').style.display='none';
 document.getElementById('btnEpreuvesTop').style.display='block';
@@ -134,8 +131,10 @@ document.getElementById('btnDeco').style.display='block';
 document.getElementById('bonjourUser').innerHTML='👋 Bonjour '+u.prenom+' !';
 document.getElementById('statutUser').innerHTML=u.abonne?(u.debloque?'✅ Tu es abonné + débloqué - Tu peux télécharger':'🔒 Tu es abonné, mets ton code sur Débloquer'):'❌ Tu n’es pas encore abonné';
 document.getElementById('texteBienvenue').innerHTML='Bienvenue '+u.prenom+' 👋<br>Choisis ton épreuve et télécharge';
+document.getElementById('titreBas').innerHTML='💰 Abonnement 1000F / 3 mois';
+document.getElementById('texteBas').innerHTML='Tu as déjà un compte, abonne-toi maintenant pour télécharger';
+document.getElementById('boxBas').innerHTML='<h2 style="color:white">💰 Abonnement 1000F / 3 mois</h2><p>Accès à toutes les épreuves, téléchargement illimité pendant 3 mois</p><button onclick="location.href=\'abonnement.html\'" style="width:100%;padding:14px;border:none;border-radius:12px;background:white;color:#2563eb;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px">S\'abonner maintenant →</button>';
 }else{
-// Si PAS connecté : on cache Voir les épreuves + Déconnexion
 document.getElementById('zoneConnecte').style.display='none';
 document.getElementById('zoneVisiteur').style.display='block';
 document.getElementById('btnEpreuvesTop').style.display='none';
