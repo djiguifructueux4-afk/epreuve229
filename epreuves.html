@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Épreuves</title><link rel="stylesheet" href="style.css"><style>
+.filtre-box{background:white;padding:15px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.filtre-box h3{margin:0 0 10px 0;font-size:16px}
+.chip{display:inline-block;padding:8px 14px;margin:4px;border-radius:20px;background:#eef2f7;font-size:13px;cursor:pointer;border:1px solid #ddd}
+.chip.active{background:#2563eb;color:white;border-color:#2563eb;font-weight:bold}
+select,input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.carte{background:white;padding:15px;border-radius:15px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-right:5px}
+.badge-bleu{background:#dbeafe;color:#1e40af}
+.badge-vert{background:#dcfce7;color:#166534}
+.badge-orange{background:#ffedd5;color:#9a3412}
+</style></head>
+<body><header><div class="logo">📚 Epreuve229</div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button><button id="btnDeco" class="btn-gris2" onclick="seDeconnecter()" style="background:#fee2e2;color:#991b1b;display:none">🚪 Déconnexion</button></div></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+
+<div class="box">
+<h2>🔍 Trouver une épreuve</h2>
+<div id="infoUser" style="margin-bottom:10px;font-weight:bold"></div>
+<div style="display:flex;gap:10px">
+<button id="bEleve" class="btn-bleu" style="flex:1" onclick="setType('eleve')">Je suis Élève</button>
+<button id="bEtud" class="btn-gris" style="flex:1" onclick="setType('etudiant')">Je suis Étudiant</button>
+</div>
+
+<div id="filtre-eleve" class="filtre-box" style="margin-top:15px">
+<h3>🎓 Choisis ta classe</h3>
+<select id="filClasse" onchange="afficher()"><option value="">Toutes les classes</option><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select>
+</div>
+
+<div id="filtre-etud" class="filtre-box" style="display:none;margin-top:15px">
+<h3>🎓 Choisis ton établissement</h3>
+<select id="filEtab" onchange="afficher()"><option value="">Toutes les universités</option><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
+<h3 style="margin-top:15px">📚 Choisis ton niveau - Design</h3>
+<div id="niveauChips">
+<span class="chip active" data-niv="" onclick="choisirNiv(this)">Tous</span>
+<span class="chip" data-niv="L1" onclick="choisirNiv(this)">L1</span>
+<span class="chip" data-niv="L2" onclick="choisirNiv(this)">L2</span>
+<span class="chip" data-niv="L3" onclick="choisirNiv(this)">L3</span>
+<span class="chip" data-niv="Master 1" onclick="choisirNiv(this)">Master 1</span>
+<span class="chip" data-niv="Master 2" onclick="choisirNiv(this)">Master 2</span>
+<span class="chip" data-niv="Doctorat 1" onclick="choisirNiv(this)">Doctorat 1</span>
+<span class="chip" data-niv="Doctorat 2" onclick="choisirNiv(this)">Doctorat 2</span>
+<span class="chip" data-niv="Doctorat 3" onclick="choisirNiv(this)">Doctorat 3</span>
+</div>
+<h3 style="margin-top:15px">🎯 Tri par Filière</h3>
+<select id="filFiliere" onchange="afficher()"><option value="">Toutes les filières</option><option>Droit</option><option>Médecine</option><option>Économie</option><option>Gestion</option><option>Comptabilité</option><option>Informatique</option><option>Anglais</option><option>Lettres</option><option>Histoire</option><option>Géographie</option><option>Sociologie</option><option>Psychologie</option><option>Biologie</option><option>Chimie</option><option>Physique</option><option>Maths</option><option>Architecture</option><option>Agronomie</option><option>Communication</option><option>Marketing</option><option>Banque Finance</option><option>Transport Logistique</option><option>Génie Civil</option><option>Génie Électrique</option><option>Toutes filières</option></select>
+<input id="rechercheFiliere" placeholder="Ou tape ta filière ici... ex: Droit" oninput="afficher()">
+</div>
+
+<h3 style="margin-top:15px">📂 Catégorie</h3>
+<select id="filCat" onchange="afficher()"><option value="">Toutes</option><option>Devoirs</option><option>Examen</option><option>BEPC</option><option>BAC</option><option>Concours</option></select>
+</div>
+
+<div class="box"><h2>📚 Épreuves disponibles</h2><div id="liste"></div></div>
+<script>
+let typeActuel='eleve';
+let niveauActuel='';
+function seDeconnecter(){localStorage.removeItem('current229');alert('Tu es déconnecté !');location.href='index.html';}
+function setType(t){typeActuel=t;
+document.getElementById('bEleve').className=t=='eleve'?'btn-bleu':'btn-gris';
+document.getElementById('bEtud').className=t=='etudiant'?'btn-bleu':'btn-gris';
+document.getElementById('filtre-eleve').style.display=t=='eleve'?'block':'none';
+document.getElementById('filtre-etud').style.display=t=='etudiant'?'block':'none';
+afficher();}
+function choisirNiv(el){
+document.querySelectorAll('#niveauChips .chip').forEach(c=>c.classList.remove('active'));
+el.classList.add('active');niveauActuel=el.getAttribute('data-niv');afficher();
+}
+function afficher(){
+let eps=JSON.parse(localStorage.getItem('epreuves229')||'[]');
+let user=JSON.parse(localStorage.getItem('current229')||'null');
+// On recharge l'utilisateur depuis la liste pour avoir le vrai statut abonné / débloqué
+if(user){
+let all=JSON.parse(localStorage.getItem('users229')||'[]');
+let frais=all.find(u=>u.identifiant==user.identifiant);
+if(frais) user=frais;
+}
+let cat=document.getElementById('filCat').value;
+let div=document.getElementById('liste');div.innerHTML='';
+let info=document.getElementById('infoUser');
+let btnDeco=document.getElementById('btnDeco');
+if(user){btnDeco.style.display='block';info.innerHTML='👋 Bonjour '+user.prenom+' - '+(user.abonne?(user.debloque?'✅ Abonné + Débloqué - Tu peux télécharger':'🔒 Abonné mais pas encore débloqué - Va sur Débloquer et mets ton code'):'❌ Pas encore abonné - Abonne-toi pour télécharger');}
+else{btnDeco.style.display='none';info.innerHTML='👀 Tu n’es pas connecté - Connecte-toi ou inscris-toi pour télécharger';}
+let filtres=eps.filter(ep=>{
+if(ep.type!=typeActuel) return false;
+if(cat && ep.cat!=cat) return false;
+if(typeActuel=='eleve'){
+let c=document.getElementById('filClasse').value;
+if(c && ep.classe!=c) return false;
+}else{
+let e=document.getElementById('filEtab').value;
+if(e && ep.etab!=e) return false;
+if(niveauActuel && ep.niveau!=niveauActuel) return false;
+let f=document.getElementById('filFiliere').value;
+let rech=document.getElementById('rechercheFiliere').value.toLowerCase();
+if(f && ep.filiere!=f) return false;
+if(rech && !(ep.filiere||'').toLowerCase().includes(rech) && !(ep.titre||'').toLowerCase().includes(rech)) return false;
+}
+return true;
+});
+if(!filtres.length){div.innerHTML='<p>Aucune épreuve pour ce filtre. Essaie un autre niveau / filière.</p>';return;}
+filtres.forEach(ep=>{
+let det=ep.type=='eleve'?'<span class="badge badge-bleu">'+ep.classe+'</span>':'<span class="badge badge-vert">'+ep.etab+'</span> <span class="badge badge-orange">'+ep.niveau+'</span> <span class="badge badge-bleu">'+(ep.filiere||'')+'</span>';
+let peutVoir=user && user.abonne && user.debloque;
+let lien=ep.fichier||'#';
+div.innerHTML+=`<div class="carte"><b>${ep.titre}</b><br>${det} - ${ep.cat}<br><br>${peutVoir?`<a href="${lien}" target="_blank"><button class="btn-vert">📥 Télécharger le PDF</button></a>`:`<button class="btn-bleu" onclick="location.href='abonnement.html'">🔒 Abonne-toi pour télécharger - 1000F / 3 mois</button><br><small style="color:#888">Connecte-toi + abonne-toi + mets ton code de déblocage pour télécharger</small>`}</div>`;
+});
+}
+let u=JSON.parse(localStorage.getItem('current229')||'null');
+if(u && u.type=='etudiant'){setType('etudiant');}else{setType('eleve');}
+afficher();
+</script></body></html>
