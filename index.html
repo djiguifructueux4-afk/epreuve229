@@ -6,30 +6,28 @@
 <button class="btn-vert" onclick="location.href='inscription.html'">S'inscrire</button>
 <button class="btn-blanc" onclick="location.href='connexion.html'">Se connecter - J'ai déjà un compte</button>
 <button class="btn-blanc" onclick="location.href='deblocage.html'">🔓 Débloquer mes épreuves avec mon code</button></div>
-
 <div class="box"><h2>🔍 Rechercher les épreuves</h2>
 <input id="recherche" placeholder="Ex: Maths BAC, Droit UAC..." oninput="afficher()">
 <select id="qui" onchange="changerTri()"><option value="tout">Tout le monde</option><option value="eleve">Je suis Élève</option><option value="etudiant">Je suis Étudiant</option></select>
-<select id="cat" onchange="afficher()"><option value="tout">Toutes catégories</option><option>BEPC</option><option>BAC</option><option>Université</option><option>Concours</option></select>
-<div id="tri-eleve"><select id="classeF" onchange="afficher()"><option value="tout">Toutes classes</option><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde</option><option>1ère</option><option>Tle A</option><option>Tle C</option><option>Tle D</option></select></div>
+<select id="cat" onchange="afficher()"><option value="tout">Toutes catégories</option><option>Devoirs</option><option>Examen</option><option>BEPC</option><option>BAC</option><option>Concours</option></select>
+<div id="tri-eleve"><select id="classeF" onchange="afficher()"><option value="tout">Toutes classes / séries</option><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select></div>
 <div id="tri-etud" style="display:none">
 <select id="etabF" onchange="afficher()"><option value="tout">Tous établissements</option><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
-<select id="niveauF" onchange="afficher()"><option value="tout">Tous niveaux</option><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option></select>
-<select id="filiereF" onchange="afficher()"><option value="tout">Toutes filières</option><option>Droit</option><option>Anglais</option><option>Maths</option><option>Physique</option><option>Économie</option><option>Médecine</option><option>Informatique</option><option>Lettres</option><option>Gestion</option><option>Sociologie</option><option>Géographie</option></select>
+<select id="niveauF" onchange="afficher()"><option value="tout">Tous niveaux</option><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option><option>Doctorat 1</option><option>Doctorat 2</option><option>Doctorat 3</option></select>
+<input id="filiereF" placeholder="Tape ta filière ex: Droit, Médecine..." oninput="afficher()">
 </div></div>
 <div id="liste"></div>
 <p class="center"><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></p>
 <script>
-let defaut=[];
-let epreuves=JSON.parse(localStorage.getItem('epreuves229')||JSON.stringify(defaut));
+let epreuves=JSON.parse(localStorage.getItem('epreuves229')||'[]');
 let cur=JSON.parse(localStorage.getItem('current229')||'null');
 let debloque=cur && cur.debloque==true;
 function changerTri(){let q=document.getElementById('qui').value;document.getElementById('tri-eleve').style.display=(q=='eleve'||q=='tout')?'block':'none';document.getElementById('tri-etud').style.display=(q=='etudiant'||q=='tout')?'block':'none';afficher();}
 function afficher(){
 let r=document.getElementById('recherche').value.toLowerCase();let cat=document.getElementById('cat').value;let q=document.getElementById('qui').value;
-let classe=document.getElementById('classeF').value;let etab=document.getElementById('etabF').value;let niv=document.getElementById('niveauF').value;let fil=document.getElementById('filiereF').value;
+let classe=document.getElementById('classeF').value;let etab=document.getElementById('etabF').value;let niv=document.getElementById('niveauF').value;let fil=document.getElementById('filiereF').value.toLowerCase();
 let zone=document.getElementById('liste');zone.innerHTML='';
-epreuves.filter(e=>{
+let filtres=epreuves.filter(e=>{
 if(q!='tout' && e.type!=q) return false;
 if(cat!='tout' && e.cat!=cat) return false;
 if(!e.titre.toLowerCase().includes(r)) return false;
@@ -37,14 +35,14 @@ if(e.type=='eleve' && q=='eleve' && classe!='tout' && e.classe!=classe) return f
 if(e.type=='etudiant' && q=='etudiant'){
 if(etab!='tout' && e.etab!=etab) return false;
 if(niv!='tout' && e.niveau!=niv) return false;
-if(fil!='tout' && e.filiere!=fil) return false;
+if(fil && !(e.filiere||'').toLowerCase().includes(fil)) return false;
 }
-return true;
-}).forEach(e=>{
+return true;});
+if(!filtres.length){zone.innerHTML='<p class="center">Aucune épreuve pour ce tri. L’admin n’a pas encore publié pour ce filtre.</p>';return;}
+filtres.forEach(e=>{
 let detail=e.type=='eleve'?e.classe:(e.etab+' - '+e.niveau+' - '+e.filiere);
 let btn=debloque?`<a href="${e.fichier}" download><button class="btn-vert">⬇ Télécharger PDF</button></a>`:`<button class="btn-vert" onclick="location.href='inscription.html'">🔒 S'inscrire + S'abonner 1000F pour télécharger</button>`;
 zone.innerHTML+=`<div class="carte"><span class="badge">${e.cat} - ${detail}</span><h3>${e.titre}</h3><p>${e.type=='eleve'?'Pour Élève':'Pour Étudiant'}</p>${btn}</div>`;});
-if(zone.innerHTML=='')zone.innerHTML='<p class="center">Aucune épreuve pour ce tri. Essaie un autre filtre.</p>';
 }
 changerTri();
 </script></body></html>
