@@ -1,42 +1,65 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin</title><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin</title><link rel="stylesheet" href="style.css"><style>
+.btn-creer{width:100%;padding:14px;margin-top:10px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,0.35)}
+.chip{display:inline-block;padding:8px 14px;margin:4px;border-radius:20px;background:#eef2f7;font-size:13px;cursor:pointer;border:1px solid #ddd}
+.chip.active{background:#2563eb;color:white;border-color:#2563eb;font-weight:bold}
+label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
+</style></head>
 <body><header><div class="logo">📚 Admin</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
 <div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
 <div class="box"><h2>Publier une épreuve</h2>
 <input id="titre" placeholder="Titre ex: Devoir Maths Tle C / Examen UAC Droit L1">
 <select id="cat"><option>Devoirs</option><option>Examen</option><option>BEPC</option><option>BAC</option><option>Concours</option></select>
 <select id="typeEp" onchange="changerForm()"><option value="eleve">Pour Élève</option><option value="etudiant">Pour Étudiant</option></select>
-<div id="form-eleve"><select id="classe"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select></div>
+<div id="form-eleve"><label>🎓 Classe</label><select id="classe"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select></div>
 <div id="form-etud" style="display:none">
+<label>🏫 Établissement</label>
 <select id="etab"><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
-<select id="niveau"><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option><option>Doctorat 1</option><option>Doctorat 2</option><option>Doctorat 3</option></select>
-<input id="filiere" placeholder="Filière ex: Droit, Médecine..."></div>
+<label>📚 Niveau</label>
+<div id="niveauChipsAdmin">
+<span class="chip active" data-niv="L1" onclick="choisirNivAdmin(this)">L1</span>
+<span class="chip" data-niv="L2" onclick="choisirNivAdmin(this)">L2</span>
+<span class="chip" data-niv="L3" onclick="choisirNivAdmin(this)">L3</span>
+<span class="chip" data-niv="Master 1" onclick="choisirNivAdmin(this)">Master 1</span>
+<span class="chip" data-niv="Master 2" onclick="choisirNivAdmin(this)">Master 2</span>
+<span class="chip" data-niv="Doctorat 1" onclick="choisirNivAdmin(this)">Doctorat 1</span>
+<span class="chip" data-niv="Doctorat 2" onclick="choisirNivAdmin(this)">Doctorat 2</span>
+<span class="chip" data-niv="Doctorat 3" onclick="choisirNivAdmin(this)">Doctorat 3</span>
+</div>
+<label>🎯 Filière - Tri</label>
+<select id="filiere"><option value="">-- Choisis la filière --</option><option>Droit</option><option>Médecine</option><option>Économie</option><option>Gestion</option><option>Comptabilité</option><option>Informatique</option><option>Anglais</option><option>Lettres</option><option>Histoire</option><option>Géographie</option><option>Sociologie</option><option>Psychologie</option><option>Biologie</option><option>Chimie</option><option>Physique</option><option>Maths</option><option>Architecture</option><option>Agronomie</option><option>Communication</option><option>Marketing</option><option>Banque Finance</option><option>Transport Logistique</option><option>Génie Civil</option><option>Génie Électrique</option><option>Toutes filières</option></select>
+</div>
 <input id="fichier" placeholder="Nom PDF ex: devoir-maths.pdf">
-<button class="btn-vert" onclick="publier()">Publier</button></div>
+<button class="btn-creer" onclick="publier()">✨ Publier l'épreuve</button></div>
 <div class="box"><h2>📚 Épreuves publiées - Supprimer</h2><div id="listeEp"></div></div>
 <div class="box"><h2>💰 Demandes d'abonnement - Valider + Donner code</h2><div id="demandes"></div></div>
 <div class="box"><h2>👥 Liste des abonnés - Codes</h2><div id="users"></div></div>
 <script>
 if(localStorage.getItem('admin229')!='ok')location.href='admin-login.html';
+let niveauAdmin='L1';
+function choisirNivAdmin(el){
+document.querySelectorAll('#niveauChipsAdmin .chip').forEach(c=>c.classList.remove('active'));
+el.classList.add('active');niveauAdmin=el.getAttribute('data-niv');
+}
 function changerForm(){let t=document.getElementById('typeEp').value;document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';}
 function publier(){let e=JSON.parse(localStorage.getItem('epreuves229')||'[]');let t=document.getElementById('titre').value;if(!t){alert('Mets un titre');return;}
 let type=document.getElementById('typeEp').value;
 let obj={titre:t,cat:document.getElementById('cat').value,type:type,fichier:document.getElementById('fichier').value||'#'};
-if(type=='eleve'){obj.classe=document.getElementById('classe').value;}else{obj.etab=document.getElementById('etab').value;obj.niveau=document.getElementById('niveau').value;obj.filiere=document.getElementById('filiere').value||'Toutes filières';}
+if(type=='eleve'){obj.classe=document.getElementById('classe').value;}else{obj.etab=document.getElementById('etab').value;obj.niveau=niveauAdmin;obj.filiere=document.getElementById('filiere').value||'Toutes filières';}
 e.push(obj);localStorage.setItem('epreuves229',JSON.stringify(e));alert('Publié !');afficher();}
 function afficher(){
 let eps=JSON.parse(localStorage.getItem('epreuves229')||'[]');let ze=document.getElementById('listeEp');ze.innerHTML=eps.length?'':'<p>Aucune épreuve.</p>';
 eps.forEach((ep,i)=>{let det=ep.type=='eleve'?ep.classe:(ep.etab+' - '+ep.niveau+' - '+ep.filiere);ze.innerHTML+=`<div class="carte"><b>${ep.titre}</b> - ${ep.cat} - ${det}<br><button class="btn-gris" onclick="suppEp(${i})">🗑 Supprimer</button></div>`;});
 let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');let zd=document.getElementById('demandes');zd.innerHTML=dem.length?'':'<p>Aucune demande.</p>';
-dem.forEach((d,i)=>{zd.innerHTML+=`<div class="carte"><b>${d.prenom} ${d.nom}</b><br>Contact: ${d.contact} (${d.type}) - ${d.etab||''} ${d.niveau||''} ${d.filiere||d.classe||''}<br>Nom paiement: ${d.nomPay} - ${d.date}<br><button class="btn-vert" onclick="valider(${i})">✅ Valider 3 mois + Envoyer code à LUI</button> <button class="btn-gris" onclick="refuser(${i})">Refuser</button></div>`;});
-let users=JSON.parse(localStorage.getItem('users229')||'[]');let zu=document.getElementById('users');zu.innerHTML=users.map((u,idx)=>`<div class="carte"><b>${u.prenom||''} ${u.nom||''}</b> - ${u.identifiant} - Contact: ${u.contact} - ${u.type} - ${u.etab||''} ${u.niveau||''} ${u.filiere||u.classe||''}<br>${u.abonne?'✅ Abonné - Code: <b>'+u.code+'</b> - '+(u.debloque?'Débloqué':'Pas encore débloqué'):'❌ Pas abonné'}<br><button class="btn-gris" onclick="copierCode(${idx})">Copier son code</button> <button class="btn-vert" onclick="renvoyer(${idx})">📩 Renvoyer code sur son WhatsApp</button></div>`).join('')||'<p>Aucun utilisateur.</p>';
+dem.forEach((d,i)=>{zd.innerHTML+=`<div class="carte"><b>${d.prenom} ${d.nom}</b><br>Contact WhatsApp: ${d.contact} (${d.type}) - ${d.etab||''} ${d.niveau||''} ${d.filiere||d.classe||''}<br>Nom paiement: ${d.nomPay} - ${d.date}<br><button class="btn-vert" onclick="valider(${i})">✅ Valider 3 mois + Envoyer code à LUI</button> <button class="btn-gris" onclick="refuser(${i})">Refuser</button></div>`;});
+let users=JSON.parse(localStorage.getItem('users229')||'[]');let zu=document.getElementById('users');zu.innerHTML=users.map((u,idx)=>`<div class="carte"><b>${u.prenom||''} ${u.nom||''}</b> - ${u.identifiant} - WhatsApp: ${u.contact} - ${u.type} - ${u.etab||''} ${u.niveau||''} ${u.filiere||u.classe||''}<br>${u.abonne?'✅ Abonné - Code: <b>'+u.code+'</b> - '+(u.debloque?'Débloqué':'Pas encore débloqué'):'❌ Pas abonné'}<br><button class="btn-gris" onclick="copierCode(${idx})">Copier son code</button> <button class="btn-vert" onclick="renvoyer(${idx})">📩 Renvoyer code sur son WhatsApp</button></div>`).join('')||'<p>Aucun utilisateur.</p>';
 }
 function suppEp(i){let e=JSON.parse(localStorage.getItem('epreuves229')||'[]');e.splice(i,1);localStorage.setItem('epreuves229',JSON.stringify(e));afficher();}
 function numeroWhatsApp(contact){
 if(!contact) return null;
 contact=contact.replace(/[^0-9]/g,'');
-if(contact.startsWith('229')) return contact;
-if(contact.startsWith('0')) return '229'+contact.substring(1);
-if(contact.length==10) return '229'+contact;
+if(contact.startsWith('229') && contact.length==13) return contact;
+if(contact.length==10 && contact.startsWith('01')) return '229'+contact;
+if(contact.length==9) return '22901'+contact;
 return null;
 }
 function valider(i){
@@ -52,9 +75,9 @@ let numWA=numeroWhatsApp(u.contact);
 let msg='Bonjour '+u.prenom+', ton abonnement Epreuve229 est validé pour 3 mois ! Ton code de déblocage est : '+code+' Va sur la page Débloquer et mets ce code pour télécharger les épreuves.';
 if(numWA){
 window.open('https://wa.me/'+numWA+'?text='+encodeURIComponent(msg),'_blank');
-alert('Validé ! Code '+code+' envoyé sur le WhatsApp DE L’ÉLÈVE : '+u.contact);
+alert('Validé ! Code '+code+' envoyé sur le WhatsApp DE L’ÉLÈVE : '+u.contact+' -> wa.me/'+numWA);
 }else{
-alert('Validé ! Code : '+code+' - Cet étudiant a mis un email, pas un numéro WhatsApp. Copie le code et envoie-le lui par email ou demande-lui son WhatsApp.');
+alert('Validé ! Code : '+code+' - Pas de numéro WhatsApp valide pour cet utilisateur. Copie le code.');
 prompt('Copie ce code pour lui envoyer :',code);
 }
 }
@@ -65,7 +88,7 @@ let users=JSON.parse(localStorage.getItem('users229')||'[]');let u=users[idx];
 let numWA=numeroWhatsApp(u.contact);
 let msg='Bonjour '+u.prenom+', voici ton code de déblocage Epreuve229 : '+u.code+' Mets-le sur la page Débloquer pour télécharger.';
 if(numWA){window.open('https://wa.me/'+numWA+'?text='+encodeURIComponent(msg),'_blank');}
-else{prompt('Cet utilisateur n’a pas de numéro WhatsApp, copie son code :',u.code);}
+else{prompt('Cet utilisateur n’a pas de numéro WhatsApp valide, copie son code :',u.code);}
 }
 function refuser(i){let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');dem.splice(i,1);localStorage.setItem('demandes229',JSON.stringify(dem));afficher();}
 function copierCode(idx){let users=JSON.parse(localStorage.getItem('users229')||'[]');prompt('Copie ce code pour lui envoyer:',users[idx].code||'Pas de code');}
