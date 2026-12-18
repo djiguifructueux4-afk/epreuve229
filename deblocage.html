@@ -1,22 +1,63 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Déblocage</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="logo">📚 Epreuve<span>229</span></div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
-<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
-<div class="box"><h2>🔓 Débloquer mes épreuves</h2>
-<p>Entre le code que l'admin t'a donné sur WhatsApp après ton paiement de <b>1000F</b>.</p>
-<p>Exemple de code : <b>E229-4521</b></p>
-<input id="code" placeholder="Ton code de déblocage ex: E229-4521">
-<p id="msg" class="rouge"></p>
-<button class="btn-vert" onclick="debloquer()">Débloquer mes épreuves</button>
-<button class="btn-gris" onclick="location.href='abonnement.html'">Je n'ai pas encore payé, aller payer 1000F</button></div>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Débloquer</title><link rel="stylesheet" href="style.css"><style>
+.btn-creer{width:100%;padding:15px;margin-top:15px;background:linear-gradient(135deg,#059669,#10b981);color:white;border:none;border-radius:15px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px rgba(5,150,105,0.35);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-creer:active{transform:scale(0.97)}
+.info-code{background:#eff6ff;border:1px solid #bfdbfe;padding:15px;border-radius:12px;font-size:14px;margin:10px 0}
+</style></head>
+<body><header><div class="logo">📚 Epreuve229</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button></div>
+
+<div class="box" id="boxDebloquer" style="text-align:center">
+<h2>🔓 Débloquer tes épreuves</h2>
+<p id="bonjour" style="font-weight:bold"></p>
+<div class="info-code">
+<b>Où est ton code ?</b><br>
+1. Tu as payé 1000F<br>
+2. L'admin t'a envoyé un code sur <b>TON</b> numéro WhatsApp à TOI<br>
+3. Le code ressemble à : <b>E229-4521</b><br>
+4. Mets ce code ici en bas pour débloquer
+</div>
+<input id="codeInput" placeholder="Mets ton code ici ex: E229-4521" style="text-align:center;font-size:18px;font-weight:bold;letter-spacing:1px">
+<button class="btn-creer" onclick="debloquer()">🔓 Débloquer mes épreuves</button>
+<p style="font-size:13px;color:#888;margin-top:12px">Tu n'as pas encore reçu ton code ?<br>Va sur <a href="abonnement.html">Abonnement</a> et clique sur "J'ai déjà payé".<br>Ou contacte l'admin sur WhatsApp.</p>
+</div>
+
+<div class="box" id="boxPasConnecte" style="display:none;text-align:center">
+<h2>🔒 Tu dois d'abord te connecter</h2>
+<p>Connecte-toi avec TON numéro WhatsApp pour mettre ton code.</p>
+<button class="btn-bleu" onclick="location.href='connexion.html'">🔓 Se connecter</button>
+</div>
+
 <script>
+let u = JSON.parse(localStorage.getItem('current229')||'null');
+if(!u){
+document.getElementById('boxDebloquer').style.display='none';
+document.getElementById('boxPasConnecte').style.display='block';
+}else{
+document.getElementById('bonjour').innerHTML='👋 Bonjour '+u.prenom+' ! Mets ton code reçu sur WhatsApp.';
+if(u.debloque){
+document.getElementById('bonjour').innerHTML='✅ Tu es déjà débloqué ! Va voir les épreuves.';
+}
+}
 function debloquer(){
-let cur=JSON.parse(localStorage.getItem('current229')||'null');if(!cur){location.href='inscription.html';return;}
-let code=document.getElementById('code').value.trim().toUpperCase();
+let user=JSON.parse(localStorage.getItem('current229')||'null');
+if(!user){alert('Connecte-toi d’abord !');location.href='connexion.html';return;}
+let code=document.getElementById('codeInput').value.trim().toUpperCase();
+if(!code){alert('Mets ton code ! Ex: E229-4521');return;}
+// On recharge le vrai utilisateur depuis la liste
 let users=JSON.parse(localStorage.getItem('users229')||'[]');
-let u=users.find(x=>x.identifiant==cur.identifiant);
-if(!u||!u.code||u.code.toUpperCase()!=code){document.getElementById('msg').innerText='Code incorrect ou pas encore validé par l’admin. Vérifie ton WhatsApp ou paie d’abord 1000F.';return;}
-u.debloque=true;localStorage.setItem('users229',JSON.stringify(users));localStorage.setItem('current229',JSON.stringify(u));
-alert('✅ Épreuves débloquées ! Tu peux maintenant télécharger.');
-location.href='index.html';
+let idx=users.findIndex(x=>x.identifiant==user.identifiant);
+if(idx<0){alert('Compte introuvable. Reconnecte-toi.');return;}
+let vrai=users[idx];
+if(!vrai.abonne){alert('Tu n’es pas encore abonné. Va sur Abonnement d’abord et paie 1000F.');location.href='abonnement.html';return;}
+if(vrai.code && vrai.code.toUpperCase()==code){
+users[idx].debloque=true;
+localStorage.setItem('users229',JSON.stringify(users));
+let cur=JSON.parse(localStorage.getItem('current229')||'null');
+if(cur){cur.debloque=true;localStorage.setItem('current229',JSON.stringify(cur));}
+alert('🎉 Bravo ! Tes épreuves sont débloquées ! Tu peux maintenant télécharger.');
+location.href='epreuves.html';
+}else{
+alert('Code incorrect ! Vérifie ton code reçu sur WhatsApp. Ton code doit être : '+vrai.code+' (si l’admin t’a déjà validé). Si tu n’as pas encore de code, attends que l’admin te l’envoie.');
+}
 }
 </script></body></html>
