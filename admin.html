@@ -2,26 +2,26 @@
 <body><header><div class="logo">📚 Admin</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
 <div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
 <div class="box"><h2>Publier une épreuve</h2>
-<input id="titre" placeholder="Titre ex: BAC 2024 Maths / Examen UAC Droit L1">
-<select id="cat"><option>BEPC</option><option>BAC</option><option>Université</option><option>Concours</option></select>
+<input id="titre" placeholder="Titre ex: Devoir Maths Tle C / Examen UAC Droit L1">
+<select id="cat"><option>Devoirs</option><option>Examen</option><option>BEPC</option><option>BAC</option><option>Concours</option></select>
 <select id="typeEp" onchange="changerForm()"><option value="eleve">Pour Élève</option><option value="etudiant">Pour Étudiant</option></select>
-<div id="form-eleve"><input id="classe" placeholder="Classe ex: Tle C"></div>
+<div id="form-eleve"><select id="classe"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select></div>
 <div id="form-etud" style="display:none">
 <select id="etab"><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
-<select id="niveau"><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option></select>
-<select id="filiere"><option>Droit</option><option>Anglais</option><option>Maths</option><option>Physique</option><option>Économie</option><option>Médecine</option><option>Informatique</option><option>Lettres</option><option>Gestion</option><option>Sociologie</option><option>Géographie</option></select></div>
-<input id="fichier" placeholder="Nom PDF ex: bac-maths.pdf">
+<select id="niveau"><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option><option>Doctorat 1</option><option>Doctorat 2</option><option>Doctorat 3</option></select>
+<input id="filiere" placeholder="Filière ex: Droit, Médecine, Informatique..."></div>
+<input id="fichier" placeholder="Nom PDF ex: devoir-maths.pdf">
 <button class="btn-vert" onclick="publier()">Publier</button></div>
 <div class="box"><h2>📚 Épreuves publiées - Supprimer</h2><div id="listeEp"></div></div>
 <div class="box"><h2>💰 Demandes d'abonnement - Valider + Donner code</h2><div id="demandes"></div></div>
-<div class="box"><h2>👥 Liste des abonnés - Codes de déblocage</h2><div id="users"></div></div>
+<div class="box"><h2>👥 Liste des abonnés - Codes</h2><div id="users"></div></div>
 <script>
 if(localStorage.getItem('admin229')!='ok')location.href='admin-login.html';
 function changerForm(){let t=document.getElementById('typeEp').value;document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';}
 function publier(){let e=JSON.parse(localStorage.getItem('epreuves229')||'[]');let t=document.getElementById('titre').value;if(!t){alert('Mets un titre');return;}
 let type=document.getElementById('typeEp').value;
 let obj={titre:t,cat:document.getElementById('cat').value,type:type,fichier:document.getElementById('fichier').value||'#'};
-if(type=='eleve'){obj.classe=document.getElementById('classe').value;}else{obj.etab=document.getElementById('etab').value;obj.niveau=document.getElementById('niveau').value;obj.filiere=document.getElementById('filiere').value;}
+if(type=='eleve'){obj.classe=document.getElementById('classe').value;}else{obj.etab=document.getElementById('etab').value;obj.niveau=document.getElementById('niveau').value;obj.filiere=document.getElementById('filiere').value||'Toutes filières';}
 e.push(obj);localStorage.setItem('epreuves229',JSON.stringify(e));alert('Publié !');afficher();}
 function afficher(){
 let eps=JSON.parse(localStorage.getItem('epreuves229')||'[]');let ze=document.getElementById('listeEp');ze.innerHTML=eps.length?'':'<p>Aucune épreuve.</p>';
