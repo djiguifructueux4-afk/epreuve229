@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="logo">📚 Admin</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
+<div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button><button class="btn-gris" onclick="location.reload()">↻ Actualiser</button></div>
+<div class="box"><h2>Code Admin</h2><input id="code" type="password" placeholder="Ton code admin"><p id="msg" class="rouge"></p><button class="btn-vert" onclick="check()">Entrer</button></div>
+<script>function check(){if(document.getElementById('code').value=='ADMIN229'){localStorage.setItem('admin229','ok');location.href='admin.html';}else{document.getElementById('msg').innerText='Code incorrect';}}</script></body></html>
