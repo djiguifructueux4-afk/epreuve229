@@ -1,4 +1,8 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Inscription</title><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Inscription</title><link rel="stylesheet" href="style.css"><style>
+.chip{display:inline-block;padding:9px 14px;margin:4px;border-radius:20px;background:#eef2f7;font-size:13px;cursor:pointer;border:1px solid #ddd}
+.chip.active{background:#2563eb;color:white;border-color:#2563eb;font-weight:bold}
+label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
+</style></head>
 <body><header><div class="logo">📚 Epreuve229</div><button class="btn-gris2" onclick="location.href='index.html'">Accueil</button></header>
 <div class="top-bar"><button class="btn-gris" onclick="history.back()">← Retour</button></div>
 <div class="box"><h2>Créer un compte</h2>
@@ -12,6 +16,7 @@
 <input id="prenomE" placeholder="Prénom">
 <input id="nomE" placeholder="Nom">
 <input id="contactE" type="tel" placeholder="Ton numéro WhatsApp ex: 0196202144">
+<label>🎓 Ta classe</label>
 <select id="classeE"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde A</option><option>2nde B</option><option>2nde C</option><option>2nde D</option><option>2nde E</option><option>2nde F1</option><option>2nde F2</option><option>2nde F3</option><option>2nde F4</option><option>2nde G1</option><option>2nde G2</option><option>2nde G3</option><option>2nde T</option><option>1ère A1</option><option>1ère A2</option><option>1ère B</option><option>1ère C</option><option>1ère D</option><option>1ère E</option><option>1ère F1</option><option>1ère F2</option><option>1ère F3</option><option>1ère F4</option><option>1ère G1</option><option>1ère G2</option><option>1ère G3</option><option>1ère T</option><option>Tle A1</option><option>Tle A2</option><option>Tle B</option><option>Tle C</option><option>Tle D</option><option>Tle E</option><option>Tle F1</option><option>Tle F2</option><option>Tle F3</option><option>Tle F4</option><option>Tle G1</option><option>Tle G2</option><option>Tle G3</option><option>Tle T</option></select>
 <input id="mdpE" type="password" placeholder="Crée un mot de passe">
 <button class="btn-bleu" onclick="inscrireEleve()">Créer mon compte Élève</button>
@@ -23,9 +28,24 @@
 <input id="nomU" placeholder="Nom">
 <input id="emailU" type="email" placeholder="Ton email ex: kofi@gmail.com">
 <input id="whatsappU" type="tel" placeholder="Ton numéro WhatsApp ex: 0196202144 - pour recevoir ton code">
+<label>🏫 Ton établissement</label>
 <select id="etabU"><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
-<select id="niveauU"><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option><option>Doctorat 1</option><option>Doctorat 2</option><option>Doctorat 3</option></select>
-<input id="filiereU" placeholder="Filière ex: Droit, Médecine...">
+
+<label>📚 Ton niveau - clique dessus</label>
+<div id="niveauChips">
+<span class="chip active" data-niv="L1" onclick="choisirNiv(this)">L1</span>
+<span class="chip" data-niv="L2" onclick="choisirNiv(this)">L2</span>
+<span class="chip" data-niv="L3" onclick="choisirNiv(this)">L3</span>
+<span class="chip" data-niv="Master 1" onclick="choisirNiv(this)">Master 1</span>
+<span class="chip" data-niv="Master 2" onclick="choisirNiv(this)">Master 2</span>
+<span class="chip" data-niv="Doctorat 1" onclick="choisirNiv(this)">Doctorat 1</span>
+<span class="chip" data-niv="Doctorat 2" onclick="choisirNiv(this)">Doctorat 2</span>
+<span class="chip" data-niv="Doctorat 3" onclick="choisirNiv(this)">Doctorat 3</span>
+</div>
+
+<label>🎯 Ta filière - choisis dans la liste</label>
+<select id="filiereU" onchange="siAutre()"><option value="">-- Choisis ta filière --</option><option>Droit</option><option>Médecine</option><option>Économie</option><option>Gestion</option><option>Comptabilité</option><option>Informatique</option><option>Anglais</option><option>Lettres</option><option>Histoire</option><option>Géographie</option><option>Sociologie</option><option>Psychologie</option><option>Biologie</option><option>Chimie</option><option>Physique</option><option>Maths</option><option>Architecture</option><option>Agronomie</option><option>Communication</option><option>Marketing</option><option>Banque Finance</option><option>Transport Logistique</option><option>Génie Civil</option><option>Génie Électrique</option><option>Autre</option></select>
+<input id="filiereAutre" placeholder="Si Autre, écris ta filière ici..." style="display:none">
 <input id="mdpU" type="password" placeholder="Crée un mot de passe">
 <button class="btn-bleu" onclick="inscrireEtud()">Créer mon compte Étudiant</button>
 </div>
@@ -34,11 +54,20 @@
 </div>
 <script>
 let type='eleve';
+let niveauChoisi='L1';
 function choisir(t){type=t;
 document.getElementById('form-eleve').style.display=t=='eleve'?'block':'none';
 document.getElementById('form-etud').style.display=t=='etudiant'?'block':'none';
 document.getElementById('btnEleve').className=t=='eleve'?'btn-bleu':'btn-gris';
 document.getElementById('btnEtud').className=t=='etudiant'?'btn-bleu':'btn-gris';
+}
+function choisirNiv(el){
+document.querySelectorAll('#niveauChips .chip').forEach(c=>c.classList.remove('active'));
+el.classList.add('active');niveauChoisi=el.getAttribute('data-niv');
+}
+function siAutre(){
+let v=document.getElementById('filiereU').value;
+document.getElementById('filiereAutre').style.display=v=='Autre'?'block':'none';
 }
 function inscrireEleve(){
 let prenom=document.getElementById('prenomE').value.trim();
@@ -60,8 +89,9 @@ let nom=document.getElementById('nomU').value.trim();
 let email=document.getElementById('emailU').value.trim();
 let whatsapp=document.getElementById('whatsappU').value.trim();
 let etab=document.getElementById('etabU').value;
-let niveau=document.getElementById('niveauU').value;
-let filiere=document.getElementById('filiereU').value.trim();
+let niveau=niveauChoisi;
+let filiereSel=document.getElementById('filiereU').value;
+let filiere=filiereSel=='Autre'?document.getElementById('filiereAutre').value.trim():filiereSel;
 let mdp=document.getElementById('mdpU').value;
 if(!prenom||!nom||!email||!whatsapp||!filiere||!mdp){alert('Remplis tout : prénom, nom, email, numéro WhatsApp, filière, mot de passe');return;}
 let users=JSON.parse(localStorage.getItem('users229')||'[]');
