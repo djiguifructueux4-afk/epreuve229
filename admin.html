@@ -9,7 +9,7 @@
 <div id="form-etud" style="display:none">
 <select id="etab"><option>UAC</option><option>UP</option><option>UNA</option><option>UNSTIM</option></select>
 <select id="niveau"><option>L1</option><option>L2</option><option>L3</option><option>Master 1</option><option>Master 2</option><option>Doctorat 1</option><option>Doctorat 2</option><option>Doctorat 3</option></select>
-<input id="filiere" placeholder="Filière ex: Droit, Médecine, Informatique..."></div>
+<input id="filiere" placeholder="Filière ex: Droit, Médecine..."></div>
 <input id="fichier" placeholder="Nom PDF ex: devoir-maths.pdf">
 <button class="btn-vert" onclick="publier()">Publier</button></div>
 <div class="box"><h2>📚 Épreuves publiées - Supprimer</h2><div id="listeEp"></div></div>
@@ -27,11 +27,46 @@ function afficher(){
 let eps=JSON.parse(localStorage.getItem('epreuves229')||'[]');let ze=document.getElementById('listeEp');ze.innerHTML=eps.length?'':'<p>Aucune épreuve.</p>';
 eps.forEach((ep,i)=>{let det=ep.type=='eleve'?ep.classe:(ep.etab+' - '+ep.niveau+' - '+ep.filiere);ze.innerHTML+=`<div class="carte"><b>${ep.titre}</b> - ${ep.cat} - ${det}<br><button class="btn-gris" onclick="suppEp(${i})">🗑 Supprimer</button></div>`;});
 let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');let zd=document.getElementById('demandes');zd.innerHTML=dem.length?'':'<p>Aucune demande.</p>';
-dem.forEach((d,i)=>{zd.innerHTML+=`<div class="carte"><b>${d.prenom} ${d.nom}</b><br>Contact: ${d.contact} (${d.type}) - ${d.etab||''} ${d.niveau||''} ${d.filiere||d.classe||''}<br>Nom paiement: ${d.nomPay} - ${d.date}<br><button class="btn-vert" onclick="valider(${i})">✅ Valider 3 mois + Créer code</button> <button class="btn-gris" onclick="refuser(${i})">Refuser</button></div>`;});
-let users=JSON.parse(localStorage.getItem('users229')||'[]');let zu=document.getElementById('users');zu.innerHTML=users.map((u,idx)=>`<div class="carte"><b>${u.prenom||''} ${u.nom||''}</b> - ${u.identifiant} - Contact: ${u.contact} - ${u.type} - ${u.etab||''} ${u.niveau||''} ${u.filiere||u.classe||''}<br>${u.abonne?'✅ Abonné - Code: <b>'+u.code+'</b> - '+(u.debloque?'Débloqué':'Pas encore débloqué'):'❌ Pas abonné'}<br><button class="btn-gris" onclick="copierCode(${idx})">Copier son code</button></div>`).join('')||'<p>Aucun utilisateur.</p>';
+dem.forEach((d,i)=>{zd.innerHTML+=`<div class="carte"><b>${d.prenom} ${d.nom}</b><br>Contact: ${d.contact} (${d.type}) - ${d.etab||''} ${d.niveau||''} ${d.filiere||d.classe||''}<br>Nom paiement: ${d.nomPay} - ${d.date}<br><button class="btn-vert" onclick="valider(${i})">✅ Valider 3 mois + Envoyer code à LUI</button> <button class="btn-gris" onclick="refuser(${i})">Refuser</button></div>`;});
+let users=JSON.parse(localStorage.getItem('users229')||'[]');let zu=document.getElementById('users');zu.innerHTML=users.map((u,idx)=>`<div class="carte"><b>${u.prenom||''} ${u.nom||''}</b> - ${u.identifiant} - Contact: ${u.contact} - ${u.type} - ${u.etab||''} ${u.niveau||''} ${u.filiere||u.classe||''}<br>${u.abonne?'✅ Abonné - Code: <b>'+u.code+'</b> - '+(u.debloque?'Débloqué':'Pas encore débloqué'):'❌ Pas abonné'}<br><button class="btn-gris" onclick="copierCode(${idx})">Copier son code</button> <button class="btn-vert" onclick="renvoyer(${idx})">📩 Renvoyer code sur son WhatsApp</button></div>`).join('')||'<p>Aucun utilisateur.</p>';
 }
 function suppEp(i){let e=JSON.parse(localStorage.getItem('epreuves229')||'[]');e.splice(i,1);localStorage.setItem('epreuves229',JSON.stringify(e));afficher();}
-function valider(i){let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');let d=dem[i];let users=JSON.parse(localStorage.getItem('users229')||'[]');let u=users.find(x=>x.identifiant==d.identifiant);if(u){let code='E229-'+Math.floor(1000+Math.random()*9000);let fin=new Date();fin.setMonth(fin.getMonth()+3);u.abonne=true;u.finAbo=fin.toISOString();u.code=code;u.debloque=false;localStorage.setItem('users229',JSON.stringify(users));let cur=JSON.parse(localStorage.getItem('current229')||'null');if(cur&&cur.identifiant==u.identifiant){localStorage.setItem('current229',JSON.stringify(u));}let msg=encodeURIComponent('Bonjour '+u.prenom+', ton abonnement Epreuve229 est validé pour 3 mois ! Ton code de déblocage est : '+code);window.open('https://wa.me/22996202144?text='+msg,'_blank');alert('Validé ! Code créé : '+code);}dem.splice(i,1);localStorage.setItem('demandes229',JSON.stringify(dem));afficher();}
+function numeroWhatsApp(contact){
+if(!contact) return null;
+contact=contact.replace(/[^0-9]/g,'');
+if(contact.startsWith('229')) return contact;
+if(contact.startsWith('0')) return '229'+contact.substring(1);
+if(contact.length==10) return '229'+contact;
+return null;
+}
+function valider(i){
+let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');let d=dem[i];
+let users=JSON.parse(localStorage.getItem('users229')||'[]');let u=users.find(x=>x.identifiant==d.identifiant);
+if(u){
+let code='E229-'+Math.floor(1000+Math.random()*9000);
+let fin=new Date();fin.setMonth(fin.getMonth()+3);
+u.abonne=true;u.finAbo=fin.toISOString();u.code=code;u.debloque=false;
+localStorage.setItem('users229',JSON.stringify(users));
+let cur=JSON.parse(localStorage.getItem('current229')||'null');if(cur&&cur.identifiant==u.identifiant){localStorage.setItem('current229',JSON.stringify(u));}
+let numWA=numeroWhatsApp(u.contact);
+let msg='Bonjour '+u.prenom+', ton abonnement Epreuve229 est validé pour 3 mois ! Ton code de déblocage est : '+code+' Va sur la page Débloquer et mets ce code pour télécharger les épreuves.';
+if(numWA){
+window.open('https://wa.me/'+numWA+'?text='+encodeURIComponent(msg),'_blank');
+alert('Validé ! Code '+code+' envoyé sur le WhatsApp DE L’ÉLÈVE : '+u.contact);
+}else{
+alert('Validé ! Code : '+code+' - Cet étudiant a mis un email, pas un numéro WhatsApp. Copie le code et envoie-le lui par email ou demande-lui son WhatsApp.');
+prompt('Copie ce code pour lui envoyer :',code);
+}
+}
+dem.splice(i,1);localStorage.setItem('demandes229',JSON.stringify(dem));afficher();
+}
+function renvoyer(idx){
+let users=JSON.parse(localStorage.getItem('users229')||'[]');let u=users[idx];
+let numWA=numeroWhatsApp(u.contact);
+let msg='Bonjour '+u.prenom+', voici ton code de déblocage Epreuve229 : '+u.code+' Mets-le sur la page Débloquer pour télécharger.';
+if(numWA){window.open('https://wa.me/'+numWA+'?text='+encodeURIComponent(msg),'_blank');}
+else{prompt('Cet utilisateur n’a pas de numéro WhatsApp, copie son code :',u.code);}
+}
 function refuser(i){let dem=JSON.parse(localStorage.getItem('demandes229')||'[]');dem.splice(i,1);localStorage.setItem('demandes229',JSON.stringify(dem));afficher();}
 function copierCode(idx){let users=JSON.parse(localStorage.getItem('users229')||'[]');prompt('Copie ce code pour lui envoyer:',users[idx].code||'Pas de code');}
 afficher();
